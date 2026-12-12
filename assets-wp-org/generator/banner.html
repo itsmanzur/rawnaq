@@ -1,223 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rawnaq — WordPress.org Banner Generator</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0b0f17; padding: 40px; display: flex; flex-direction: column; align-items: center; gap: 40px; }
-
-        /* Banner 1544x500 (Retina Banner) */
-        .wp-banner-canvas {
-            width: 1544px;
-            height: 500px;
-            min-width: 1544px;
-            min-height: 500px;
-            background-color: #0f172a;
-            background-image: 
-                radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.25) 0%, transparent 50%),
-                radial-gradient(circle at 20% 80%, rgba(245, 158, 11, 0.2) 0%, transparent 45%),
-                radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 28px 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 100px;
-            color: #ffffff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .banner-left {
-            max-width: 680px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            z-index: 10;
-        }
-
-        .banner-brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .brand-icon {
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #0f172a;
-            font-size: 24px;
-            font-weight: 900;
-            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
-        }
-
-        .brand-title {
-            font-size: 34px;
-            font-weight: 900;
-            letter-spacing: -0.03em;
-        }
-
-        .brand-title span { color: #f59e0b; }
-
-        .banner-headline {
-            font-size: 48px;
-            font-weight: 900;
-            line-height: 1.12;
-            letter-spacing: -0.04em;
-        }
-
-        .banner-headline .gradient-text {
-            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #818cf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .banner-sub {
-            font-size: 18px;
-            color: #94a3b8;
-            line-height: 1.5;
-        }
-
-        .banner-tags {
-            display: flex;
-            gap: 12px;
-            margin-top: 6px;
-        }
-
-        .b-tag {
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 700;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #e2e8f0;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .b-tag i { color: #f59e0b; }
-
-        .banner-right {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .banner-floating-mockup {
-            width: 480px;
-            height: 320px;
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 24px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-            transform: perspective(1000px) rotateY(-10deg) rotateX(4deg);
-        }
-
-        .mock-grid-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .mock-pill-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .mock-pill-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: #6366f1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            color: #fff;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Rawnaq - WordPress.org banner (1544x500)</title>
+<style>
+@font-face { font-family: 'Outfit'; src: url('../../../../../../../video/fonts/outfit-latin.woff2') format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1544px; height: 500px; overflow: hidden; background: #06130f; }
+body { font-family: 'Outfit', 'Segoe UI', sans-serif; color: #fff; }
+.banner {
+	position: relative; width: 1544px; height: 500px; overflow: hidden;
+	background:
+		radial-gradient(ellipse at 100% 100%, rgba(180, 130, 20, .38) 0%, transparent 45%),
+		radial-gradient(ellipse at 0% 0%, rgba(20, 120, 90, .45) 0%, transparent 55%),
+		linear-gradient(120deg, #0b2a22 0%, #071a15 55%, #07120f 100%);
+	display: flex; align-items: center; justify-content: space-between; padding: 0 96px;
+}
+.left { width: 840px; display: flex; flex-direction: column; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 700; }
+.logo { width: 48px; height: 48px; border-radius: 13px; background: #14b8a6; color: #06130f; display: grid; place-items: center; font-weight: 800; font-size: 28px; }
+h1 { font-size: 62px; line-height: 1.06; font-weight: 800; letter-spacing: -.02em; }
+h1 em { font-style: normal; color: #fbbf24; }
+.sub { font-size: 25px; color: #9fd8cc; line-height: 1.35; }
+.pills { display: flex; gap: 12px; margin-top: 4px; }
+.pill { padding: 8px 20px; border-radius: 999px; font-size: 18px; font-weight: 600; background: #050d0b; border: 1px solid rgba(255,255,255,.28); }
+.pill.free { border-color: #fbbf24; color: #fbbf24; }
+.card {
+	width: 520px; padding: 24px; border-radius: 30px;
+	background: rgba(20, 45, 38, .72); border: 2px solid rgba(20, 184, 166, .45);
+	box-shadow: 0 30px 70px rgba(0,0,0,.5); display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+}
+.tile { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 22px 20px; min-height: 130px; }
+.dot { width: 28px; height: 28px; border-radius: 8px; margin-bottom: 22px; }
+.tile b { display: block; font-size: 21px; font-weight: 700; }
+.tile span { font-size: 15px; color: #8fb8ae; }
+</style>
 </head>
 <body>
-
-    <div class="wp-banner-canvas" id="banner-retina">
-        <div class="banner-left">
-            <div class="banner-brand">
-                <div class="brand-icon">✦</div>
-                <div class="brand-title">Rawnaq<span>.</span></div>
-            </div>
-            <h1 class="banner-headline">Next-Gen Interactive & <span class="gradient-text">Motion Suite</span></h1>
-            <p class="banner-sub">Premium 3D Tilt Cards, Apple Bento Grids, Smart Estimators, Scroll Timelines & Floating Docks. Built with zero jQuery for pure performance.</p>
-            <div class="banner-tags">
-                <span class="b-tag"><i class="fa-solid fa-bolt"></i> Zero-jQuery</span>
-                <span class="b-tag"><i class="fa-brands fa-elementor"></i> Elementor</span>
-                <span class="b-tag"><i class="fa-brands fa-wordpress"></i> Gutenberg</span>
-                <span class="b-tag"><i class="fa-solid fa-feather"></i> Divi Ready</span>
-            </div>
-        </div>
-        <div class="banner-right">
-            <div class="banner-floating-mockup">
-                <div class="mock-grid-row">
-                    <div class="mock-pill-card">
-                        <div class="mock-pill-icon" style="background: #6366f1;"><i class="fa-solid fa-cube"></i></div>
-                        <div>
-                            <div style="font-size: 13px; font-weight: 800;">3D Tilt Card</div>
-                            <div style="font-size: 11px; color: #94a3b8;">60fps Parallax</div>
-                        </div>
-                    </div>
-                    <div class="mock-pill-card">
-                        <div class="mock-pill-icon" style="background: #0d9488;"><i class="fa-solid fa-table-cells"></i></div>
-                        <div>
-                            <div style="font-size: 13px; font-weight: 800;">Bento Grid</div>
-                            <div style="font-size: 11px; color: #94a3b8;">Apple Style</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="mock-grid-row">
-                    <div class="mock-pill-card">
-                        <div class="mock-pill-icon" style="background: #25d366;"><i class="fa-brands fa-whatsapp"></i></div>
-                        <div>
-                            <div style="font-size: 13px; font-weight: 800;">Floating Dock</div>
-                            <div style="font-size: 11px; color: #94a3b8;">WhatsApp Desk</div>
-                        </div>
-                    </div>
-                    <div class="mock-pill-card">
-                        <div class="mock-pill-icon" style="background: #f59e0b;"><i class="fa-solid fa-calculator"></i></div>
-                        <div>
-                            <div style="font-size: 13px; font-weight: 800;">Smart Form</div>
-                            <div style="font-size: 11px; color: #94a3b8;">Price Estimator</div>
-                        </div>
-                    </div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;">
-                    <span style="font-size: 12px; color: #94a3b8; font-weight: 600;">Core Web Vitals Optimized</span>
-                    <span style="font-size: 12px; color: #10b981; font-weight: 800;"><i class="fa-solid fa-circle-check"></i> 100/100 Speed</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
+<div class="banner">
+	<div class="left">
+		<div class="brand"><div class="logo">R</div>Rawnaq</div>
+		<h1>Interactive widgets for <em>Elementor</em>, Gutenberg &amp; Divi</h1>
+		<p class="sub">For architects, interior designers and builders. No jQuery. Free.</p>
+		<div class="pills"><span class="pill free">Free</span><span class="pill">Elementor</span><span class="pill">Gutenberg</span><span class="pill">Divi</span></div>
+	</div>
+	<div class="card">
+		<div class="tile"><div class="dot" style="background:#14b8a6"></div><b>Material Calc</b><span>Concrete, tiles, paint</span></div>
+		<div class="tile"><div class="dot" style="background:#fbbf24"></div><b>Smart Form</b><span>Multi-step quotes</span></div>
+		<div class="tile"><div class="dot" style="background:#a78bfa"></div><b>Hub Diagram</b><span>Radial workflows</span></div>
+		<div class="tile"><div class="dot" style="background:#22c55e"></div><b>3D Tilt Card</b><span>Depth and flip</span></div>
+	</div>
+</div>
 </body>
 </html>

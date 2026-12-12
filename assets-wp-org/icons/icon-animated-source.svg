@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" data-duration="3000">
+	<style>
+		* { transform-box: view-box; }
+		.ring { animation: dash 3s infinite linear; }
+		@keyframes dash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -48; } }
+		.star { transform-origin: 128px 128px; animation: twinkle 3s infinite ease-in-out; }
+		@keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.1) rotate(8deg); } }
+		.core { transform-origin: 128px 128px; animation: core 3s infinite ease-in-out; }
+		@keyframes core { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+		.spark { animation: spark 3s infinite ease-in-out; }
+		.s1 { transform-origin: 196px 62px; }
+		.s2 { transform-origin: 62px 196px; animation-delay: -1.5s; }
+		@keyframes spark { 0%, 50%, 100% { transform: scale(0); opacity: 0; } 25% { transform: scale(1); opacity: 1; } }
+	</style>
+	<defs>
+		<linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" stop-color="#0f172a"/>
+			<stop offset="100%" stop-color="#1e293b"/>
+		</linearGradient>
+		<linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" stop-color="#f59e0b"/>
+			<stop offset="100%" stop-color="#fbbf24"/>
+		</linearGradient>
+	</defs>
+	<rect width="256" height="256" rx="56" fill="url(#bgGrad)"/>
+	<circle class="ring" cx="128" cy="128" r="84" fill="none" stroke="#6d73f0" stroke-width="6" stroke-dasharray="16 8" opacity="0.55"/>
+	<path class="star" d="M128 48Q128 128 208 128Q128 128 128 208Q128 128 48 128Q128 128 128 48Z" fill="url(#starGrad)"/>
+	<circle class="core" cx="128" cy="128" r="14" fill="#fff"/>
+	<path class="spark s1" d="M196 50Q196 62 208 62Q196 62 196 74Q196 62 184 62Q196 62 196 50Z" fill="#fbbf24"/>
+	<path class="spark s2" d="M62 184Q62 196 74 196Q62 196 62 208Q62 196 50 196Q62 196 62 184Z" fill="#a5b4fc"/>
+</svg>
