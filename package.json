@@ -1,0 +1,12 @@
+{
+  "name": "rawnaq",
+  "private": true,
+  "description": "Build tooling only; not shipped in the plugin zip.",
+  "scripts": {
+    "build": "node bin/minify-assets.cjs",
+    "build:js": "node bin/minify-assets.cjs --js-only"
+  },
+  "devDependencies": {
+    "terser": "5.31.6"
+  }
+}

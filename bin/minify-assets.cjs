@@ -1,5 +1,10 @@
+// Rebuild the .min assets.
+//   npm install            (once; installs terser)
+//   npm run build          (CSS and JS)
+//   npm run build:js       (JS only)
 const fs = require('fs');
 const path = require('path');
+const { minify } = require('terser'); // fail loudly: a weaker fallback would ship bloated files
 
 function minifyCSS(css, label) {
     // calc()/clamp()/min()/max() require whitespace around +/- operators per spec
@@ -35,17 +40,6 @@ function minifyCSS(css, label) {
     });
 }
 
-function minifyJS(js) {
-    // Safe single line & multi-line comment stripping that avoids strings/regexes
-    // For production JS, keep clean without risky mangling
-    let out = js
-        .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/^\s*\/\/.*$/gm, '')
-        .replace(/\n\s*\n/g, '\n')
-        .trim();
-    return out;
-}
-
 const modules = [
     'smart-form',
     'bento-grid',
@@ -63,55 +57,43 @@ const modules = [
 const cssDir = path.join(__dirname, '..', 'assets', 'css');
 const jsDir = path.join(__dirname, '..', 'assets', 'js');
 
-modules.forEach(mod => {
-    const cssPath = path.join(cssDir, `${mod}.css`);
-    const minCssPath = path.join(cssDir, `${mod}.min.css`);
-    if (fs.existsSync(cssPath)) {
+// Third-party library: keep the upstream minified build as shipped.
+const VENDOR_JS = ['qrcode.js'];
+
+function buildCSS() {
+    // 'admin' is the wp-admin dashboard stylesheet, not a module.
+    modules.concat('admin').forEach(mod => {
+        const cssPath = path.join(cssDir, `${mod}.css`);
+        if (!fs.existsSync(cssPath)) {
+            return;
+        }
         const raw = fs.readFileSync(cssPath, 'utf8');
-        fs.writeFileSync(minCssPath, minifyCSS(raw, `${mod}.css`), 'utf8');
+        fs.writeFileSync(path.join(cssDir, `${mod}.min.css`), minifyCSS(raw, `${mod}.css`), 'utf8');
         console.log(`Minified CSS: ${mod}.min.css`);
-    }
+    });
+}
 
-    const jsPath = path.join(jsDir, `${mod}.js`);
-    const minJsPath = path.join(jsDir, `${mod}.min.js`);
-    if (fs.existsSync(jsPath)) {
-        const raw = fs.readFileSync(jsPath, 'utf8');
-        fs.writeFileSync(minJsPath, minifyJS(raw), 'utf8');
-        console.log(`Minified JS: ${mod}.min.js`);
+// Every source file is picked up, so a new script cannot be forgotten.
+async function buildJS() {
+    const sources = fs.readdirSync(jsDir).filter(
+        file => file.endsWith('.js') && !file.endsWith('.min.js') && !VENDOR_JS.includes(file)
+    );
+    for (const file of sources) {
+        const raw = fs.readFileSync(path.join(jsDir, file), 'utf8');
+        const out = await minify({ [file]: raw }, { compress: {}, mangle: true, format: { comments: false } });
+        const minName = file.replace(/\.js$/, '.min.js');
+        fs.writeFileSync(path.join(jsDir, minName), out.code, 'utf8');
+        console.log(`Minified JS: ${minName} (${raw.length} -> ${out.code.length})`);
     }
+}
 
-    const editorJsPath = path.join(jsDir, `${mod}-editor.js`);
-    const minEditorJsPath = path.join(jsDir, `${mod}-editor.min.js`);
-    if (fs.existsSync(editorJsPath)) {
-        const raw = fs.readFileSync(editorJsPath, 'utf8');
-        fs.writeFileSync(minEditorJsPath, minifyJS(raw), 'utf8');
-        console.log(`Minified Editor JS: ${mod}-editor.min.js`);
+(async () => {
+    if (!process.argv.includes('--js-only')) {
+        buildCSS();
     }
+    await buildJS();
+    console.log('All assets minified successfully!');
+})().catch(error => {
+    console.error(error.message || error);
+    process.exit(1);
 });
-
-const gutenbergPath = path.join(jsDir, 'gutenberg-editor.js');
-const minGutenbergPath = path.join(jsDir, 'gutenberg-editor.min.js');
-if (fs.existsSync(gutenbergPath)) {
-    const raw = fs.readFileSync(gutenbergPath, 'utf8');
-    fs.writeFileSync(minGutenbergPath, minifyJS(raw), 'utf8');
-    console.log('Minified Gutenberg Editor JS: gutenberg-editor.min.js');
-}
-
-// wp-admin dashboard assets (not module-scoped, so not part of the `modules` loop above)
-const adminCssPath = path.join(cssDir, 'admin.css');
-const minAdminCssPath = path.join(cssDir, 'admin.min.css');
-if (fs.existsSync(adminCssPath)) {
-    const raw = fs.readFileSync(adminCssPath, 'utf8');
-    fs.writeFileSync(minAdminCssPath, minifyCSS(raw, 'admin.css'), 'utf8');
-    console.log('Minified CSS: admin.min.css');
-}
-
-const adminJsPath = path.join(jsDir, 'admin.js');
-const minAdminJsPath = path.join(jsDir, 'admin.min.js');
-if (fs.existsSync(adminJsPath)) {
-    const raw = fs.readFileSync(adminJsPath, 'utf8');
-    fs.writeFileSync(minAdminJsPath, minifyJS(raw), 'utf8');
-    console.log('Minified JS: admin.min.js');
-}
-
-console.log('All assets minified successfully!');
