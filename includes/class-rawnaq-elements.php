@@ -557,12 +557,15 @@ class Rawnaq_Elements {
      * Public AJAX: bump floating dock click counters.
      */
     public function ajax_dock_click() {
-        check_ajax_referer( 'rawnaq_dock_click', 'nonce' );
+        // No nonce on purpose: cached pages serve expired nonces and clicks were
+        // silently lost. The endpoint only bumps an allow-listed counter and is
+        // rate-limited per IP.
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing
         $type = isset( $_POST['type'] ) ? sanitize_key( wp_unslash( $_POST['type'] ) ) : '';
         if ( ! rawnaq_dock_track_click( $type ) ) {
             wp_send_json_error( [ 'message' => 'invalid' ], 400 );
         }
-        wp_send_json_success( [ 'ok' => 1 ] );
+        wp_send_json_success( null, 204 );
     }
 
     /**
@@ -749,8 +752,9 @@ class Rawnaq_Elements {
         );
         wp_localize_script( 'rawnaq-floating-dock', 'rawnaqDock', [
             'ajaxUrl'          => admin_url( 'admin-ajax.php' ),
-            'nonce'            => wp_create_nonce( 'rawnaq_dock_click' ),
             'defaultAvatarUrl' => rawnaq_asset_url( 'img/default-avatar.svg' ),
+            'i18n'             => function_exists( 'rawnaq_dock_i18n' ) ? rawnaq_dock_i18n() : [],
+            'debug'            => defined( 'WP_DEBUG' ) && WP_DEBUG,
         ] );
 
         // 5. Flow Chart

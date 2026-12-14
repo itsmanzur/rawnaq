@@ -7,6 +7,7 @@
     "build:js": "node bin/minify-assets.cjs --js-only"
   },
   "devDependencies": {
-    "terser": "5.31.6"
+    "clean-css": "5.3.3",
+    "terser": "5.51.4"
   }
 }

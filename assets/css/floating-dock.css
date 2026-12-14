@@ -1,11 +1,5 @@
 /* macOS-style Floating Dock — Professional Edition */
 .rawnaq-dock-editor-indicator {
-    display: none;
-}
-
-body.elementor-editor-active .rawnaq-dock-editor-indicator,
-.block-editor-block-list__block .rawnaq-dock-editor-indicator,
-.et-fb-root-ancestor .rawnaq-dock-editor-indicator {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -18,6 +12,21 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     margin: 10px 0;
     box-sizing: border-box;
     width: 100%;
+}
+
+.rawnaq-dock-editor-warning {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 10px 14px;
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: start;
 }
 
 .rawnaq-dock-editor-indicator .dashicons,
@@ -61,7 +70,7 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     --dock-badge-color: #ffffff;
 
     position: fixed;
-    bottom: calc(var(--dock-offset) + var(--dock-safe-offset));
+    bottom: calc(var(--dock-offset) + var(--dock-safe-offset) + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
     background: var(--dock-bg);
@@ -79,7 +88,7 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
 }
 
 .rawnaq-dock-container.pos-left {
-    left: var(--dock-offset);
+    left: calc(var(--dock-offset) + env(safe-area-inset-left, 0px));
     right: auto;
     bottom: 50%;
     transform: translateY(50%);
@@ -90,7 +99,7 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
 
 .rawnaq-dock-container.pos-right {
     left: auto;
-    right: var(--dock-offset);
+    right: calc(var(--dock-offset) + env(safe-area-inset-right, 0px));
     bottom: 50%;
     transform: translateY(50%);
     flex-direction: column;
@@ -122,8 +131,35 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     transform-origin: center;
 }
 
+span.rawnaq-dock-item {
+    cursor: default;
+}
+
+/* Current page: double ring plus a dot, so it does not rely on colour. */
+.rawnaq-dock-item.is-current,
+.rawnaq-dock-item[aria-current="page"] {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1e293b;
+}
+
+.rawnaq-dock-item.is-current::after,
+.rawnaq-dock-item[aria-current="page"]::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: #1e293b;
+    box-shadow: 0 0 0 1.5px #fff;
+    pointer-events: none;
+}
+
 .rawnaq-dock-item:focus-visible {
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.45), 0 4px 10px rgba(0, 0, 0, 0.05);
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
 }
 
 .rawnaq-dock-icon {
@@ -148,15 +184,20 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     transition: color 0.2s ease, font-size 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.rawnaq-dock-item:hover,
 .rawnaq-dock-item:focus-visible {
     color: var(--hover-color, #6366f1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-dock-item:not(span):hover {
+        color: var(--hover-color, #6366f1);
+    }
 }
 
 .rawnaq-dock-badge {
     position: absolute;
     top: -4px;
-    right: -4px;
+    inset-inline-end: -4px;
     min-width: 16px;
     height: 16px;
     padding: 0 4px;
@@ -181,7 +222,9 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     color: #fff;
     font-size: 11px;
     font-weight: 700;
-    padding: 6px 12px;
+    padding-block: 6px;
+    padding-inline: 12px;
+    text-align: start;
     border-radius: 8px;
     opacity: 0;
     pointer-events: none;
@@ -206,20 +249,36 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     transform: translateY(-50%) translateX(8px);
 }
 
-.rawnaq-dock-item:hover .rawnaq-dock-tooltip,
 .rawnaq-dock-item:focus-visible .rawnaq-dock-tooltip {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
 
-.rawnaq-dock-container.pos-left .rawnaq-dock-item:hover .rawnaq-dock-tooltip,
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-dock-item:hover .rawnaq-dock-tooltip {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
 .rawnaq-dock-container.pos-left .rawnaq-dock-item:focus-visible .rawnaq-dock-tooltip {
     transform: translateY(-50%) translateX(0);
 }
 
-.rawnaq-dock-container.pos-right .rawnaq-dock-item:hover .rawnaq-dock-tooltip,
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-dock-container.pos-left .rawnaq-dock-item:hover .rawnaq-dock-tooltip {
+        transform: translateY(-50%) translateX(0);
+    }
+}
+
 .rawnaq-dock-container.pos-right .rawnaq-dock-item:focus-visible .rawnaq-dock-tooltip {
     transform: translateY(-50%) translateX(0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-dock-container.pos-right .rawnaq-dock-item:hover .rawnaq-dock-tooltip {
+        transform: translateY(-50%) translateX(0);
+    }
 }
 
 .rawnaq-dock-mobile-label {
@@ -231,10 +290,11 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
         display: none !important;
     }
 
-    .rawnaq-dock-container {
-        bottom: calc(var(--dock-offset) + var(--dock-safe-offset)) !important;
-        left: 12px !important;
-        right: 12px !important;
+    .rawnaq-dock-container:not(.rawnaq-whatsapp-dock-mode) {
+        bottom: calc(var(--dock-offset) + var(--dock-safe-offset) + env(safe-area-inset-bottom, 0px)) !important;
+        left: max(12px, env(safe-area-inset-left, 0px)) !important;
+        right: max(12px, env(safe-area-inset-right, 0px)) !important;
+        top: auto !important;
         width: auto !important;
         transform: none !important;
         justify-content: space-around !important;
@@ -242,20 +302,13 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
         padding: 8px !important;
         gap: 4px !important;
         flex-direction: row !important;
+        flex-wrap: wrap;
         align-items: center !important;
     }
 
-    .rawnaq-dock-container.pos-left,
-    .rawnaq-dock-container.pos-right {
-        left: 12px !important;
-        right: 12px !important;
-        bottom: var(--dock-offset) !important;
-        top: auto !important;
-    }
-
     .rawnaq-dock-item {
-        width: 42px !important;
-        height: 42px !important;
+        width: 44px !important;
+        height: 44px !important;
         transform: none !important;
         flex-direction: column;
     }
@@ -266,14 +319,24 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
         font-size: 20px !important;
     }
 
-    .rawnaq-dock-tooltip {
+    .rawnaq-dock-item:not(:focus-visible) .rawnaq-dock-tooltip {
         display: none !important;
+    }
+
+    /* The bar is horizontal whatever the desktop position was. */
+    .rawnaq-dock-item:focus-visible .rawnaq-dock-tooltip {
+        top: auto !important;
+        bottom: 125% !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
     }
 
     .rawnaq-dock-container.mobile-labels .rawnaq-dock-item {
         width: auto !important;
-        min-width: 42px;
+        min-width: 44px;
         height: auto !important;
+        min-height: 44px;
         padding: 6px 8px;
         gap: 4px;
     }
@@ -346,11 +409,6 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     left: auto;
 }
 
-.rawnaq-dock-container.rawnaq-whatsapp-dock-mode .rawnaq-wa-main-trigger:focus-visible {
-    outline: 3px solid rgba(37, 211, 102, 0.45);
-    outline-offset: 2px;
-}
-
 .rawnaq-wa-offline-note {
     margin: 0 0 10px;
     padding: 8px 10px;
@@ -379,8 +437,10 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.rawnaq-wa-main-trigger:hover {
-    transform: scale(1.08) rotate(5deg);
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-wa-main-trigger:hover {
+        transform: scale(1.08) rotate(5deg);
+    }
 }
 
 /* Glow Pulse Animation */
@@ -413,7 +473,7 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
 .rawnaq-wa-main-trigger .online-dot {
     position: absolute;
     bottom: 2px;
-    right: 2px;
+    inset-inline-end: 2px;
     width: 12px;
     height: 12px;
     border-radius: 50%;
@@ -433,7 +493,7 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
 .rawnaq-wa-main-trigger .offline-badge {
     position: absolute;
     top: -4px;
-    right: -4px;
+    inset-inline-end: -4px;
     background: #ef4444;
     color: #fff;
     font-size: 8px;
@@ -451,19 +511,22 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     gap: 10px;
     opacity: 0;
     pointer-events: none;
+    visibility: hidden;
     transform: scale(0.6) translateY(20px);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), visibility 0s linear 0.3s;
 }
 
 .rawnaq-wa-secondary-tray.is-open {
     opacity: 1;
     pointer-events: auto;
+    visibility: visible;
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), visibility 0s;
     transform: scale(1) translateY(0);
 }
 
 .rawnaq-sec-btn {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: #fff;
     border: 1px solid #e2e8f0;
@@ -478,9 +541,11 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     transition: transform 0.2s, background 0.2s;
 }
 
-.rawnaq-sec-btn:hover {
-    transform: scale(1.08);
-    background: #f8fafc;
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-sec-btn:hover {
+        transform: scale(1.08);
+        background: #f8fafc;
+    }
 }
 
 /* Greeting message bubble */
@@ -526,8 +591,10 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     line-height: 1;
 }
 
-.rawnaq-wa-greet-close:hover {
-    color: #ef4444;
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-wa-greet-close:hover {
+        color: #ef4444;
+    }
 }
 
 /* Multi-Agent Select Drawer */
@@ -543,8 +610,9 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     z-index: 9999;
     opacity: 0;
     pointer-events: none;
+    visibility: hidden;
     transform: scale(0.8) translateY(30px);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), visibility 0s linear 0.3s;
     overflow: hidden;
 }
 
@@ -556,6 +624,8 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
 .rawnaq-wa-drawer.is-open {
     opacity: 1;
     pointer-events: auto;
+    visibility: visible;
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), visibility 0s;
     transform: scale(1) translateY(0);
 }
 
@@ -598,9 +668,11 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     transition: background 0.2s, border-color 0.2s;
 }
 
-.rawnaq-wa-agent-row:hover {
-    background: #f1f5f9;
-    border-color: #e2e8f0;
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-wa-agent-row:hover {
+        background: #f1f5f9;
+        border-color: #e2e8f0;
+    }
 }
 
 .rawnaq-wa-agent-row .agent-avatar {
@@ -608,7 +680,7 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     height: 40px;
     border-radius: 50%;
     object-fit: cover;
-    margin-right: 12px;
+    margin-inline-end: 12px;
     border: 2px solid #e2e8f0;
 }
 
@@ -635,8 +707,10 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     transition: transform 0.2s;
 }
 
-.rawnaq-wa-agent-row:hover .agent-connect-icon {
-    transform: translateX(4px);
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-wa-agent-row:hover .agent-connect-icon {
+        transform: translateX(4px);
+    }
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -656,12 +730,17 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     justify-content: center;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    padding: 12px;
+    box-sizing: border-box;
 }
 
 .rawnaq-wa-qr-modal.is-show {
     opacity: 1;
     pointer-events: auto;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0s;
 }
 
 .rawnaq-wa-qr-content {
@@ -670,6 +749,9 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     border-radius: 20px;
     box-shadow: 0 20px 40px rgba(0,0,0,0.15);
     max-width: 340px;
+    max-height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
     width: 100%;
     text-align: center;
     position: relative;
@@ -716,8 +798,10 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     padding: 4px;
 }
 
-.rawnaq-wa-qr-close:hover {
-    color: #ef4444;
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-wa-qr-close:hover {
+        color: #ef4444;
+    }
 }
 
 .rawnaq-wa-qr-content h5 {
@@ -757,12 +841,14 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     margin-bottom: 4px;
 }
 
-.rawnaq-wa-qr-open.is-primary:hover,
-.rawnaq-wa-qr-open:not(.is-secondary):hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
-    background: #1ebe57;
-    color: #fff !important;
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-wa-qr-open.is-primary:hover,
+    .rawnaq-wa-qr-open:not(.is-secondary):hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        background: #1ebe57;
+        color: #fff !important;
+    }
 }
 
 .rawnaq-wa-qr-open.is-secondary {
@@ -773,9 +859,11 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     font-weight: 600;
 }
 
-.rawnaq-wa-qr-open.is-secondary:hover {
-    background: #e2e8f0;
-    color: #0f172a !important;
+@media (hover: hover) and (pointer: fine) {
+    .rawnaq-wa-qr-open.is-secondary:hover {
+        background: #e2e8f0;
+        color: #0f172a !important;
+    }
 }
 
 .rawnaq-wa-qr-open-icon {
@@ -898,4 +986,349 @@ body.elementor-editor-active .rawnaq-dock-editor-indicator,
     margin: 0;
     font-size: 12px;
     color: #0f766e;
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * WHATSAPP DOCK: CORNER STACK, HIT AREAS, TOUCH TARGETS
+ * ───────────────────────────────────────────────────────────── */
+/* The wrapper only positions its children; it must never swallow taps. */
+.rawnaq-dock-container.rawnaq-whatsapp-dock-mode {
+    width: auto;
+    pointer-events: none;
+}
+
+.rawnaq-whatsapp-dock-mode .rawnaq-wa-main-trigger,
+.rawnaq-whatsapp-dock-mode .rawnaq-wa-greet,
+.rawnaq-whatsapp-dock-mode noscript a {
+    pointer-events: auto;
+}
+
+.rawnaq-whatsapp-dock-mode .rawnaq-wa-greet.is-fadeout {
+    pointer-events: none;
+}
+
+.rawnaq-whatsapp-dock-mode noscript a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 18px;
+    border-radius: 999px;
+    background: #25d366;
+    color: #0b3d20;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+}
+
+/* Keep the button in the corner: the greeting sits above the stack. */
+.rawnaq-whatsapp-dock-mode .rawnaq-wa-greet {
+    order: -1;
+    box-sizing: border-box;
+    max-width: min(260px, calc(100vw - 24px));
+    min-height: 44px;
+    padding-inline-end: 44px;
+    text-align: start;
+}
+
+.rawnaq-wa-greet p {
+    margin: 0;
+}
+
+.rawnaq-wa-greet-close,
+.rawnaq-wa-drawer-close,
+.rawnaq-wa-qr-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+}
+
+.rawnaq-wa-greet-close {
+    top: 0;
+    right: auto;
+    inset-inline-end: 0;
+}
+
+.rawnaq-wa-drawer-close {
+    margin-block: -10px;
+    margin-inline-end: -12px;
+    color: inherit;
+}
+
+.rawnaq-wa-qr-close {
+    top: 4px;
+    right: auto;
+    inset-inline-end: 4px;
+}
+
+.rawnaq-wa-qr-content h5 {
+    padding-inline: 32px;
+}
+
+.rawnaq-wa-qr-open,
+.rawnaq-wa-lead-submit {
+    min-height: 44px;
+}
+
+.rawnaq-wa-lead-form {
+    padding: 12px;
+}
+
+.rawnaq-wa-lead-form input {
+    min-height: 44px;
+}
+
+.rawnaq-wa-lead-form label,
+.rawnaq-wa-offline-note,
+.rawnaq-wa-lead-note,
+.rawnaq-wa-drawer-header h4 {
+    text-align: start;
+}
+
+.rawnaq-wa-agent-row {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    font: inherit;
+    text-align: start;
+}
+
+.rawnaq-wa-drawer {
+    max-width: calc(100vw - 24px);
+}
+
+/* Screen-reader-only text. */
+.rawnaq-dock-sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Keyboard focus: blue ring with a white gap, readable on light and dark. */
+.rawnaq-wa-main-trigger:focus-visible,
+.rawnaq-wa-agent-row:focus-visible,
+.rawnaq-sec-btn:focus-visible,
+.rawnaq-wa-greet-close:focus-visible,
+.rawnaq-wa-qr-close:focus-visible,
+.rawnaq-wa-qr-open:focus-visible,
+.rawnaq-wa-lead-form input:focus-visible,
+.rawnaq-wa-lead-form textarea:focus-visible,
+.rawnaq-wa-lead-submit:focus-visible,
+.rawnaq-whatsapp-dock-mode noscript a:focus-visible {
+    outline: 3px solid #2563eb !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 2px #fff !important;
+}
+
+.rawnaq-wa-drawer-close:focus-visible {
+    outline: 3px solid #0f172a !important;
+    outline-offset: -3px !important;
+    box-shadow: inset 0 0 0 5px #fff !important;
+}
+
+/* Right-to-left: the dock stays on the chosen physical side. */
+[dir="rtl"] .rawnaq-dock-container.rawnaq-whatsapp-dock-mode.pos-right {
+    align-items: flex-start;
+}
+
+[dir="rtl"] .rawnaq-dock-container.rawnaq-whatsapp-dock-mode.pos-left {
+    align-items: flex-end;
+}
+
+[dir="rtl"] .rawnaq-wa-agent-row .agent-connect-icon {
+    transform: scaleX(-1);
+}
+
+@media (max-width: 767px) {
+    .rawnaq-dock-container.rawnaq-whatsapp-dock-mode.pos-left,
+    .rawnaq-dock-container.rawnaq-whatsapp-dock-mode.pos-right {
+        bottom: calc(var(--dock-offset) + var(--dock-safe-offset) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .rawnaq-dock-container.rawnaq-whatsapp-dock-mode.pos-right {
+        right: max(12px, env(safe-area-inset-right, 0px));
+    }
+
+    .rawnaq-dock-container.rawnaq-whatsapp-dock-mode.pos-left {
+        left: max(12px, env(safe-area-inset-left, 0px));
+    }
+
+    .rawnaq-dock-container.rawnaq-whatsapp-dock-mode .rawnaq-wa-drawer {
+        bottom: calc(var(--dock-offset) + var(--dock-safe-offset) + env(safe-area-inset-bottom, 0px) + 72px);
+        left: max(12px, env(safe-area-inset-left, 0px));
+        right: max(12px, env(safe-area-inset-right, 0px));
+        width: auto;
+        max-width: 360px;
+        margin-left: auto;
+    }
+
+    .rawnaq-dock-container.rawnaq-whatsapp-dock-mode.pos-left .rawnaq-wa-drawer {
+        margin-left: 0;
+        margin-right: auto;
+    }
+
+    .rawnaq-wa-agents-list {
+        max-height: min(300px, 45vh);
+    }
+}
+
+/* With other channels on screen the drawer opens beside them, not over them. */
+.rawnaq-whatsapp-dock-mode .rawnaq-wa-secondary-tray ~ .rawnaq-wa-drawer {
+    bottom: calc(var(--dock-offset) + var(--dock-safe-offset) + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - var(--dock-offset) - 80px);
+}
+
+.rawnaq-whatsapp-dock-mode.pos-right .rawnaq-wa-secondary-tray ~ .rawnaq-wa-drawer {
+    right: calc(var(--dock-offset) + 68px + env(safe-area-inset-right, 0px));
+}
+
+.rawnaq-whatsapp-dock-mode.pos-left .rawnaq-wa-secondary-tray ~ .rawnaq-wa-drawer {
+    left: calc(var(--dock-offset) + 68px + env(safe-area-inset-left, 0px));
+}
+
+@media (max-width: 767px) {
+    .rawnaq-whatsapp-dock-mode.pos-right .rawnaq-wa-secondary-tray ~ .rawnaq-wa-drawer {
+        left: 12px;
+        right: calc(max(12px, env(safe-area-inset-right, 0px)) + 68px);
+        max-width: 360px;
+    }
+
+    .rawnaq-whatsapp-dock-mode.pos-left .rawnaq-wa-secondary-tray ~ .rawnaq-wa-drawer {
+        left: calc(max(12px, env(safe-area-inset-left, 0px)) + 68px);
+        right: 12px;
+        max-width: 360px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * HIDE ON SCROLL (opt-in: .has-autohide, toggled by .is-scroll-hidden)
+ * ───────────────────────────────────────────────────────────── */
+.rawnaq-dock-container.has-autohide {
+    transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.rawnaq-dock-container.is-scroll-hidden:not(:focus-within):not(.is-expanded) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rawnaq-dock-container.is-scroll-hidden:not(:focus-within):not(.is-expanded) * {
+    pointer-events: none !important;
+}
+
+.rawnaq-dock-container.pos-bottom.is-scroll-hidden:not(:focus-within):not(.is-expanded) {
+    transform: translateX(-50%) translateY(calc(100% + var(--dock-offset) + var(--dock-safe-offset) + env(safe-area-inset-bottom, 0px)));
+}
+
+.rawnaq-dock-container.pos-left.is-scroll-hidden:not(:focus-within):not(.is-expanded) {
+    transform: translateY(50%) translateX(calc(-100% - var(--dock-offset) - env(safe-area-inset-left, 0px)));
+}
+
+.rawnaq-dock-container.pos-right.is-scroll-hidden:not(:focus-within):not(.is-expanded) {
+    transform: translateY(50%) translateX(calc(100% + var(--dock-offset) + env(safe-area-inset-right, 0px)));
+}
+
+.rawnaq-dock-container.rawnaq-whatsapp-dock-mode.pos-left.is-scroll-hidden:not(:focus-within):not(.is-expanded) {
+    transform: translateX(calc(-100% - var(--dock-offset) - env(safe-area-inset-left, 0px)));
+}
+
+.rawnaq-dock-container.rawnaq-whatsapp-dock-mode.pos-right.is-scroll-hidden:not(:focus-within):not(.is-expanded) {
+    transform: translateX(calc(100% + var(--dock-offset) + env(safe-area-inset-right, 0px)));
+}
+
+@media (max-width: 767px) {
+    .rawnaq-dock-container:not(.rawnaq-whatsapp-dock-mode).is-scroll-hidden:not(:focus-within) {
+        transform: translateY(calc(100% + var(--dock-offset) + var(--dock-safe-offset) + env(safe-area-inset-bottom, 0px))) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rawnaq-dock-container.has-autohide,
+    .rawnaq-wa-main-trigger,
+    .rawnaq-wa-secondary-tray,
+    .rawnaq-wa-secondary-tray.is-open,
+    .rawnaq-wa-drawer,
+    .rawnaq-wa-drawer.is-open,
+    .rawnaq-wa-qr-modal,
+    .rawnaq-wa-qr-modal.is-show,
+    .rawnaq-wa-qr-content,
+    .rawnaq-wa-greet {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .rawnaq-wa-main-trigger .pulse-ring {
+        animation: none !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .rawnaq-dock-container:not(.rawnaq-whatsapp-dock-mode),
+    .rawnaq-wa-drawer,
+    .rawnaq-wa-greet,
+    .rawnaq-wa-qr-content,
+    .rawnaq-dock-badge,
+    .rawnaq-wa-main-trigger .offline-badge {
+        border: 1px solid CanvasText !important;
+    }
+
+    .rawnaq-dock-item,
+    .rawnaq-sec-btn,
+    .rawnaq-wa-main-trigger,
+    .rawnaq-wa-agent-row,
+    .rawnaq-wa-lead-submit,
+    .rawnaq-wa-qr-open,
+    .rawnaq-whatsapp-dock-mode noscript a {
+        border: 1px solid ButtonText !important;
+    }
+
+    .rawnaq-dock-item.is-current,
+    .rawnaq-dock-item[aria-current="page"] {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+
+    .rawnaq-dock-item.is-current::after,
+    .rawnaq-dock-item[aria-current="page"]::after {
+        forced-color-adjust: none;
+        background: Highlight;
+    }
+
+    .rawnaq-dock-item:focus-visible,
+    .rawnaq-wa-main-trigger:focus-visible,
+    .rawnaq-wa-agent-row:focus-visible,
+    .rawnaq-sec-btn:focus-visible,
+    .rawnaq-wa-drawer-close:focus-visible,
+    .rawnaq-wa-greet-close:focus-visible,
+    .rawnaq-wa-qr-close:focus-visible,
+    .rawnaq-wa-qr-open:focus-visible,
+    .rawnaq-wa-lead-form input:focus-visible,
+    .rawnaq-wa-lead-form textarea:focus-visible,
+    .rawnaq-wa-lead-submit:focus-visible {
+        outline: 3px solid Highlight !important;
+    }
+
+    .rawnaq-wa-main-trigger .online-dot,
+    .rawnaq-wa-qr-open-icon {
+        forced-color-adjust: none;
+    }
+
+    .rawnaq-wa-qr-open-icon {
+        background: ButtonText;
+    }
 }

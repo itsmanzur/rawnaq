@@ -241,7 +241,8 @@ class Rawnaq_Gutenberg_Loader {
                     'secMessenger'      => [ 'type' => 'string', 'default' => '' ],
                     'secEmail'          => [ 'type' => 'string', 'default' => '' ],
                     'secTelegram'       => [ 'type' => 'string', 'default' => '' ],
-                    'timezone'          => [ 'type' => 'string', 'default' => 'Asia/Dhaka' ],
+                    'timezone'          => [ 'type' => 'string', 'default' => '' ],
+                    'defaultCountry'    => [ 'type' => 'string', 'default' => '' ],
                     'scheduleJson'      => [
                         'type'    => 'string',
                         'default' => '{"mon":{"enabled":true,"open":"09:00","close":"18:00"},"tue":{"enabled":true,"open":"09:00","close":"18:00"},"wed":{"enabled":true,"open":"09:00","close":"18:00"},"thu":{"enabled":true,"open":"09:00","close":"18:00"},"fri":{"enabled":true,"open":"09:00","close":"18:00"},"sat":{"enabled":false,"open":"09:00","close":"18:00"},"sun":{"enabled":false,"open":"09:00","close":"18:00"}}',
@@ -262,6 +263,7 @@ class Rawnaq_Gutenberg_Loader {
                     'visIncludeFront'   => [ 'type' => 'boolean', 'default' => false ],
                     'visIncludeProducts'=> [ 'type' => 'boolean', 'default' => false ],
                     'trackClicks'       => [ 'type' => 'boolean', 'default' => true ],
+                    'autohide'          => [ 'type' => 'boolean', 'default' => false ],
                 ]
             ] );
         }
@@ -1079,7 +1081,8 @@ class Rawnaq_Gutenberg_Loader {
             'secMessenger'     => '',
             'secEmail'         => '',
             'secTelegram'      => '',
-            'timezone'         => 'Asia/Dhaka',
+            'timezone'         => '',
+            'defaultCountry'   => '',
             'scheduleJson'     => '{}',
             'offHoursBehavior' => 'offline_badge',
             'offHoursRedirect' => '',
@@ -1097,6 +1100,7 @@ class Rawnaq_Gutenberg_Loader {
             'visIncludeFront'  => false,
             'visIncludeProducts' => false,
             'trackClicks'      => true,
+            'autohide'         => false,
         ] );
 
         if ( ! rawnaq_dock_is_visible( [
@@ -1115,144 +1119,49 @@ class Rawnaq_Gutenberg_Loader {
 
         $track_clicks = ! isset( $a['trackClicks'] ) || ! empty( $a['trackClicks'] );
 
-        $items = json_decode( $a['itemsJson'], true ) ?: [];
-        $pos   = $is_wa
-            ? sanitize_html_class( $a['positionWa'] ?: 'right' )
-            : sanitize_html_class( $a['position'] ?: 'bottom' );
-        if ( $is_wa && ! in_array( $pos, [ 'left', 'right' ], true ) ) {
-            $pos = 'right';
-        }
-        if ( ! $is_wa && ! in_array( $pos, [ 'bottom', 'left', 'right' ], true ) ) {
-            $pos = 'bottom';
-        }
-
-        $classes = [ 'rawnaq-dock-container', 'pos-' . $pos ];
-        if ( $is_wa ) {
-            $classes[] = 'rawnaq-whatsapp-dock-mode';
-        }
-        if ( ! empty( $a['hideMobile'] ) ) {
-            $classes[] = 'hide-mobile';
-        }
-        if ( ! empty( $a['hideDesktop'] ) ) {
-            $classes[] = 'hide-desktop';
-        }
-        if ( ! empty( $a['mobileLabels'] ) ) {
-            $classes[] = 'mobile-labels';
-        }
-
-        $style_parts = [
-            '--dock-offset:' . absint( $a['offset'] ) . 'px',
-            '--dock-safe-offset:' . absint( $a['safeOffset'] ) . 'px',
-            '--dock-bg:' . esc_attr( $a['dockBg'] ),
-            '--dock-border:' . esc_attr( $a['dockBorder'] ),
-            '--dock-blur:' . absint( $a['dockBlur'] ) . 'px',
-            '--dock-radius:' . absint( $a['dockRadius'] ) . 'px',
-            '--dock-gap:' . absint( $a['dockGap'] ) . 'px',
-            '--dock-pad:' . absint( $a['dockPad'] ) . 'px',
-            '--dock-item-bg:' . esc_attr( sanitize_hex_color( $a['itemBg'] ) ?: '#ffffff' ),
-            '--dock-icon:' . esc_attr( sanitize_hex_color( $a['iconColor'] ) ?: '#444444' ),
-            '--dock-item-size:' . absint( $a['itemSize'] ) . 'px',
-            '--dock-item-radius:' . absint( $a['itemRadius'] ) . 'px',
-            '--dock-badge-bg:' . esc_attr( sanitize_hex_color( $a['badgeBg'] ) ?: '#ef4444' ),
-            '--dock-badge-color:' . esc_attr( sanitize_hex_color( $a['badgeColor'] ) ?: '#ffffff' ),
+        $cfg = [
+            'whatsapp'      => $is_wa,
+            'position'      => $is_wa ? $a['positionWa'] : $a['position'],
+            'hide_mobile'   => ! empty( $a['hideMobile'] ),
+            'hide_desktop'  => ! empty( $a['hideDesktop'] ),
+            'mobile_labels' => ! empty( $a['mobileLabels'] ),
+            'magnify'       => ! empty( $a['magnify'] ),
+            'max_scale'     => floatval( $a['maxScale'] ),
+            'item_size'     => absint( $a['itemSize'] ),
+            'track_clicks'  => $track_clicks,
+            'autohide'      => ! empty( $a['autohide'] ),
+            'sizes'         => [
+                '--dock-offset'      => $a['offset'],
+                '--dock-safe-offset' => $a['safeOffset'],
+                '--dock-blur'        => $a['dockBlur'],
+                '--dock-radius'      => $a['dockRadius'],
+                '--dock-gap'         => $a['dockGap'],
+                '--dock-pad'         => $a['dockPad'],
+                '--dock-item-size'   => $a['itemSize'],
+                '--dock-item-radius' => $a['itemRadius'],
+            ],
+            'colors'        => [
+                '--dock-bg'          => [ $a['dockBg'], 'rgba(255,255,255,0.55)' ],
+                '--dock-border'      => [ $a['dockBorder'], 'rgba(255,255,255,0.5)' ],
+                '--dock-item-bg'     => [ $a['itemBg'], '#ffffff' ],
+                '--dock-icon'        => [ $a['iconColor'], '#444444' ],
+                '--dock-badge-bg'    => [ $a['badgeBg'], '#ef4444' ],
+                '--dock-badge-color' => [ $a['badgeColor'], '#ffffff' ],
+            ],
         ];
-        $style = implode( ';', $style_parts ) . ';';
 
-        $magnify   = ! empty( $a['magnify'] );
-        $max_scale = floatval( $a['maxScale'] );
-        if ( $max_scale < 1.1 ) {
-            $max_scale = 1.6;
-        }
-
-        $wa_attr = '';
         if ( $is_wa ) {
-            $agents_raw = json_decode( $a['agentsJson'], true );
-            $agents     = [];
-            if ( is_array( $agents_raw ) ) {
-                foreach ( $agents_raw as $agent ) {
-                    $agents[] = [
-                        'name'   => sanitize_text_field( $agent['name'] ?? '' ),
-                        'role'   => sanitize_text_field( $agent['role'] ?? '' ),
-                        'number' => sanitize_text_field( $agent['number'] ?? '' ) ?: ( function_exists( 'rawnaq_get_default_wa_number' ) ? rawnaq_get_default_wa_number() : '' ),
-                        'avatar' => ! empty( $agent['avatar'] ) ? esc_url_raw( $agent['avatar'] ) : '',
-                        'msg'    => sanitize_textarea_field( $agent['msg'] ?? '' ),
-                    ];
-                }
-            }
-            $schedule = json_decode( $a['scheduleJson'], true );
-            if ( ! is_array( $schedule ) ) {
-                $schedule = [];
-            }
-            $wa_cfg = [
-                'whatsappMode'     => true,
-                'primaryChannel'   => sanitize_key( $a['primaryChannel'] ?: 'whatsapp' ),
-                'agents'           => $agents,
-                'defaultMsg'       => sanitize_textarea_field( $a['defaultMsg'] ?? '' ),
-                'pageContext'      => function_exists( 'rawnaq_get_wa_page_context' ) ? rawnaq_get_wa_page_context() : [],
-                'secCall'          => sanitize_text_field( $a['secCall'] ),
-                'secMessenger'     => sanitize_text_field( $a['secMessenger'] ),
-                'secEmail'         => sanitize_email( $a['secEmail'] ),
-                'secTelegram'      => sanitize_text_field( $a['secTelegram'] ),
-                'timezone'         => sanitize_text_field( $a['timezone'] ?: 'Asia/Dhaka' ),
-                'schedule'         => $schedule,
-                'offHoursBehavior' => sanitize_key( $a['offHoursBehavior'] ?: 'offline_badge' ),
-                'offHoursRedirect' => esc_url_raw( $a['offHoursRedirect'] ),
-                'offHoursEmail'    => sanitize_email( $a['offHoursEmail'] ?? '' ),
-                'offHoursFormNote' => sanitize_textarea_field( $a['offHoursFormNote'] ?? '' ),
-                'qrFallback'       => ( $a['desktopAction'] ?? 'choice' ) !== 'web',
-                'desktopAction'    => in_array( ( $a['desktopAction'] ?? 'choice' ), [ 'choice', 'web', 'qr' ], true )
-                    ? ( $a['desktopAction'] ?? 'choice' )
-                    : 'choice',
-                'triggerDelay'     => absint( $a['triggerDelay'] ),
-                'triggerScroll'    => absint( $a['triggerScroll'] ),
-                'greetingText'     => sanitize_text_field( $a['greetingText'] ),
-                'trackClicks'      => $track_clicks,
-                'statusOverride'   => function_exists( 'rawnaq_dock_get_status_override' ) ? rawnaq_dock_get_status_override() : 'auto',
-            ];
-            $wa_attr = rawurlencode( wp_json_encode( $wa_cfg ) );
+            // The config keys match the attribute names, apart from the JSON ones.
+            $cfg['wa'] = rawnaq_dock_wa_config( array_merge( $a, [
+                'agents'      => $a['agentsJson'],
+                'schedule'    => $a['scheduleJson'],
+                'trackClicks' => $track_clicks,
+            ] ) );
+        } else {
+            $cfg['items'] = rawnaq_dock_normalize_items( rawnaq_dock_decode_json( $a['itemsJson'] ), 'gutenberg' );
         }
 
-        ob_start();
-        ?>
-        <nav class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"
-             style="<?php echo esc_attr( $style ); ?>"
-             aria-label="<?php echo esc_attr__( 'Floating dock', 'rawnaq' ); ?>"
-             data-magnify="<?php echo $magnify ? '1' : '0'; ?>"
-             data-max-scale="<?php echo esc_attr( $max_scale ); ?>"
-             data-base-size="<?php echo esc_attr( absint( $a['itemSize'] ) ); ?>"
-             data-track-clicks="<?php echo $track_clicks ? '1' : '0'; ?>"
-             <?php if ( $wa_attr ) : ?>
-             data-wa-dock="<?php echo esc_attr( $wa_attr ); ?>"
-             <?php endif; ?>>
-            <?php if ( ! $is_wa ) : ?>
-                <?php foreach ( $items as $item ) :
-                    $label  = $item['label'] ?? '';
-                    $icon   = $item['icon'] ?? 'dashicons-admin-generic';
-                    $link   = ! empty( $item['link'] ) ? $item['link'] : '#';
-                    $target = ( isset( $item['target'] ) && $item['target'] === '_blank' ) ? '_blank' : '_self';
-                    $rel_value = $target === '_blank' ? 'noopener' : '';
-                    $badge  = trim( (string) ( $item['badge'] ?? '' ) );
-                    $color  = sanitize_hex_color( $item['color'] ?? '' ) ?: '#6366f1';
-                    ?>
-                    <a class="rawnaq-dock-item"
-                       href="<?php echo esc_url( $link ); ?>"
-                       target="<?php echo esc_attr( $target ); ?>"<?php if ( $rel_value ) : ?> rel="<?php echo esc_attr( $rel_value ); ?>"<?php endif; ?>
-                       style="--hover-color: <?php echo esc_attr( $color ); ?>;"
-                       aria-label="<?php echo esc_attr( $label ); ?>">
-                        <span class="rawnaq-dock-icon"><span class="dashicons <?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span></span>
-                        <?php if ( $badge !== '' ) : ?>
-                            <span class="rawnaq-dock-badge"><?php echo esc_html( $badge ); ?></span>
-                        <?php endif; ?>
-                        <?php if ( $label ) : ?>
-                            <span class="rawnaq-dock-tooltip"><?php echo esc_html( $label ); ?></span>
-                            <span class="rawnaq-dock-mobile-label"><?php echo esc_html( $label ); ?></span>
-                        <?php endif; ?>
-                    </a>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        </nav>
-        <?php
-        return ob_get_clean();
+        return rawnaq_dock_markup( $cfg );
     }
 
     public function render_flow_chart_block( $attributes ) {

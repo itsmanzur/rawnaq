@@ -2,9 +2,9 @@
 Contributors: itsmanzur, readscope
 Tags: elementor addons, gutenberg blocks, divi modules, architecture, interior design
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,9 @@ Rawnaq may call the following third-party services when you enable related featu
 * **YouTube (youtube-nocookie.com)** — Optional. When a Bento Grid video cell uses a YouTube link, the visitor's browser loads the video in an iframe from the privacy-enhanced youtube-nocookie.com domain. [YouTube](https://www.youtube.com/) · [Terms](https://www.youtube.com/t/terms) · [Privacy Policy](https://policies.google.com/privacy)
 * **Vimeo (player.vimeo.com)** — Optional. When a Bento Grid video cell uses a Vimeo link, the visitor's browser loads the video in an iframe from player.vimeo.com. [Vimeo](https://vimeo.com/) · [Terms](https://vimeo.com/terms) · [Privacy Policy](https://vimeo.com/privacy)
 * **Custom webhook / Slack incoming URL** — Optional. Smart Form can POST submission JSON to a URL you provide (e.g. Slack Incoming Webhooks). Only the endpoint you configure is contacted.
+* **WhatsApp (wa.me), Messenger (m.me), Telegram (t.me)** — Optional outbound links in the Floating Dock, opened only when a visitor clicks them. The QR code is generated locally in the visitor's browser; no data is sent to create it. [Messenger Terms](https://www.facebook.com/legal/terms) · [Meta Privacy Policy](https://www.facebook.com/privacy/policy) · [Telegram Terms](https://telegram.org/tos) · [Telegram Privacy Policy](https://telegram.org/privacy)
+
+The Floating Dock uses the browser's sessionStorage and localStorage only for a "greeting already shown" flag and queued click-type counters. No personal data is stored there.
 
 = Third-party libraries =
 
@@ -151,6 +154,28 @@ Source code: https://github.com/itsmanzur/rawnaq
 10. Case-Study Grid – Portfolio showcase grid with category filters and interactive modal lightbox.
 
 == Changelog ==
+
+= 1.8.0 =
+* Fixed: WhatsApp dock position on mobile, and an invisible strip beside the button that blocked taps.
+* Fixed: The agent drawer no longer covers the call, Messenger, email and Telegram buttons.
+* Fixed: Click counters were inflated after resizing the window.
+* Fixed: The WhatsApp dock failed to appear when browser storage was blocked.
+* Fixed: Divi WhatsApp mode always showed "Off".
+* Fixed: Overnight business hours (for example 22:00 to 02:00), and a 00:00 opening time.
+* Fixed: The offline lead form no longer claims a message was received; it opens the visitor's email app.
+* Fixed: Phone numbers typed in local format (set the new default country code). A WhatsApp agent whose number cannot work is hidden.
+* Fixed: Short hotline numbers work on the call button.
+* Fixed: Elementor style settings stay applied on the frontend. If a dock shadow or tablet/mobile offset is missing, use Elementor > Tools > Clear Files & Data.
+* Security: Colour values are sanitized in the Gutenberg, Divi and Elementor docks.
+* Security: Click tracking no longer breaks on cached pages.
+* Improved: One shared renderer for Elementor, Gutenberg and Divi. Divi gains all WhatsApp options.
+* Improved: WhatsApp dock texts are translatable.
+* Improved: Lighter magnify effect, and all scripts are now properly minified.
+* Improved: Accessibility: 44px touch targets, current-page marker, landmarks, focus rings and forced-colours support.
+* New: Active page highlight.
+* New: "Hide on scroll down" option.
+* New: Default country code for WhatsApp numbers.
+* New: A plain WhatsApp link for visitors without JavaScript.
 
 = 1.7.0 =
 * Security: Bento Grid cells showing a specific post no longer expose draft, private, scheduled or password-protected posts to visitors who cannot read them.
@@ -277,6 +302,9 @@ Source code: https://github.com/itsmanzur/rawnaq
 * On-demand assets, vanilla JS frontend, Elements Manager, WPML config, and documented optional third-party services (Fonts, reCAPTCHA, WhatsApp, webhooks).
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+Purge page, object and CDN caches after updating. Docks with no timezone chosen now use the site timezone, and Divi WhatsApp docks follow Monday to Friday, 9 to 6, until changed. Please check your business hours.
 
 = 1.7.0 =
 Bento Grid security, accessibility and responsive fixes. Specific-post cells now respect post visibility. Please purge any page, CDN and object cache after updating so cached pages pick up the new Bento Grid markup and styles.

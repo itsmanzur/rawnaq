@@ -14,13 +14,60 @@ class Rawnaq_ET_Floating_Dock extends ET_Builder_Module {
 	public $slug       = 'rawnaq_et_floating_dock';
 	public $vb_support = 'on';
 
+	const DEFAULT_GREETING  = 'আসসালামু আলাইকুম, সাহায্য লাগবে?';
+	const DEFAULT_MESSAGE   = 'আসসালামু আলাইকুম, আমি {pageTitle} থেকে যোগাযোগ করছি।';
+	const DEFAULT_FORM_NOTE = 'We are offline right now. Leave a message and we will reply by email.';
+
 	public function init() {
 		$this->name            = esc_html__( 'Rawnaq Floating Dock', 'rawnaq' );
 		$this->icon_path       = 'admin-links';
 		$this->main_css_element = '%%order_class%% .rawnaq-dock-container';
 	}
 
+	public function get_settings_modal_toggles() {
+		return [
+			'general' => [
+				'toggles' => [
+					'main_content' => esc_html__( 'Dock', 'rawnaq' ),
+					'items'        => esc_html__( 'Items and Agents', 'rawnaq' ),
+					'whatsapp'     => esc_html__( 'WhatsApp Contact Mode', 'rawnaq' ),
+					'visibility'   => esc_html__( 'Page Visibility', 'rawnaq' ),
+					'style'        => esc_html__( 'Style', 'rawnaq' ),
+				],
+			],
+		];
+	}
+
+	/** A text/select field that only shows in WhatsApp mode. */
+	private function wa_field( $label, $type, $default = '', $extra = [] ) {
+		return array_merge( [
+			'label'           => $label,
+			'type'            => $type,
+			'option_category' => 'basic_option',
+			'default'         => $default,
+			'show_if'         => [ 'whatsapp_mode' => 'on' ],
+			'toggle_slug'     => 'whatsapp',
+		], $extra );
+	}
+
+	private function toggle_field( $label, $default, $toggle, $extra = [] ) {
+		return array_merge( [
+			'label'           => $label,
+			'type'            => 'yes_no_button',
+			'option_category' => 'configuration',
+			'options'         => [
+				'off' => esc_html__( 'No', 'rawnaq' ),
+				'on'  => esc_html__( 'Yes', 'rawnaq' ),
+			],
+			'default'         => $default,
+			'toggle_slug'     => $toggle,
+		], $extra );
+	}
+
 	public function get_fields() {
+		$timezones = function_exists( 'rawnaq_dock_timezone_options' ) ? rawnaq_dock_timezone_options() : [];
+		$schedule  = function_exists( 'rawnaq_dock_default_schedule' ) ? wp_json_encode( rawnaq_dock_default_schedule() ) : '';
+
 		return [
 			'dock_position' => [
 				'label'           => esc_html__( 'Screen Dock Position', 'rawnaq' ),
@@ -32,8 +79,17 @@ class Rawnaq_ET_Floating_Dock extends ET_Builder_Module {
 					'left'   => esc_html__( 'Left Side', 'rawnaq' ),
 				],
 				'default'         => 'bottom',
+				'show_if'         => [ 'whatsapp_mode' => 'off' ],
 				'toggle_slug'     => 'main_content',
 			],
+			'position_wa' => $this->wa_field( esc_html__( 'Dock Position', 'rawnaq' ), 'select', '', [
+				'options'     => [
+					''      => esc_html__( 'Automatic (Bottom Right)', 'rawnaq' ),
+					'left'  => esc_html__( 'Bottom Left', 'rawnaq' ),
+					'right' => esc_html__( 'Bottom Right', 'rawnaq' ),
+				],
+				'toggle_slug' => 'main_content',
+			] ),
 			'whatsapp_mode' => [
 				'label'           => esc_html__( 'Enable WhatsApp / Omni-Channel Contact Mode', 'rawnaq' ),
 				'type'            => 'yes_no_button',
@@ -51,16 +107,113 @@ class Rawnaq_ET_Floating_Dock extends ET_Builder_Module {
 				'option_category' => 'basic_option',
 				'description'     => esc_html__( 'JSON array of items with label, icon, link, target, badge, and color', 'rawnaq' ),
 				'default'         => '[{"label":"WhatsApp","icon":"dashicons-format-chat","link":"https://wa.me/15551234567","badge":"","color":"#25D366"},{"label":"Call Studio","icon":"dashicons-phone","link":"tel:+15551234567","badge":"","color":"#6366f1"},{"label":"Get Quote","icon":"dashicons-clipboard","link":"#rawnaq-get-quote","badge":"Fast","color":"#f59e0b"},{"label":"Scroll to Top","icon":"dashicons-arrow-up-alt2","link":"#top","badge":"","color":"#10b981"}]',
+				'show_if'         => [ 'whatsapp_mode' => 'off' ],
 				'toggle_slug'     => 'items',
 			],
 			'wa_agents_json' => [
 				'label'           => esc_html__( 'WhatsApp Agents JSON', 'rawnaq' ),
 				'type'            => 'textarea',
 				'option_category' => 'basic_option',
-				'description'     => esc_html__( 'JSON array of agents [{name, role, number, msg, avatar}]', 'rawnaq' ),
+				'description'     => esc_html__( 'JSON array of agents [{name, role, number, msg, avatar}]. Numbers: country code, no + or spaces; or enter the local format and set the default country code.', 'rawnaq' ),
 				'default'         => '[{"name":"Support Desk","role":"Customer Service","number":"15551234567","msg":"Hello! I have a question about your services."},{"name":"Sales Team","role":"Commercial Inquiries","number":"15559876543","msg":"Hi! I would like to get a quote."}]',
+				'show_if'         => [ 'whatsapp_mode' => 'on' ],
 				'toggle_slug'     => 'items',
 			],
+
+			'primary_channel' => $this->wa_field( esc_html__( 'Primary Floating Channel', 'rawnaq' ), 'select', 'whatsapp', [
+				'options' => [
+					'whatsapp'  => esc_html__( 'WhatsApp Chat', 'rawnaq' ),
+					'call'      => esc_html__( 'Phone Call', 'rawnaq' ),
+					'messenger' => esc_html__( 'FB Messenger', 'rawnaq' ),
+				],
+			] ),
+			'default_country' => $this->wa_field( esc_html__( 'Default Country Code', 'rawnaq' ), 'text', '', [
+				'description' => esc_html__( 'Digits only. Added to agent numbers typed in local format.', 'rawnaq' ),
+			] ),
+			'default_msg'     => $this->wa_field( esc_html__( 'Default Prefilled Message', 'rawnaq' ), 'textarea', self::DEFAULT_MESSAGE ),
+			'greeting_text'   => $this->wa_field( esc_html__( 'Greeting Bubble Message', 'rawnaq' ), 'text', self::DEFAULT_GREETING ),
+			'sec_call'        => $this->wa_field( esc_html__( 'Secondary Phone Number', 'rawnaq' ), 'text' ),
+			'sec_messenger'   => $this->wa_field( esc_html__( 'Secondary Messenger User', 'rawnaq' ), 'text' ),
+			'sec_email'       => $this->wa_field( esc_html__( 'Secondary Email Address', 'rawnaq' ), 'text' ),
+			'sec_telegram'    => $this->wa_field( esc_html__( 'Secondary Telegram User', 'rawnaq' ), 'text' ),
+
+			'timezone'      => $this->wa_field( esc_html__( 'Business Timezone', 'rawnaq' ), 'select', '', [
+				'options' => $timezones,
+			] ),
+			'schedule_json' => $this->wa_field( esc_html__( 'Business Weekly Schedule JSON', 'rawnaq' ), 'textarea', $schedule, [
+				'description' => esc_html__( 'Days mon to sun, each {"enabled": true, "open": "09:00", "close": "18:00"} in 24h time. An unreadable value falls back to Monday to Friday, 09:00 to 18:00.', 'rawnaq' ),
+			] ),
+
+			'off_hours_behavior'     => $this->wa_field( esc_html__( 'Off-hours Behavior', 'rawnaq' ), 'select', 'offline_badge', [
+				'options' => [
+					'hide'          => esc_html__( 'Hide Dock Completely', 'rawnaq' ),
+					'offline_badge' => esc_html__( 'Show with Offline Badge', 'rawnaq' ),
+					'lead_form'     => esc_html__( 'Offline lead / email form', 'rawnaq' ),
+					'redirect'      => esc_html__( 'Redirect Clicks to URL', 'rawnaq' ),
+				],
+			] ),
+			'off_hours_redirect_url' => $this->wa_field( esc_html__( 'Offline Redirect URL / Contact link', 'rawnaq' ), 'text', '', [
+				'show_if' => [ 'whatsapp_mode' => 'on', 'off_hours_behavior' => 'redirect' ],
+			] ),
+			'off_hours_email'        => $this->wa_field( esc_html__( 'Offline Lead Email', 'rawnaq' ), 'text', '', [
+				'description' => esc_html__( 'Used by the offline lead form (mailto). Falls back to Secondary Email if empty.', 'rawnaq' ),
+				'show_if'     => [ 'whatsapp_mode' => 'on', 'off_hours_behavior' => 'lead_form' ],
+			] ),
+			'off_hours_form_note'    => $this->wa_field( esc_html__( 'Offline Form Note', 'rawnaq' ), 'textarea', self::DEFAULT_FORM_NOTE, [
+				'show_if' => [ 'whatsapp_mode' => 'on', 'off_hours_behavior' => 'lead_form' ],
+			] ),
+
+			'desktop_action' => $this->wa_field( esc_html__( 'Desktop Chat Action', 'rawnaq' ), 'select', 'choice', [
+				'options' => [
+					'choice' => esc_html__( 'Show options (Web + QR)', 'rawnaq' ),
+					'web'    => esc_html__( 'Open WhatsApp Web directly', 'rawnaq' ),
+					'qr'     => esc_html__( 'QR first (Web still available)', 'rawnaq' ),
+				],
+			] ),
+			'trigger_delay'  => $this->wa_field( esc_html__( 'Trigger Delay (sec)', 'rawnaq' ), 'text', '0' ),
+			'trigger_scroll' => $this->wa_field( esc_html__( 'Trigger Scroll (%)', 'rawnaq' ), 'text', '0' ),
+
+			'hide_mobile'  => $this->toggle_field( esc_html__( 'Hide on Mobile', 'rawnaq' ), 'off', 'main_content' ),
+			'hide_desktop' => $this->toggle_field( esc_html__( 'Hide on Desktop', 'rawnaq' ), 'off', 'main_content' ),
+			'autohide'     => $this->toggle_field( esc_html__( 'Hide on scroll down', 'rawnaq' ), 'off', 'main_content' ),
+			'safe_offset'  => [
+				'label'           => esc_html__( 'Extra Bottom Offset (cookie / banners)', 'rawnaq' ),
+				'type'            => 'range',
+				'option_category' => 'layout',
+				'default'         => '0',
+				'range_settings'  => [
+					'min'  => 0,
+					'max'  => 160,
+					'step' => 1,
+				],
+				'toggle_slug'     => 'main_content',
+			],
+
+			'vis_mode'             => [
+				'label'           => esc_html__( 'Show Dock On', 'rawnaq' ),
+				'type'            => 'select',
+				'option_category' => 'configuration',
+				'options'         => [
+					'all'     => esc_html__( 'Entire site', 'rawnaq' ),
+					'include' => esc_html__( 'Only selected pages', 'rawnaq' ),
+					// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- UI mode key.
+					'exclude' => esc_html__( 'Everywhere except selected', 'rawnaq' ),
+				],
+				'default'         => 'all',
+				'toggle_slug'     => 'visibility',
+			],
+			'vis_ids'              => [
+				'label'           => esc_html__( 'Selected Page / Post IDs', 'rawnaq' ),
+				'type'            => 'text',
+				'option_category' => 'basic_option',
+				'description'     => esc_html__( 'Comma separated, e.g. 12, 40', 'rawnaq' ),
+				'default'         => '',
+				'toggle_slug'     => 'visibility',
+			],
+			'vis_include_front'    => $this->toggle_field( esc_html__( 'Also match Front Page', 'rawnaq' ), 'off', 'visibility' ),
+			'vis_include_products' => $this->toggle_field( esc_html__( 'Also match WooCommerce Products', 'rawnaq' ), 'off', 'visibility' ),
+			'track_clicks'         => $this->toggle_field( esc_html__( 'Track Clicks (site-wide counter)', 'rawnaq' ), 'on', 'visibility' ),
+
 			'enable_magnify' => [
 				'label'           => esc_html__( 'Enable Mac OS Fisheye Magnification', 'rawnaq' ),
 				'type'            => 'yes_no_button',
@@ -137,127 +290,88 @@ class Rawnaq_ET_Floating_Dock extends ET_Builder_Module {
 		];
 	}
 
+	/** A prop, or the field default when Divi did not pass it at all. */
+	private function prop( $key, $default = '' ) {
+		return isset( $this->props[ $key ] ) ? $this->props[ $key ] : $default;
+	}
+
 	public function render( $attrs, $content = null, $render_slug = '' ) {
+		$visible = rawnaq_dock_is_visible( [
+			'mode'             => $this->prop( 'vis_mode', 'all' ),
+			'ids'              => $this->prop( 'vis_ids' ),
+			'include_front'    => 'on' === $this->prop( 'vis_include_front', 'off' ),
+			'include_products' => 'on' === $this->prop( 'vis_include_products', 'off' ),
+		] );
+		if ( ! $visible ) {
+			return '';
+		}
+
 		wp_enqueue_style( 'rawnaq-floating-dock' );
 		wp_enqueue_style( 'dashicons' );
 		wp_enqueue_script( 'rawnaq-floating-dock' );
 
-		$position      = sanitize_html_class( $this->props['dock_position'] ?? 'bottom' );
-		if ( ! in_array( $position, [ 'bottom', 'left', 'right' ], true ) ) {
-			$position = 'bottom';
-		}
+		$is_wa_mode   = 'on' === $this->prop( 'whatsapp_mode', 'off' );
+		$track_clicks = 'off' !== $this->prop( 'track_clicks', 'on' );
+		$item_size    = absint( $this->prop( 'item_size', 48 ) );
 
-		$is_wa_mode    = ( $this->props['whatsapp_mode'] ?? 'off' ) === 'on';
+		$position = $this->prop( 'dock_position', 'bottom' );
 		if ( $is_wa_mode ) {
 			wp_enqueue_script( 'rawnaq-qrcode' );
+			// Docks saved before this field existed keep following the screen position.
+			$position = $this->prop( 'position_wa' )
+				? $this->prop( 'position_wa' )
+				: ( 'left' === $position ? 'left' : 'right' );
 		}
 
-		$magnify       = ( $this->props['enable_magnify'] ?? 'on' ) === 'on';
-		$max_scale     = floatval( $this->props['max_scale'] ?? 1.6 );
-		$item_size     = intval( $this->props['item_size'] ?? 48 );
-		$dock_bg       = $this->props['dock_bg'] ?? 'rgba(255, 255, 255, 0.55)';
-		$dock_border   = $this->props['dock_border'] ?? 'rgba(255, 255, 255, 0.5)';
-		$dock_blur     = intval( $this->props['dock_blur'] ?? 16 );
-		$dock_radius   = intval( $this->props['dock_radius'] ?? 24 );
-
-		$raw_items     = $this->props['items_json'] ?? '';
-		$items         = json_decode( $raw_items, true ) ?: [];
-
-		$classes = [ 'rawnaq-dock-container', 'pos-' . $position ];
-		if ( $is_wa_mode ) {
-			$classes[] = 'rawnaq-whatsapp-dock-mode';
-		}
-
-		$style_parts = [
-			'--dock-bg: ' . esc_attr( $dock_bg ),
-			'--dock-border: ' . esc_attr( $dock_border ),
-			'--dock-blur: ' . esc_attr( (string) $dock_blur ) . 'px',
-			'--dock-radius: ' . esc_attr( (string) $dock_radius ) . 'px',
-			'--dock-item-size: ' . esc_attr( (string) $item_size ) . 'px',
-			'--dock-offset: 20px',
+		$cfg = [
+			'whatsapp'     => $is_wa_mode,
+			'position'     => $position,
+			'hide_mobile'  => 'on' === $this->prop( 'hide_mobile', 'off' ),
+			'hide_desktop' => 'on' === $this->prop( 'hide_desktop', 'off' ),
+			'magnify'      => 'on' === $this->prop( 'enable_magnify', 'on' ),
+			'max_scale'    => floatval( $this->prop( 'max_scale', 1.6 ) ),
+			'item_size'    => $item_size,
+			'track_clicks' => $track_clicks,
+			'autohide'     => 'on' === $this->prop( 'autohide', 'off' ),
+			'sizes'        => [
+				'--dock-blur'        => intval( $this->prop( 'dock_blur', 16 ) ),
+				'--dock-radius'      => intval( $this->prop( 'dock_radius', 24 ) ),
+				'--dock-item-size'   => $item_size,
+				'--dock-offset'      => 20,
+				'--dock-safe-offset' => intval( $this->prop( 'safe_offset', 0 ) ),
+			],
+			'colors'       => [
+				'--dock-bg'     => [ $this->prop( 'dock_bg' ), 'rgba(255, 255, 255, 0.55)' ],
+				'--dock-border' => [ $this->prop( 'dock_border' ), 'rgba(255, 255, 255, 0.5)' ],
+			],
 		];
-		$style = implode( ';', $style_parts ) . ';';
 
-		$wa_attr = '';
 		if ( $is_wa_mode ) {
-			$agents_raw = json_decode( $this->props['wa_agents_json'] ?? '[]', true ) ?: [];
-			$agents     = [];
-			foreach ( $agents_raw as $agent ) {
-				$agents[] = [
-					'name'   => sanitize_text_field( $agent['name'] ?? '' ),
-					'role'   => sanitize_text_field( $agent['role'] ?? '' ),
-					'number' => sanitize_text_field( $agent['number'] ?? '' ) ?: ( function_exists( 'rawnaq_get_default_wa_number' ) ? rawnaq_get_default_wa_number() : '' ),
-					'avatar' => ! empty( $agent['avatar'] ) ? esc_url_raw( $agent['avatar'] ) : '',
-					'msg'    => sanitize_textarea_field( $agent['msg'] ?? '' ),
-				];
-			}
-			$wa_cfg = [
-				'whatsappMode'     => true,
-				'primaryChannel'   => 'whatsapp',
-				'agents'           => $agents,
-				'defaultMsg'       => '',
-				'pageContext'      => function_exists( 'rawnaq_get_wa_page_context' ) ? rawnaq_get_wa_page_context() : [],
-				'secCall'          => '',
-				'secMessenger'     => '',
-				'secEmail'         => '',
-				'secTelegram'      => '',
-				'timezone'         => 'Asia/Dhaka',
-				'schedule'         => [],
-				'offHoursBehavior' => 'offline_badge',
-				'offHoursRedirect' => '',
-				'offHoursEmail'    => '',
-				'offHoursFormNote' => '',
-				'qrFallback'       => true,
-				'desktopAction'    => 'choice',
-				'triggerDelay'     => 0,
-				'triggerScroll'    => 0,
-				'greetingText'     => '',
-				'trackClicks'      => true,
-				'statusOverride'   => function_exists( 'rawnaq_dock_get_status_override' ) ? rawnaq_dock_get_status_override() : 'auto',
-			];
-			$wa_attr = rawurlencode( wp_json_encode( $wa_cfg ) );
+			$cfg['wa'] = rawnaq_dock_wa_config( [
+				'primaryChannel'   => $this->prop( 'primary_channel', 'whatsapp' ),
+				'agents'           => rawnaq_dock_decode_json( $this->prop( 'wa_agents_json', '[]' ) ),
+				'defaultCountry'   => $this->prop( 'default_country' ),
+				'defaultMsg'       => $this->prop( 'default_msg', self::DEFAULT_MESSAGE ),
+				'secCall'          => $this->prop( 'sec_call' ),
+				'secMessenger'     => $this->prop( 'sec_messenger' ),
+				'secEmail'         => $this->prop( 'sec_email' ),
+				'secTelegram'      => $this->prop( 'sec_telegram' ),
+				'timezone'         => $this->prop( 'timezone' ),
+				'schedule'         => $this->prop( 'schedule_json' ),
+				'offHoursBehavior' => $this->prop( 'off_hours_behavior', 'offline_badge' ),
+				'offHoursRedirect' => $this->prop( 'off_hours_redirect_url' ),
+				'offHoursEmail'    => $this->prop( 'off_hours_email' ),
+				'offHoursFormNote' => $this->prop( 'off_hours_form_note', self::DEFAULT_FORM_NOTE ),
+				'desktopAction'    => $this->prop( 'desktop_action', 'choice' ),
+				'triggerDelay'     => $this->prop( 'trigger_delay', 0 ),
+				'triggerScroll'    => $this->prop( 'trigger_scroll', 0 ),
+				'greetingText'     => $this->prop( 'greeting_text', self::DEFAULT_GREETING ),
+				'trackClicks'      => $track_clicks,
+			] );
+		} else {
+			$cfg['items'] = rawnaq_dock_normalize_items( rawnaq_dock_decode_json( $this->prop( 'items_json' ) ), 'divi' );
 		}
 
-		ob_start();
-		?>
-		<nav class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"
-			 style="<?php echo esc_attr( $style ); ?>"
-			 aria-label="<?php echo esc_attr__( 'Floating dock', 'rawnaq' ); ?>"
-			 data-magnify="<?php echo $magnify ? '1' : '0'; ?>"
-			 data-max-scale="<?php echo esc_attr( (string) $max_scale ); ?>"
-			 data-base-size="<?php echo esc_attr( (string) $item_size ); ?>"
-			 data-track-clicks="1"
-			 <?php if ( $wa_attr ) : ?>
-			 data-wa-dock="<?php echo esc_attr( $wa_attr ); ?>"
-			 <?php endif; ?>>
-			<?php if ( ! $is_wa_mode ) : ?>
-				<?php foreach ( $items as $item ) :
-					$label     = $item['label'] ?? ( $item['title'] ?? '' );
-					$icon      = $item['icon'] ?? 'dashicons-admin-generic';
-					$link      = ! empty( $item['link'] ) ? $item['link'] : '#';
-					$target    = ( isset( $item['target'] ) && $item['target'] === '_blank' ) ? '_blank' : '_self';
-					$rel_value = $target === '_blank' ? 'noopener' : '';
-					$badge     = trim( (string) ( $item['badge'] ?? '' ) );
-					$color     = sanitize_hex_color( $item['color'] ?? '' ) ?: '#6366f1';
-					?>
-					<a class="rawnaq-dock-item"
-					   href="<?php echo esc_url( $link ); ?>"
-					   target="<?php echo esc_attr( $target ); ?>"<?php if ( $rel_value ) : ?> rel="<?php echo esc_attr( $rel_value ); ?>"<?php endif; ?>
-					   style="--hover-color: <?php echo esc_attr( $color ); ?>;"
-					   aria-label="<?php echo esc_attr( $label ); ?>">
-						<span class="rawnaq-dock-icon"><span class="dashicons <?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span></span>
-						<?php if ( $badge !== '' ) : ?>
-							<span class="rawnaq-dock-badge"><?php echo esc_html( $badge ); ?></span>
-						<?php endif; ?>
-						<?php if ( $label ) : ?>
-							<span class="rawnaq-dock-tooltip"><?php echo esc_html( $label ); ?></span>
-							<span class="rawnaq-dock-mobile-label"><?php echo esc_html( $label ); ?></span>
-						<?php endif; ?>
-					</a>
-				<?php endforeach; ?>
-			<?php endif; ?>
-		</nav>
-		<?php
-		return ob_get_clean();
+		return rawnaq_dock_markup( $cfg );
 	}
 }

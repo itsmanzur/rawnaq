@@ -487,14 +487,8 @@ function rawnaq_dock_is_visible( $args ) {
 	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
 		return true;
 	}
-	if ( class_exists( '\Elementor\Plugin' ) ) {
-		$el = \Elementor\Plugin::$instance;
-		if ( ! empty( $el->editor ) && method_exists( $el->editor, 'is_edit_mode' ) && $el->editor->is_edit_mode() ) {
-			return true;
-		}
-		if ( ! empty( $el->preview ) && method_exists( $el->preview, 'is_preview_mode' ) && $el->preview->is_preview_mode() ) {
-			return true;
-		}
+	if ( function_exists( 'rawnaq_dock_is_editor' ) && rawnaq_dock_is_editor() ) {
+		return true;
 	}
 
 	if ( 'all' === $mode ) {
@@ -504,7 +498,14 @@ function rawnaq_dock_is_visible( $args ) {
 	$ids              = rawnaq_parse_id_list( $args['ids'] ?? [] );
 	$include_front    = ! empty( $args['include_front'] );
 	$include_products = ! empty( $args['include_products'] );
-	$current_id       = (int) get_queried_object_id();
+	// Only real pages have comparable IDs: on a term archive the queried object ID
+	// is a term ID, which can collide with a selected page ID.
+	$current_id = 0;
+	if ( is_singular() ) {
+		$current_id = (int) get_queried_object_id();
+	} elseif ( is_home() ) {
+		$current_id = (int) get_option( 'page_for_posts' );
+	}
 	$matched_id       = $current_id > 0 && in_array( $current_id, $ids, true );
 	$matched_front    = $include_front && is_front_page();
 	$matched_product  = $include_products && function_exists( 'is_product' ) && is_product();
@@ -560,6 +561,31 @@ function rawnaq_dock_get_clicks() {
 }
 
 /**
+ * Visitor IP for rate limiting. A proxy header is only read when the site names
+ * one through the 'rawnaq_dock_trusted_proxy_header' filter.
+ *
+ * @return string
+ */
+function rawnaq_dock_client_ip() {
+	$header = apply_filters( 'rawnaq_dock_trusted_proxy_header', '' );
+	if ( is_string( $header ) && '' !== $header ) {
+		$key = strtoupper( str_replace( '-', '_', $header ) );
+		if ( 0 !== strpos( $key, 'HTTP_' ) ) {
+			$key = 'HTTP_' . $key;
+		}
+		if ( ! empty( $_SERVER[ $key ] ) ) {
+			foreach ( explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) ) as $candidate ) {
+				$candidate = trim( $candidate );
+				if ( filter_var( $candidate, FILTER_VALIDATE_IP ) ) {
+					return $candidate;
+				}
+			}
+		}
+	}
+	return ! empty( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+}
+
+/**
  * Increment a dock click counter (rate-limited per IP).
  *
  * @param string $type Counter key.
@@ -572,17 +598,15 @@ function rawnaq_dock_track_click( $type ) {
 		return false;
 	}
 
-	$ip = '';
-	if ( ! empty( $_SERVER['REMOTE_ADDR'] ) ) {
-		$ip = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-	}
-	$rate_key = 'rawnaq_dock_rl_' . md5( $ip . '|' . gmdate( 'YmdH' ) );
+	$rate_key = 'rawnaq_dock_rl_' . md5( rawnaq_dock_client_ip() . '|' . gmdate( 'YmdH' ) );
 	$hits     = (int) get_transient( $rate_key );
 	if ( $hits >= 60 ) {
 		return false;
 	}
 	set_transient( $rate_key, $hits + 1, HOUR_IN_SECONDS );
 
+	// Drop the cached copy so the read is as close to the write as possible.
+	wp_cache_delete( 'rawnaq_dock_clicks', 'options' );
 	$data            = rawnaq_dock_get_clicks();
 	$data[ $type ]   = absint( $data[ $type ] ) + 1;
 	$data['total']   = absint( $data['total'] ) + 1;
@@ -1912,6 +1936,10 @@ function rawnaq_timeline_render_items_html( $steps, $layout = 'alternating', $sh
 require_once RAWNAQ_PATH . 'includes/rawnaq-smart-form.php';
 require_once RAWNAQ_PATH . 'includes/rawnaq-case-study.php';
 require_once RAWNAQ_PATH . 'includes/rawnaq-schema.php';
+
+if ( rawnaq_is_module_enabled( 'floating-dock' ) ) {
+	require_once RAWNAQ_PATH . 'includes/rawnaq-dock.php';
+}
 
 if ( rawnaq_is_module_enabled( 'bento-grid' ) ) {
 	require_once RAWNAQ_PATH . 'includes/rawnaq-bento.php';

@@ -54,7 +54,7 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'label'       => esc_html__( 'WhatsApp Number', 'rawnaq' ),
             'type'        => \Elementor\Controls_Manager::TEXT,
             'placeholder' => '8801700000000',
-            'description' => esc_html__( 'Include country code without + or spaces', 'rawnaq' ),
+            'description' => esc_html__( 'Country code, no + or spaces; or enter the local format and set the default country code.', 'rawnaq' ),
         ] );
         $ar->add_control( 'agent_avatar', [
             'label'   => esc_html__( 'Avatar Photo', 'rawnaq' ),
@@ -80,6 +80,14 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
                 ]
             ],
             'title_field' => '{{{ agent_name }}}',
+            'condition'   => [ 'whatsapp_mode' => 'yes' ],
+        ] );
+
+        $this->add_control( 'default_country', [
+            'label'       => esc_html__( 'Default Country Code', 'rawnaq' ),
+            'type'        => \Elementor\Controls_Manager::TEXT,
+            'placeholder' => '880',
+            'description' => esc_html__( 'Digits only. Added to agent numbers typed in local format.', 'rawnaq' ),
             'condition'   => [ 'whatsapp_mode' => 'yes' ],
         ] );
 
@@ -120,36 +128,9 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
         $this->add_control( 'timezone', [
             'label'       => esc_html__( 'Business Timezone', 'rawnaq' ),
             'type'        => \Elementor\Controls_Manager::SELECT,
-            'default'     => 'Asia/Dhaka',
+            'default'     => '',
             'description' => esc_html__( 'DST-aware IANA zones. Legacy fixed UTC offsets still work for older setups.', 'rawnaq' ),
-            'options'     => [
-                'UTC'                 => 'UTC (GMT)',
-                'America/New_York'    => 'New York (Eastern)',
-                'America/Chicago'     => 'Chicago (Central)',
-                'America/Los_Angeles' => 'Los Angeles (Pacific)',
-                'America/Sao_Paulo'   => 'São Paulo',
-                'Europe/London'       => 'London',
-                'Europe/Paris'        => 'Paris / Berlin',
-                'Europe/Istanbul'     => 'Istanbul',
-                'Africa/Cairo'        => 'Cairo',
-                'Asia/Dubai'          => 'Dubai',
-                'Asia/Riyadh'         => 'Riyadh',
-                'Asia/Karachi'        => 'Karachi',
-                'Asia/Kolkata'        => 'India (Kolkata)',
-                'Asia/Dhaka'          => 'Bangladesh (Dhaka)',
-                'Asia/Jakarta'        => 'Jakarta',
-                'Asia/Singapore'      => 'Singapore',
-                'Asia/Shanghai'       => 'China (Shanghai)',
-                'Asia/Tokyo'          => 'Tokyo',
-                'Australia/Sydney'    => 'Sydney',
-                // Legacy fixed offsets (kept for backward compatibility).
-                'UTC+0'               => 'UTC+0 (legacy)',
-                'UTC+1'               => 'UTC+1 (legacy)',
-                'UTC+5.5'             => 'UTC+5:30 (legacy)',
-                'UTC+6'               => 'UTC+6 (legacy)',
-                'UTC+7'               => 'UTC+7 (legacy)',
-                'UTC+8'               => 'UTC+8 (legacy)',
-            ],
+            'options'     => rawnaq_dock_timezone_options(),
             'condition'   => [ 'whatsapp_mode' => 'yes' ],
         ] );
 
@@ -395,7 +376,7 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'range'      => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
             'default'    => [ 'unit' => 'px', 'size' => 20 ],
             'selectors'  => [
-                '{{WRAPPER}} .rawnaq-dock-container' => '--dock-offset: {{SIZE}}{{UNIT}};',
+                '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-offset: {{SIZE}}{{UNIT}};',
             ],
         ] );
 
@@ -425,14 +406,22 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'default'      => '',
         ] );
 
+        $this->add_control( 'autohide', [
+            'label'        => esc_html__( 'Hide on scroll down', 'rawnaq' ),
+            'type'         => \Elementor\Controls_Manager::SWITCHER,
+            'return_value' => 'yes',
+            'default'      => '',
+        ] );
+
         $this->add_responsive_control( 'safe_offset', [
-            'label'      => esc_html__( 'Extra Bottom Offset (cookie / banners)', 'rawnaq' ),
+            'label'      => esc_html__( 'Bottom Offset', 'rawnaq' ),
+            'description' => esc_html__( 'Extra space above cookie or chat banners.', 'rawnaq' ),
             'type'       => \Elementor\Controls_Manager::SLIDER,
             'size_units' => [ 'px' ],
             'range'      => [ 'px' => [ 'min' => 0, 'max' => 160 ] ],
             'default'    => [ 'unit' => 'px', 'size' => 0 ],
             'selectors'  => [
-                '{{WRAPPER}} .rawnaq-dock-container' => '--dock-safe-offset: {{SIZE}}{{UNIT}};',
+                '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-safe-offset: {{SIZE}}{{UNIT}};',
             ],
         ] );
 
@@ -500,14 +489,14 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'label'     => esc_html__( 'Dock Background', 'rawnaq' ),
             'type'      => \Elementor\Controls_Manager::COLOR,
             'default'   => 'rgba(255, 255, 255, 0.55)',
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-bg: {{VALUE}};' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-bg: {{VALUE}};' ],
         ] );
 
         $this->add_control( 'border_color', [
             'label'     => esc_html__( 'Dock Border Color', 'rawnaq' ),
             'type'      => \Elementor\Controls_Manager::COLOR,
             'default'   => 'rgba(255, 255, 255, 0.5)',
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-border: {{VALUE}};' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-border: {{VALUE}};' ],
         ] );
 
         $this->add_control( 'blur', [
@@ -515,7 +504,7 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'type'    => \Elementor\Controls_Manager::SLIDER,
             'range'   => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
             'default' => [ 'size' => 16 ],
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-blur: {{SIZE}}px;' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-blur: {{SIZE}}px;' ],
         ] );
 
         $this->add_control( 'dock_radius', [
@@ -523,7 +512,7 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'type'    => \Elementor\Controls_Manager::SLIDER,
             'range'   => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
             'default' => [ 'size' => 24 ],
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-radius: {{SIZE}}px;' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-radius: {{SIZE}}px;' ],
         ] );
 
         $this->add_control( 'dock_gap', [
@@ -531,7 +520,7 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'type'    => \Elementor\Controls_Manager::SLIDER,
             'range'   => [ 'px' => [ 'min' => 0, 'max' => 32 ] ],
             'default' => [ 'size' => 12 ],
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-gap: {{SIZE}}px;' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-gap: {{SIZE}}px;' ],
         ] );
 
         $this->add_control( 'dock_padding', [
@@ -539,14 +528,14 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'type'    => \Elementor\Controls_Manager::SLIDER,
             'range'   => [ 'px' => [ 'min' => 4, 'max' => 28 ] ],
             'default' => [ 'size' => 10 ],
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-pad: {{SIZE}}px;' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-pad: {{SIZE}}px;' ],
         ] );
 
         $this->add_group_control(
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'dock_shadow',
-                'selector' => '{{WRAPPER}} .rawnaq-dock-container',
+                'selector' => '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}',
             ]
         );
 
@@ -554,7 +543,7 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'label'     => esc_html__( 'Item Background', 'rawnaq' ),
             'type'      => \Elementor\Controls_Manager::COLOR,
             'default'   => '#ffffff',
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-item-bg: {{VALUE}};' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-item-bg: {{VALUE}};' ],
             'separator' => 'before',
         ] );
 
@@ -562,7 +551,7 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'label'     => esc_html__( 'Icon Color', 'rawnaq' ),
             'type'      => \Elementor\Controls_Manager::COLOR,
             'default'   => '#444444',
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-icon: {{VALUE}};' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-icon: {{VALUE}};' ],
         ] );
 
         $this->add_control( 'icon_size', [
@@ -570,7 +559,7 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'type'    => \Elementor\Controls_Manager::SLIDER,
             'range'   => [ 'px' => [ 'min' => 32, 'max' => 72 ] ],
             'default' => [ 'size' => 48 ],
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-item-size: {{SIZE}}px;' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-item-size: {{SIZE}}px;' ],
         ] );
 
         $this->add_control( 'item_radius', [
@@ -578,14 +567,14 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'type'    => \Elementor\Controls_Manager::SLIDER,
             'range'   => [ 'px' => [ 'min' => 0, 'max' => 24 ] ],
             'default' => [ 'size' => 12 ],
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-item-radius: {{SIZE}}px;' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-item-radius: {{SIZE}}px;' ],
         ] );
 
         $this->add_control( 'badge_bg', [
             'label'     => esc_html__( 'Badge Background', 'rawnaq' ),
             'type'      => \Elementor\Controls_Manager::COLOR,
             'default'   => '#ef4444',
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-badge-bg: {{VALUE}};' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-badge-bg: {{VALUE}};' ],
             'separator' => 'before',
         ] );
 
@@ -593,7 +582,7 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             'label'     => esc_html__( 'Badge Text Color', 'rawnaq' ),
             'type'      => \Elementor\Controls_Manager::COLOR,
             'default'   => '#ffffff',
-            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container' => '--dock-badge-color: {{VALUE}};' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-dock-container, .rawnaq-dock-container.rawnaq-dock-{{ID}}' => '--dock-badge-color: {{VALUE}};' ],
         ] );
 
         $this->end_controls_section();
@@ -640,44 +629,9 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
         return $opts;
     }
 
-    private function url_attrs( $url_setting ) {
-        if ( empty( $url_setting['url'] ) ) {
-            return ' href="#"';
-        }
-        $attrs = ' href="' . esc_url( $url_setting['url'] ) . '"';
-        if ( ! empty( $url_setting['is_external'] ) ) {
-            $attrs .= ' target="_blank"';
-        }
-        $rel = [];
-        if ( ! empty( $url_setting['is_external'] ) ) {
-            $rel[] = 'noopener';
-        }
-        if ( ! empty( $url_setting['nofollow'] ) ) {
-            $rel[] = 'nofollow';
-        }
-        if ( $rel ) {
-            $attrs .= ' rel="' . esc_attr( implode( ' ', $rel ) ) . '"';
-        }
-        return $attrs;
-    }
-
-    private function render_item_icon( $item ) {
-        if ( ! empty( $item['selected_icon']['value'] ) ) {
-            echo '<span class="rawnaq-dock-icon">';
-            \Elementor\Icons_Manager::render_icon( $item['selected_icon'], [ 'aria-hidden' => 'true' ] );
-            echo '</span>';
-            return;
-        }
-        // Legacy dashicon fallback
-        if ( ! empty( $item['icon'] ) ) {
-            echo '<span class="rawnaq-dock-icon"><span class="dashicons ' . esc_attr( $item['icon'] ) . '" aria-hidden="true"></span></span>';
-        }
-    }
-
     private function get_weekly_schedule_payload( $s ) {
         $out = [];
-        $days = [ 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun' ];
-        foreach ( $days as $day ) {
+        foreach ( [ 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun' ] as $day ) {
             $out[ $day ] = [
                 'enabled' => ( $s[ $day . '_enabled' ] ?? 'yes' ) === 'yes',
                 'open'    => $s[ $day . '_open' ] ?? '09:00',
@@ -687,18 +641,60 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
         return $out;
     }
 
-    private function get_whatsapp_agents_payload( $agents ) {
-        $out = [];
-        foreach ( $agents as $a ) {
-            $out[] = [
-                'name'   => sanitize_text_field( $a['agent_name'] ?? '' ),
-                'role'   => sanitize_text_field( $a['agent_role'] ?? '' ),
-                'number' => sanitize_text_field( $a['agent_number'] ?? '' ) ?: ( function_exists( 'rawnaq_get_default_wa_number' ) ? rawnaq_get_default_wa_number() : '' ),
-                'avatar' => ! empty( $a['agent_avatar']['url'] ) ? esc_url_raw( $a['agent_avatar']['url'] ) : '',
-                'msg'    => sanitize_textarea_field( $a['agent_msg'] ?? '' ),
-            ];
+    /**
+     * Style settings as CSS variables for the dock element itself, so they apply after
+     * the script moves it to <body>, even with an old Elementor CSS file.
+     *
+     * @param array $s Widget settings.
+     * @return array{sizes: array<string, int>, colors: array<string, array<int, string>>}
+     */
+    private function frontend_style_vars( array $s ): array {
+        $sizes = [];
+        foreach ( [
+            'blur'         => '--dock-blur',
+            'dock_radius'  => '--dock-radius',
+            'dock_gap'     => '--dock-gap',
+            'dock_padding' => '--dock-pad',
+            'icon_size'    => '--dock-item-size',
+            'item_radius'  => '--dock-item-radius',
+            'offset'       => '--dock-offset',
+            'safe_offset'  => '--dock-safe-offset',
+        ] as $key => $var ) {
+            $size = $s[ $key ]['size'] ?? '';
+            // An inline value would beat the tablet/mobile ones, so leave those to the selectors.
+            if ( is_numeric( $size ) && ! $this->has_device_value( $s, $key ) ) {
+                $sizes[ $var ] = (int) $size;
+            }
         }
-        return $out;
+
+        $colors = [];
+        foreach ( [
+            'bg_color'     => '--dock-bg',
+            'border_color' => '--dock-border',
+            'item_bg'      => '--dock-item-bg',
+            'icon_color'   => '--dock-icon',
+            'badge_bg'     => '--dock-badge-bg',
+            'badge_color'  => '--dock-badge-color',
+        ] as $key => $var ) {
+            $value = (string) ( $s[ $key ] ?? '' );
+            // A global colour replaces the local value, as in Elementor's own CSS.
+            if ( preg_match( '/^globals\/colors\?id=([\w-]+)$/', (string) ( $s['__globals__'][ $key ] ?? '' ), $global ) ) {
+                $value = 'var(--e-global-color-' . $global[1] . ')';
+            }
+            $colors[ $var ] = [ $value, '' ];
+        }
+
+        return [ 'sizes' => $sizes, 'colors' => $colors ];
+    }
+
+    /** True when a responsive slider has its own value for a smaller or larger device. */
+    private function has_device_value( array $s, string $key ): bool {
+        foreach ( [ 'widescreen', 'laptop', 'tablet_extra', 'tablet', 'mobile_extra', 'mobile' ] as $device ) {
+            if ( is_numeric( $s[ $key . '_' . $device ]['size'] ?? '' ) ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     protected function render() {
@@ -722,107 +718,56 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             wp_enqueue_script( 'rawnaq-qrcode' );
         }
 
-        $items         = $s['dock_items'] ?? [];
-        $pos           = $is_wa_mode ? ( $s['position_wa'] ?? 'right' ) : ( $s['position'] ?? 'bottom' );
-        $hide_mobile   = ( $s['hide_mobile'] ?? '' ) === 'yes';
-        $hide_desktop  = ( $s['hide_desktop'] ?? '' ) === 'yes';
-        $mobile_labels = ( $s['mobile_labels'] ?? '' ) === 'yes';
-        $magnify       = ( $s['magnify'] ?? 'yes' ) === 'yes';
-        $track_clicks  = ( $s['track_clicks'] ?? 'yes' ) === 'yes';
-        $max_scale     = isset( $s['max_scale']['size'] ) ? floatval( $s['max_scale']['size'] ) : 1.6;
-        $item_size     = isset( $s['icon_size']['size'] ) ? intval( $s['icon_size']['size'] ) : 48;
+        $track_clicks = ( $s['track_clicks'] ?? 'yes' ) === 'yes';
 
-        $classes = [ 'rawnaq-dock-container', 'pos-' . sanitize_html_class( $pos ) ];
-        if ( $is_wa_mode ) {
-            $classes[] = 'rawnaq-whatsapp-dock-mode';
-        }
-        if ( $hide_mobile ) {
-            $classes[] = 'hide-mobile';
-        }
-        if ( $hide_desktop ) {
-            $classes[] = 'hide-desktop';
-        }
-        if ( $mobile_labels ) {
-            $classes[] = 'mobile-labels';
-        }
+        // Elementor's selectors apply the style controls; see frontend_style_vars() for the inline copy.
+        $cfg = [
+            'instance'      => $this->get_id(),
+            'whatsapp'      => $is_wa_mode,
+            'position'      => $is_wa_mode ? ( $s['position_wa'] ?? 'right' ) : ( $s['position'] ?? 'bottom' ),
+            'hide_mobile'   => ( $s['hide_mobile'] ?? '' ) === 'yes',
+            'hide_desktop'  => ( $s['hide_desktop'] ?? '' ) === 'yes',
+            'mobile_labels' => ( $s['mobile_labels'] ?? '' ) === 'yes',
+            'magnify'       => ( $s['magnify'] ?? 'yes' ) === 'yes',
+            'max_scale'     => isset( $s['max_scale']['size'] ) ? floatval( $s['max_scale']['size'] ) : 1.6,
+            'item_size'     => isset( $s['icon_size']['size'] ) ? absint( $s['icon_size']['size'] ) : 48,
+            'track_clicks'  => $track_clicks,
+            'autohide'      => ( $s['autohide'] ?? '' ) === 'yes',
+        ];
 
-        $wa_attr = '';
         if ( $is_wa_mode ) {
-            $wa_cfg  = [
-                'whatsappMode'     => true,
-                'primaryChannel'   => sanitize_key( $s['primary_channel'] ?? 'whatsapp' ),
-                'agents'           => $this->get_whatsapp_agents_payload( $s['whatsapp_agents'] ?? [] ),
-                'defaultMsg'       => sanitize_textarea_field( $s['default_msg'] ?? '' ),
-                'pageContext'      => function_exists( 'rawnaq_get_wa_page_context' ) ? rawnaq_get_wa_page_context() : [],
-                'secCall'          => sanitize_text_field( $s['sec_call'] ?? '' ),
-                'secMessenger'     => sanitize_text_field( $s['sec_messenger'] ?? '' ),
-                'secEmail'         => sanitize_email( $s['sec_email'] ?? '' ),
-                'secTelegram'      => sanitize_text_field( $s['sec_telegram'] ?? '' ),
-                'timezone'         => sanitize_text_field( $s['timezone'] ?? 'UTC+6' ),
+            $cfg['wa'] = rawnaq_dock_wa_config( [
+                'primaryChannel'   => $s['primary_channel'] ?? 'whatsapp',
+                'agents'           => $s['whatsapp_agents'] ?? [],
+                'defaultCountry'   => $s['default_country'] ?? '',
+                'defaultMsg'       => $s['default_msg'] ?? '',
+                'secCall'          => $s['sec_call'] ?? '',
+                'secMessenger'     => $s['sec_messenger'] ?? '',
+                'secEmail'         => $s['sec_email'] ?? '',
+                'secTelegram'      => $s['sec_telegram'] ?? '',
+                'timezone'         => $s['timezone'] ?? '',
                 'schedule'         => $this->get_weekly_schedule_payload( $s ),
-                'offHoursBehavior' => sanitize_key( $s['off_hours_behavior'] ?? 'offline_badge' ),
-                'offHoursRedirect' => esc_url_raw( $s['off_hours_redirect_url'] ?? '' ),
-                'offHoursEmail'    => sanitize_email( $s['off_hours_email'] ?? '' ),
-                'offHoursFormNote' => sanitize_textarea_field( $s['off_hours_form_note'] ?? '' ),
-                'qrFallback'       => ( $s['desktop_action'] ?? 'choice' ) !== 'web',
-                'desktopAction'    => in_array( ( $s['desktop_action'] ?? 'choice' ), [ 'choice', 'web', 'qr' ], true )
-                    ? ( $s['desktop_action'] ?? 'choice' )
-                    : 'choice',
-                'triggerDelay'     => absint( $s['trigger_delay'] ?? 0 ),
-                'triggerScroll'    => absint( $s['trigger_scroll'] ?? 0 ),
-                'greetingText'     => sanitize_text_field( $s['greeting_text'] ?? '' ),
+                'offHoursBehavior' => $s['off_hours_behavior'] ?? 'offline_badge',
+                'offHoursRedirect' => $s['off_hours_redirect_url'] ?? '',
+                'offHoursEmail'    => $s['off_hours_email'] ?? '',
+                'offHoursFormNote' => $s['off_hours_form_note'] ?? '',
+                'desktopAction'    => $s['desktop_action'] ?? 'choice',
+                'triggerDelay'     => $s['trigger_delay'] ?? 0,
+                'triggerScroll'    => $s['trigger_scroll'] ?? 0,
+                'greetingText'     => $s['greeting_text'] ?? '',
                 'trackClicks'      => $track_clicks,
-                'statusOverride'   => function_exists( 'rawnaq_dock_get_status_override' ) ? rawnaq_dock_get_status_override() : 'auto',
-            ];
-            $wa_attr = rawurlencode( wp_json_encode( $wa_cfg ) );
+            ] );
+        } else {
+            $cfg['items'] = rawnaq_dock_normalize_items( (array) ( $s['dock_items'] ?? [] ), 'elementor' );
         }
-        ?>
-        <div class="rawnaq-dock-editor-indicator" aria-hidden="true">
-            <span class="dashicons dashicons-menu-alt"></span>
-            <div class="rawnaq-dock-editor-info">
-                <strong><?php echo esc_html__( 'Floating Dock Menu', 'rawnaq' ); ?></strong>
-                <span class="rawnaq-dock-editor-sub">
-                    <?php echo $is_wa_mode ? esc_html__( 'WhatsApp Contact Mode · Live floating at screen corner', 'rawnaq' ) : esc_html__( 'Fixed Navigation Dock · Live floating at ' . ucfirst( $pos ), 'rawnaq' ); ?>
-                </span>
-            </div>
-        </div>
 
-        <nav class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"
-             aria-label="<?php echo esc_attr__( 'Floating dock', 'rawnaq' ); ?>"
-             data-magnify="<?php echo $magnify ? '1' : '0'; ?>"
-             data-max-scale="<?php echo esc_attr( $max_scale ); ?>"
-             data-base-size="<?php echo esc_attr( $item_size ); ?>"
-             data-track-clicks="<?php echo $track_clicks ? '1' : '0'; ?>"
-             <?php if ( $wa_attr ) : ?>
-             data-wa-dock="<?php echo esc_attr( $wa_attr ); ?>"
-             <?php endif; ?>>
-            <?php if ( ! $is_wa_mode ) : ?>
-                <?php foreach ( $items as $item ) :
-                    $label = $item['label'] ?? '';
-                    $badge = trim( (string) ( $item['badge'] ?? '' ) );
-                    $hover = $item['color'] ?? '#6366f1';
-                    $link  = $item['link'] ?? [];
-                    ?>
-                    <a class="rawnaq-dock-item"
-                       style="--hover-color: <?php echo esc_attr( $hover ); ?>;"
-                       aria-label="<?php echo esc_attr( $label ); ?>"
-                       <?php
-					   // Already escaped inside url_attrs().
-					   echo $this->url_attrs( $link ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					   ?>>
-                        <?php $this->render_item_icon( $item ); ?>
-                        <?php if ( $badge !== '' ) : ?>
-                            <span class="rawnaq-dock-badge"><?php echo esc_html( $badge ); ?></span>
-                        <?php endif; ?>
-                        <?php if ( $label ) : ?>
-                            <span class="rawnaq-dock-tooltip"><?php echo esc_html( $label ); ?></span>
-                            <span class="rawnaq-dock-mobile-label"><?php echo esc_html( $label ); ?></span>
-                        <?php endif; ?>
-                    </a>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        </nav>
-        <?php
+        // The editor relies on the selectors alone, so live preview keeps working.
+        if ( ! rawnaq_dock_is_editor() ) {
+            $cfg += $this->frontend_style_vars( $s );
+        }
+
+        // Escaped inside the shared renderer.
+        echo rawnaq_dock_markup( $cfg ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     }
 
     protected function content_template() {
@@ -845,6 +790,7 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
         if ( mobileLabels ) { classes += ' mobile-labels'; }
 
         var waDockAttr = '';
+        var needsCountry = false;
         if ( isWa ) {
             var days = ['mon','tue','wed','thu','fri','sat','sun'];
             var schedule = {};
@@ -871,13 +817,14 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
                 whatsappMode: true,
                 primaryChannel: settings.primary_channel || 'whatsapp',
                 agents: agents,
+                defaultCountry: String(settings.default_country || '').replace(/\D+/g, ''),
                 defaultMsg: settings.default_msg || '',
                 pageContext: {},
                 secCall: settings.sec_call || '',
                 secMessenger: settings.sec_messenger || '',
                 secEmail: settings.sec_email || '',
                 secTelegram: settings.sec_telegram || '',
-                timezone: settings.timezone || 'UTC+6',
+                timezone: settings.timezone || '',
                 schedule: schedule,
                 offHoursBehavior: settings.off_hours_behavior || 'offline_badge',
                 offHoursRedirect: settings.off_hours_redirect_url || '',
@@ -892,23 +839,35 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
                 statusOverride: 'auto'
             };
             waDockAttr = encodeURIComponent(JSON.stringify(waCfg));
+            needsCountry = waCfg.primaryChannel === 'whatsapp' && ! waCfg.defaultCountry && agents.some(function(a) {
+                var digits = String(a.number).replace(/\D+/g, '');
+                return digits.charAt(0) === '0' && digits.charAt(1) !== '0';
+            });
         }
         #>
         <div class="rawnaq-dock-editor-indicator" aria-hidden="true">
             <span class="dashicons dashicons-menu-alt"></span>
             <div class="rawnaq-dock-editor-info">
-                <strong>Floating Dock Menu</strong>
+                <strong><?php echo esc_html__( 'Floating Dock Menu', 'rawnaq' ); ?></strong>
                 <span class="rawnaq-dock-editor-sub">
                     <# if ( isWa ) { #>
-                        WhatsApp Contact Mode · Live floating at bottom {{ pos }}
+                        <?php echo esc_html__( 'WhatsApp Contact Mode · Live floating at screen corner', 'rawnaq' ); ?>
                     <# } else { #>
-                        Fixed Navigation Dock · Live floating at {{ pos }}
+                        <?php
+                        /* translators: %s: dock position (Bottom, Left or Right) */
+                        echo sprintf( esc_html__( 'Fixed Navigation Dock · Live floating at %s', 'rawnaq' ), '{{ pos.charAt(0).toUpperCase() + pos.slice(1) }}' );
+                        ?>
                     <# } #>
                 </span>
             </div>
         </div>
 
-        <nav class="{{ classes }}" aria-label="Floating dock"
+        <# if ( needsCountry ) { #>
+            <div class="rawnaq-dock-editor-warning" role="note"><?php echo esc_html__( 'A WhatsApp number starts with 0, so that agent is hidden. Add a default country code (for example 880).', 'rawnaq' ); ?></div>
+        <# } #>
+
+        <# var dockTag = isWa ? 'div' : 'nav'; #>
+        <{{{ dockTag }}} class="{{ classes }}" <# if ( isWa ) { #>role="region" aria-label="<?php echo esc_attr__( 'Contact', 'rawnaq' ); ?>"<# } else { #>aria-label="<?php echo esc_attr__( 'Floating dock', 'rawnaq' ); ?>"<# } #>
              data-magnify="{{ magnify ? '1' : '0' }}"
              data-max-scale="{{ maxScale }}"
              data-base-size="{{ baseSize }}"
@@ -917,12 +876,13 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
             <#
             if ( ! isWa && settings.dock_items ) {
                 _.each( settings.dock_items, function( item ) {
-                    var link = ( item.link && item.link.url ) ? item.link.url : '#';
+                    var link = ( item.link && item.link.url ) ? item.link.url : '';
+                    if ( ! link && ! item.label ) { return; }
+                    var itemTag = link ? 'a' : 'span';
                     var iconHTML = elementor.helpers.renderIcon( view, item.selected_icon, { 'aria-hidden': true }, 'i', 'object' );
                     #>
-                    <a class="rawnaq-dock-item" href="{{ link }}"
-                       style="--hover-color: {{ item.color || '#6366f1' }};"
-                       aria-label="{{ item.label }}">
+                    <{{{ itemTag }}} class="rawnaq-dock-item" <# if ( link ) { #>href="{{ link }}" aria-label="{{ item.label }}"<# } else { #>role="presentation"<# } #>
+                       style="--hover-color: {{ item.color || '#6366f1' }};">
                         <span class="rawnaq-dock-icon">
                             <# if ( iconHTML && iconHTML.rendered ) { #>
                                 {{{ iconHTML.value }}}
@@ -931,18 +891,18 @@ class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
                             <# } #>
                         </span>
                         <# if ( item.badge ) { #>
-                            <span class="rawnaq-dock-badge">{{{ item.badge }}}</span>
+                            <span class="rawnaq-dock-badge">{{ item.badge }}</span>
                         <# } #>
                         <# if ( item.label ) { #>
-                            <span class="rawnaq-dock-tooltip">{{{ item.label }}}</span>
-                            <span class="rawnaq-dock-mobile-label">{{{ item.label }}}</span>
+                            <span class="rawnaq-dock-tooltip">{{ item.label }}</span>
+                            <span class="rawnaq-dock-mobile-label">{{ item.label }}</span>
                         <# } #>
-                    </a>
+                    </{{{ itemTag }}}>
                     <#
                 } );
             }
             #>
-        </nav>
+        </{{{ dockTag }}}>
         <?php
     }
 }
