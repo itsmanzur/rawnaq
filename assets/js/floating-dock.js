@@ -761,18 +761,19 @@
         mainBtn.type = 'button';
         mainBtn.className = 'rawnaq-wa-main-trigger' + (isOnline ? ' is-online' : ' is-offline');
         mainBtn.style.backgroundColor = brandColor;
-        mainBtn.setAttribute('aria-label', ariaLabel);
         mainBtn.setAttribute('aria-expanded', 'false');
 
+        // aria-label replaces the button's content for screen readers, so the status goes in the label.
         var badge = '';
-        if (!isOnline && behavior === 'offline_badge') {
+        if (!isOnline) {
             var offline = t('currentlyOffline', 'Currently offline');
             var hint = nextOpenHint(cfg.schedule, cfg.timezone);
-            var statusId = 'rawnaq-wa-status-' + uid;
-            badge = '<span class="offline-badge" aria-hidden="true">' + escapeHtml(t('offBadge', 'Off')) + '</span>' +
-                '<span class="rawnaq-dock-sr-only" id="' + statusId + '">' + escapeHtml(hint === offline ? offline : offline + '. ' + hint) + '</span>';
-            mainBtn.setAttribute('aria-describedby', statusId);
+            ariaLabel += '. ' + (hint === offline ? offline : offline + '. ' + hint);
+            if (behavior === 'offline_badge') {
+                badge = '<span class="offline-badge" aria-hidden="true">' + escapeHtml(t('offBadge', 'Off')) + '</span>';
+            }
         }
+        mainBtn.setAttribute('aria-label', ariaLabel);
         mainBtn.innerHTML =
             '<span class="main-icon">' + mainIcon + '</span>' +
             (prefersReducedMotion() || !isOnline ? '' : '<span class="pulse-ring" aria-hidden="true"></span>') +
