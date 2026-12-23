@@ -697,6 +697,8 @@
             layout: { type: 'string', default: 'alternating' },
             showNumbers: { type: 'boolean', default: true },
             timelineName: { type: 'string', default: '' },
+            syncSpeed: { type: 'string', default: 'normal' },
+            mobileLayout: { type: 'string', default: 'vertical' },
             source: { type: 'string', default: 'manual' },
             postType: { type: 'string', default: 'post' },
             postsPerPage: { type: 'number', default: 6 },
@@ -752,12 +754,11 @@
             var cardHoverTilt = attributes.cardHoverTilt !== false;
 
             var wrapStyle = {
-                'scroll-timeline-name': '--' + tlName,
                 '--tl-line-bg': attributes.lineBg || '#e2e8f0',
                 '--tl-line-active': attributes.lineActive || '#6366f1',
                 '--tl-line-gradient-to': attributes.lineGradientTo || '#f59e0b',
                 '--tl-glow-color': attributes.glowColor || 'rgba(99, 102, 241, 0.45)',
-                '--tl-glass-blur': (attributes.glassBlur || 16) + 'px',
+                '--tl-glass-blur': (attributes.glassBlur ?? 16) + 'px',
                 '--tl-glass-border': attributes.glassBorder || 'rgba(255, 255, 255, 0.45)',
                 '--tl-line-width': (attributes.lineWidth || 4) + 'px',
                 '--tl-bullet-border': attributes.bulletBorder || '#cbd5e1',
@@ -767,7 +768,7 @@
                 '--tl-title': attributes.titleColor || '#1a1a1a',
                 '--tl-desc': attributes.descColor || '#666666',
                 '--tl-cta': attributes.ctaColor || '#6366f1',
-                '--tl-card-radius': (attributes.cardRadius || 16) + 'px',
+                '--tl-card-radius': (attributes.cardRadius ?? 16) + 'px',
                 '--tl-bullet-size': (attributes.bulletSize || 28) + 'px',
                 '--tl-item-pad-y': (attributes.itemGap || 20) + 'px'
             };
@@ -802,6 +803,12 @@
                         placeholder: 'Completed / In Progress',
                         onChange: function(val) { patchStep(idx, { status_badge: val }); }
                     }),
+                    el(ColorControl, {
+                        label: 'Milestone Color',
+                        help: 'Optional. Colors the node and label of this step only.',
+                        value: step.color,
+                        onChange: function(val) { patchStep(idx, { color: val || '' }); }
+                    }),
                     el(TextControl, {
                         label: 'Step Title', value: step.title || '',
                         onChange: function(val) { patchStep(idx, { title: val }); }
@@ -825,7 +832,8 @@
                             onSelect: function(media) {
                                 patchStep(idx, {
                                     imageUrl: media.url || '',
-                                    imageId: media.id || 0
+                                    imageId: media.id || 0,
+                                    imageAlt: media.alt || ''
                                 });
                             },
                             allowedTypes: ['image'],
@@ -847,7 +855,7 @@
                                         isLink: true,
                                         isDestructive: true,
                                         style: { marginLeft: '10px' },
-                                        onClick: function() { patchStep(idx, { imageUrl: '', imageId: 0 }); }
+                                        onClick: function() { patchStep(idx, { imageUrl: '', imageId: 0, imageAlt: '' }); }
                                     }, 'Remove') : null
                                 );
                             }
@@ -899,7 +907,7 @@
                         ));
                     }
                 } else if (step.imageUrl) {
-                    children.push(el('img', { className: 'rawnaq-timeline-thumb', src: step.imageUrl, alt: '', key: 'img' }));
+                    children.push(el('img', { className: 'rawnaq-timeline-thumb', src: step.imageUrl, alt: step.imageAlt || step.title || '', key: 'img' }));
                 }
                 var statusTag = step.status_badge || step.status || '';
                 if (statusTag) {
@@ -930,7 +938,11 @@
                     bulletContent = el('span', { className: 'num' }, num);
                 }
 
-                return el('div', { className: 'rawnaq-timeline-item ' + sideClass(idx) + ' item-active', key: idx },
+                return el('div', {
+                        className: 'rawnaq-timeline-item ' + sideClass(idx) + ' item-active' + (step.color ? ' has-step-color' : ''),
+                        style: step.color ? { '--tl-step-color': step.color } : undefined,
+                        key: idx
+                    },
                     el('span', { className: 'rawnaq-timeline-bullet' }, bulletContent),
                     el('div', { className: 'rawnaq-timeline-card' }, children)
                 );
@@ -995,6 +1007,25 @@
                             ],
                             onChange: function(val) { setAttributes({ lineStyle: val }); }
                         }),
+                        el(SelectControl, {
+                            label: 'Sync Speed',
+                            value: attributes.syncSpeed || 'normal',
+                            options: [
+                                { label: 'Slow', value: 'slow' },
+                                { label: 'Normal', value: 'normal' },
+                                { label: 'Fast', value: 'fast' }
+                            ],
+                            onChange: function(val) { setAttributes({ syncSpeed: val }); }
+                        }),
+                        layout === 'horizontal' ? el(SelectControl, {
+                            label: 'Mobile Layout',
+                            value: attributes.mobileLayout || 'vertical',
+                            options: [
+                                { label: 'Vertical (stacked)', value: 'vertical' },
+                                { label: 'Horizontal scroll', value: 'scroll' }
+                            ],
+                            onChange: function(val) { setAttributes({ mobileLayout: val }); }
+                        }) : null,
                         el(ToggleControl, {
                             label: 'Active Node Pulse Glow',
                             checked: activeNodeGlow,
@@ -1052,7 +1083,7 @@
                         el(TextControl, {
                             label: 'Named Timeline ID',
                             value: attributes.timelineName || '',
-                            help: 'Optional. Paste the same ID into Bento cells to sync scroll animations.',
+                            help: 'Optional. Use the same ID in a Bento cell or the Table of Contents to sync with this timeline.',
                             onChange: function(val) { setAttributes({ timelineName: val }); }
                         }),
                         nodeStyle === 'number' ? el(ToggleControl, {
@@ -1161,7 +1192,7 @@
                             defaultValue: 'rgba(99, 102, 241, 0.45)',
                             onChange: function(val) { setAttributes({ glowColor: val }); }
                         }),
-                        skin === 'glass' ? el(RangeControl, { label: 'Glass Blur Intensity (px)', value: attributes.glassBlur || 16, onChange: function(val) { setAttributes({ glassBlur: val }); }, min: 0, max: 32 }) : null,
+                        skin === 'glass' ? el(RangeControl, { label: 'Glass Blur Intensity (px)', value: attributes.glassBlur ?? 16, onChange: function(val) { setAttributes({ glassBlur: val }); }, min: 0, max: 32 }) : null,
                         skin === 'glass' ? el(ColorControl, {
                             label: 'Glass Border Color',
                             value: attributes.glassBorder,
@@ -1218,7 +1249,7 @@
                         }),
                         el(RangeControl, {
                             label: 'Card Radius (px)',
-                            value: attributes.cardRadius || 16,
+                            value: attributes.cardRadius ?? 16,
                             onChange: function(val) { setAttributes({ cardRadius: val }); },
                             min: 0, max: 40
                         }),
@@ -1259,6 +1290,8 @@
                     className: wrapClass,
                     'data-show-numbers': showNumbers ? '1' : '0',
                     'data-tl-name': tlName,
+                    'data-sync': attributes.syncSpeed || 'normal',
+                    'data-mobile': attributes.mobileLayout || 'vertical',
                     'data-initial-visible': '0',
                     style: wrapStyle
                 },

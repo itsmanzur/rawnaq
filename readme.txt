@@ -4,7 +4,7 @@ Tags: elementor addons, gutenberg blocks, divi modules, architecture, interior d
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,8 +60,8 @@ Rawnaq may call the following third-party services when you enable related featu
 * **WhatsApp (wa.me)** — Optional. Opens a WhatsApp chat URL with a prefilled message when Floating Dock or Smart Form WhatsApp delivery is enabled. [WhatsApp](https://www.whatsapp.com/) · [Terms](https://www.whatsapp.com/legal/terms-of-service) · [Privacy Policy](https://www.whatsapp.com/legal/privacy-policy)
 * **Mailchimp** — Optional. When Smart Form's CRM delivery is set to Mailchimp, the submitted email address (and any mapped merge fields) is sent to Mailchimp's API to subscribe the contact to the audience/list you configure. Requires your own Mailchimp API key. [Mailchimp](https://mailchimp.com/) · [Terms](https://mailchimp.com/legal/terms/) · [Privacy Policy](https://mailchimp.com/legal/privacy/)
 * **HubSpot** — Optional. When Smart Form's CRM delivery is set to HubSpot, the submitted form field values are sent to HubSpot's Forms API using the portal ID and form GUID you configure. [HubSpot](https://www.hubspot.com/) · [Terms](https://legal.hubspot.com/terms-of-service) · [Privacy Policy](https://legal.hubspot.com/privacy-policy)
-* **YouTube (youtube-nocookie.com)** — Optional. When a Bento Grid video cell uses a YouTube link, the visitor's browser loads the video in an iframe from the privacy-enhanced youtube-nocookie.com domain. [YouTube](https://www.youtube.com/) · [Terms](https://www.youtube.com/t/terms) · [Privacy Policy](https://policies.google.com/privacy)
-* **Vimeo (player.vimeo.com)** — Optional. When a Bento Grid video cell uses a Vimeo link, the visitor's browser loads the video in an iframe from player.vimeo.com. [Vimeo](https://vimeo.com/) · [Terms](https://vimeo.com/terms) · [Privacy Policy](https://vimeo.com/privacy)
+* **YouTube (youtube-nocookie.com)** — Optional. When a Bento Grid video cell or a Scroll Timeline step video uses a YouTube link, the visitor's browser loads the video in an iframe from the privacy-enhanced youtube-nocookie.com domain. [YouTube](https://www.youtube.com/) · [Terms](https://www.youtube.com/t/terms) · [Privacy Policy](https://policies.google.com/privacy)
+* **Vimeo (player.vimeo.com)** — Optional. When a Bento Grid video cell or a Scroll Timeline step video uses a Vimeo link, the visitor's browser loads the video in an iframe from player.vimeo.com. [Vimeo](https://vimeo.com/) · [Terms](https://vimeo.com/terms) · [Privacy Policy](https://vimeo.com/privacy)
 * **Custom webhook / Slack incoming URL** — Optional. Smart Form can POST submission JSON to a URL you provide (e.g. Slack Incoming Webhooks). Only the endpoint you configure is contacted.
 * **WhatsApp (wa.me), Messenger (m.me), Telegram (t.me)** — Optional outbound links in the Floating Dock, opened only when a visitor clicks them. The QR code is generated locally in the visitor's browser; no data is sent to create it. [Messenger Terms](https://www.facebook.com/legal/terms) · [Meta Privacy Policy](https://www.facebook.com/privacy/policy) · [Telegram Terms](https://telegram.org/tos) · [Telegram Privacy Policy](https://telegram.org/privacy)
 
@@ -129,6 +129,7 @@ Rawnaq does not phone home. Any personal data stays in your WordPress site or go
 
 * **Smart Form submissions** — When "Log submissions" is enabled, form entries (which may include name, email, phone, message, and uploaded files) are stored as private `rawnaq_sf_entry` posts in your database. They are retained until you delete them under Rawnaq → Form Submissions.
 * **Smart Form rate limiting** — Stores a salted hash of the visitor IP in short-lived transients (minutes to one hour); the raw IP is never stored.
+* **Scroll Timeline load more** — To limit abuse, a salted hash of the visitor IP is counted in a one-minute transient; the raw IP is never stored.
 * **Auto-responder** — If Auto-responder is enabled the submitter's email address is used to send them a confirmation email via wp_mail.
 * **Data export / erase** — Rawnaq registers exporter and eraser callbacks with WordPress core, so entries are included in **Tools → Export Personal Data** and removed via **Tools → Erase Personal Data** when requested by email.
 * **Delivery services** — Email uses your site's `wp_mail`. Optional integrations only contact the endpoints you configure: WhatsApp (wa.me link in the visitor's browser), Google reCAPTCHA (spam scoring), a webhook/Slack URL, or a CRM/ESP (Mailchimp / HubSpot) when you enable and configure it.
@@ -154,6 +155,26 @@ Source code: https://github.com/itsmanzur/rawnaq
 10. Case-Study Grid – Portfolio showcase grid with category filters and interactive modal lightbox.
 
 == Changelog ==
+
+= 1.9.0 =
+* Improved: Scroll Sync Timeline scrolls much lighter — only timelines near the screen are measured.
+* Added: Per-step milestone colour, Sync Speed (slow, normal, fast) and a mobile layout choice for horizontal timelines.
+* Added: Divi controls for title and description colour, bullet size and line width.
+* Fixed: Steps stay readable without JavaScript, and reduced-motion settings are respected.
+* Fixed: Editing or re-rendering one timeline no longer resets the others; two timelines with the same name work independently.
+* Fixed: "Load more" no longer breaks on cached pages, shows an error with a retry, and disappears when nothing is left.
+* Fixed: Bullets sit on the line in left, right and horizontal layouts, and right-to-left pages no longer overflow.
+* Fixed: Horizontal timelines draw their progress line across the whole track.
+* Fixed: Divi step links (the `link` key) are shown.
+* Fixed: Elementor colour, bullet size and card radius controls now work with every skin and node style, without breaking date pills or the dashed line.
+* Fixed: Node pulse glow runs in browsers with native scroll animations.
+* Fixed: Bento Grid "Sync Timeline ID" now animates the linked cell, and the Table of Contents follows the current step.
+* Fixed: Query mode — ordering by ID, random order with "Load more", and excluding posts next to an include list.
+* Fixed: Block and Divi colour settings accept rgb and hsl values; a 0 radius or blur shows correctly in the block editor.
+* Fixed: Printed pages show every step.
+* Changed: In browsers with native scroll animations, the active step now gets the same highlight as in other browsers.
+* Accessibility: Steps are a list, the current step is marked, and newly loaded steps are announced.
+* Security: Load more only returns public post types and is rate limited.
 
 = 1.8.0 =
 * Fixed: WhatsApp dock position on mobile, and an invisible strip beside the button that blocked taps.
@@ -302,6 +323,9 @@ Source code: https://github.com/itsmanzur/rawnaq
 * On-demand assets, vanilla JS frontend, Elements Manager, WPML config, and documented optional third-party services (Fonts, reCAPTCHA, WhatsApp, webhooks).
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Purge page, object and CDN caches after updating so cached pages pick up the new Scroll Sync Timeline markup, styles and script.
 
 = 1.8.0 =
 Purge page, object and CDN caches after updating. Docks with no timezone chosen now use the site timezone, and Divi WhatsApp docks follow Monday to Friday, 9 to 6, until changed. Please check your business hours.

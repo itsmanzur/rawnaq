@@ -747,7 +747,8 @@
             return;
         }
         function refresh() {
-            var active = wrap.querySelector('.rawnaq-timeline-item.item-active');
+            var active = wrap.querySelector('.rawnaq-timeline-item[aria-current="step"]') ||
+                wrap.querySelector('.rawnaq-timeline-item.item-active');
             if (!active) {
                 inst.chapterEl.hidden = true;
                 return;
@@ -775,7 +776,7 @@
             return;
         }
         var mo = new MutationObserver(refresh);
-        mo.observe(wrap, { attributes: true, attributeFilter: ['class'], subtree: true });
+        mo.observe(wrap, { attributes: true, attributeFilter: ['class', 'aria-current'], subtree: true });
         inst.timelineMo = mo;
     }
 

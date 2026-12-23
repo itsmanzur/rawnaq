@@ -913,7 +913,6 @@ class Rawnaq_Bento_Grid_Widget extends \Elementor\Widget_Base {
                 }
                 if ( colSm > 0 ) cls += ' has-sm-span';
                 var style = 'grid-column:span ' + col + ';grid-row:span ' + row + ';--bento-span-col:' + col + ';--bento-span-row:' + row + ';';
-                if ( syncTl ) { style += 'animation-timeline:--' + syncTl + ';'; }
                 if ( order !== 0 ) { style += 'order:' + order + ';--bento-order:' + order + ';'; }
                 if ( colMd > 0 ) { style += '--bento-span-col-md:' + colMd + ';'; }
                 if ( rowMd > 0 ) { style += '--bento-span-row-md:' + rowMd + ';'; }

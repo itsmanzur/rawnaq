@@ -157,6 +157,8 @@ class Rawnaq_Gutenberg_Loader {
                     'layout'          => [ 'type' => 'string', 'default' => 'alternating' ],
                     'showNumbers'     => [ 'type' => 'boolean', 'default' => true ],
                     'timelineName'    => [ 'type' => 'string', 'default' => '' ],
+                    'syncSpeed'       => [ 'type' => 'string', 'default' => 'normal' ],
+                    'mobileLayout'    => [ 'type' => 'string', 'default' => 'vertical' ],
                     'source'          => [ 'type' => 'string', 'default' => 'manual' ],
                     'postType'        => [ 'type' => 'string', 'default' => 'post' ],
                     'postsPerPage'    => [ 'type' => 'number', 'default' => 6 ],
@@ -916,9 +918,11 @@ class Rawnaq_Gutenberg_Loader {
                 'include'     => $attributes['includeIds'] ?? '',
                 'exclude_ids' => $attributes['excludeIds'] ?? '',
                 'max'         => max( 1, absint( $attributes['postsPerPage'] ?? 6 ) ),
+                'seed'        => wp_rand( 1, 999999 ),
             ];
             $initial_visible_pre = max( 0, absint( $attributes['initialVisible'] ?? 0 ) );
-            $use_ajax = $initial_visible_pre > 0;
+            // Load more refuses non-public types: print every step and reveal them in the page instead.
+            $use_ajax = $initial_visible_pre > 0 && is_post_type_viewable( sanitize_key( $payload['post_type'] ) );
             $max      = (int) $payload['max'];
             $per_page = $use_ajax ? min( $initial_visible_pre, $max ) : $max;
             $result   = rawnaq_timeline_query_result(
@@ -932,7 +936,7 @@ class Rawnaq_Gutenberg_Loader {
                 ]
             );
             $steps       = $result['steps'];
-            $ajax_offset = count( $steps );
+            $ajax_offset = $result['fetched'];
             $found       = (int) $result['found_posts'];
             $has_more    = $use_ajax && $ajax_offset < $max && $ajax_offset < $found;
             // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- packing sanitized query args for a data attribute, not obfuscation.
@@ -948,103 +952,54 @@ class Rawnaq_Gutenberg_Loader {
             }
         }
 
-        $layout = sanitize_html_class( $attributes['layout'] ?? 'alternating' );
-        if ( ! in_array( $layout, [ 'alternating', 'left', 'right', 'horizontal' ], true ) ) {
-            $layout = 'alternating';
-        }
-        $skin            = sanitize_key( $attributes['skin'] ?? 'classic' );
-        $node_style      = sanitize_key( $attributes['nodeStyle'] ?? 'number' );
-        $line_style      = sanitize_key( $attributes['lineStyle'] ?? 'solid' );
-        $active_glow     = ! empty( $attributes['activeNodeGlow'] );
-        $card_hover      = ! empty( $attributes['cardHoverTilt'] );
-        $show_numbers    = ! empty( $attributes['showNumbers'] );
-        $initial_visible = max( 0, absint( $attributes['initialVisible'] ?? 0 ) );
-        $load_chunk      = max( 1, absint( $attributes['loadChunk'] ?? 3 ) );
-        $load_more_text  = trim( (string) ( $attributes['loadMoreText'] ?? '' ) );
-        if ( '' === $load_more_text ) {
-            $load_more_text = function_exists( 'rawnaq_translate' )
-                ? rawnaq_translate( 'load_more', __( 'Load more', 'rawnaq' ) )
-                : __( 'Load more', 'rawnaq' );
-        } elseif ( function_exists( 'rawnaq_translate' ) ) {
-            $load_more_text = rawnaq_translate( 'load_more', $load_more_text );
-        }
-
-        $wrap_class = 'rawnaq-timeline-wrapper layout-' . $layout
-            . ' skin-' . sanitize_html_class( $skin )
-            . ' node-' . sanitize_html_class( $node_style )
-            . ' line-' . sanitize_html_class( $line_style );
-        if ( $show_numbers && 'number' === $node_style ) {
-            $wrap_class .= ' show-numbers';
-        }
-        if ( $active_glow ) {
-            $wrap_class .= ' has-node-glow';
-        }
-        if ( $card_hover ) {
-            $wrap_class .= ' has-card-hover';
-        }
+        $node_style = $attributes['nodeStyle'] ?? 'number';
 
         $style_vars = [
-            '--tl-line-bg'          => sanitize_hex_color( $attributes['lineBg'] ?? '' ) ?: '#e2e8f0',
-            '--tl-line-active'      => sanitize_hex_color( $attributes['lineActive'] ?? '' ) ?: '#6366f1',
-            '--tl-line-gradient-to' => sanitize_hex_color( $attributes['lineGradientTo'] ?? '' ) ?: '#f59e0b',
-            '--tl-glow-color'       => sanitize_text_field( $attributes['glowColor'] ?? 'rgba(99, 102, 241, 0.45)' ),
+            '--tl-line-bg'          => rawnaq_sanitize_css_color( $attributes['lineBg'] ?? '', '#e2e8f0' ),
+            '--tl-line-active'      => rawnaq_sanitize_css_color( $attributes['lineActive'] ?? '', '#6366f1' ),
+            '--tl-line-gradient-to' => rawnaq_sanitize_css_color( $attributes['lineGradientTo'] ?? '', '#f59e0b' ),
+            '--tl-glow-color'       => rawnaq_sanitize_css_color( $attributes['glowColor'] ?? '', 'rgba(99, 102, 241, 0.45)' ),
             '--tl-glass-blur'       => max( 0, min( 32, absint( $attributes['glassBlur'] ?? 16 ) ) ) . 'px',
-            '--tl-glass-border'     => sanitize_text_field( $attributes['glassBorder'] ?? 'rgba(255, 255, 255, 0.45)' ),
+            '--tl-glass-border'     => rawnaq_sanitize_css_color( $attributes['glassBorder'] ?? '', 'rgba(255, 255, 255, 0.45)' ),
             '--tl-line-width'       => max( 1, min( 12, absint( $attributes['lineWidth'] ?? 4 ) ) ) . 'px',
-            '--tl-bullet-border'    => sanitize_hex_color( $attributes['bulletBorder'] ?? '' ) ?: '#cbd5e1',
-            '--tl-bullet-active'    => sanitize_hex_color( $attributes['bulletActive'] ?? '' ) ?: '#6366f1',
-            '--tl-card-bg'          => sanitize_hex_color( $attributes['cardBg'] ?? '' ) ?: '#ffffff',
-            '--tl-meta'             => sanitize_hex_color( $attributes['metaColor'] ?? '' ) ?: '#6366f1',
-            '--tl-title'            => sanitize_hex_color( $attributes['titleColor'] ?? '' ) ?: '#1a1a1a',
-            '--tl-desc'             => sanitize_hex_color( $attributes['descColor'] ?? '' ) ?: '#666666',
-            '--tl-cta'              => sanitize_hex_color( $attributes['ctaColor'] ?? '' ) ?: '#6366f1',
+            '--tl-bullet-border'    => rawnaq_sanitize_css_color( $attributes['bulletBorder'] ?? '', '#cbd5e1' ),
+            '--tl-bullet-active'    => rawnaq_sanitize_css_color( $attributes['bulletActive'] ?? '', '#6366f1' ),
+            '--tl-card-bg'          => rawnaq_sanitize_css_color( $attributes['cardBg'] ?? '', '#ffffff' ),
+            '--tl-meta'             => rawnaq_sanitize_css_color( $attributes['metaColor'] ?? '', '#6366f1' ),
+            '--tl-title'            => rawnaq_sanitize_css_color( $attributes['titleColor'] ?? '', '#1a1a1a' ),
+            '--tl-desc'             => rawnaq_sanitize_css_color( $attributes['descColor'] ?? '', '#666666' ),
+            '--tl-cta'              => rawnaq_sanitize_css_color( $attributes['ctaColor'] ?? '', '#6366f1' ),
             '--tl-card-radius'      => max( 0, min( 40, absint( $attributes['cardRadius'] ?? 16 ) ) ) . 'px',
             '--tl-bullet-size'      => max( 16, min( 48, absint( $attributes['bulletSize'] ?? 28 ) ) ) . 'px',
             '--tl-item-pad-y'       => max( 8, min( 80, absint( $attributes['itemGap'] ?? 20 ) ) ) . 'px',
         ];
-        $style_attr = 'scroll-timeline-name: --' . $tl_name . ';';
-        foreach ( $style_vars as $prop => $val ) {
-            $style_attr .= $prop . ':' . $val . ';';
-        }
-
-        $show_load = $use_ajax
-            ? $has_more
-            : ( $initial_visible > 0 && count( $steps ) > $initial_visible );
-
         if ( 'query' === $source && function_exists( 'rawnaq_schema_print' ) && function_exists( 'rawnaq_schema_timeline' ) ) {
             rawnaq_schema_print( rawnaq_schema_timeline( $steps ), 'timeline' );
         }
 
-        ob_start();
-        ?>
-        <div
-            class="<?php echo esc_attr( $wrap_class ); ?>"
-            data-show-numbers="<?php echo ( $show_numbers && 'number' === $node_style ) ? '1' : '0'; ?>"
-            data-tl-name="<?php echo esc_attr( $tl_name ); ?>"
-            data-initial-visible="<?php echo esc_attr( (string) ( $use_ajax ? 0 : $initial_visible ) ); ?>"
-            data-load-chunk="<?php echo esc_attr( (string) $load_chunk ); ?>"
-            <?php if ( $use_ajax ) : ?>
-                data-tl-ajax="1"
-                data-tl-offset="<?php echo esc_attr( (string) $ajax_offset ); ?>"
-                data-tl-query="<?php echo esc_attr( $query_b64 ); ?>"
-                data-tl-layout="<?php echo esc_attr( $layout ); ?>"
-            <?php endif; ?>
-            style="<?php echo esc_attr( $style_attr ); ?>"
-        >
-            <div class="rawnaq-timeline-line-bg"></div>
-            <div class="rawnaq-timeline-line-active"></div>
-            <?php
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper escapes.
-            echo rawnaq_timeline_render_items_html( $steps, $layout, $show_numbers, 0, $node_style );
-            ?>
-            <?php if ( $show_load ) : ?>
-                <div class="rawnaq-timeline-load-more">
-                    <button type="button"><?php echo esc_html( $load_more_text ); ?></button>
-                </div>
-            <?php endif; ?>
-        </div>
-        <?php
-        return ob_get_clean();
+        return rawnaq_timeline_markup( $steps, [
+            'layout'          => $attributes['layout'] ?? 'alternating',
+            'skin'            => $attributes['skin'] ?? 'classic',
+            'node_style'      => $node_style,
+            'line_style'      => $attributes['lineStyle'] ?? 'solid',
+            'show_numbers'    => ! empty( $attributes['showNumbers'] ),
+            'active_glow'     => ! empty( $attributes['activeNodeGlow'] ),
+            'card_hover'      => ! empty( $attributes['cardHoverTilt'] ),
+            'tl_name'         => $tl_name,
+            'sync'            => $attributes['syncSpeed'] ?? 'normal',
+            'mobile'          => $attributes['mobileLayout'] ?? 'vertical',
+            'initial_visible' => absint( $attributes['initialVisible'] ?? 0 ),
+            'load_chunk'      => absint( $attributes['loadChunk'] ?? 3 ),
+            'load_more_text'  => (string) ( $attributes['loadMoreText'] ?? '' ),
+            'ajax'            => $use_ajax
+                ? [
+                    'offset'   => $ajax_offset,
+                    'query'    => $query_b64,
+                    'has_more' => $has_more,
+                ]
+                : null,
+            'style_vars'      => $style_vars,
+        ] );
     }
 
     public function render_floating_dock_block( $attributes ) {

@@ -20,19 +20,33 @@
     --tl-card-bg: #ffffff;
     --tl-card-radius: 16px;
     --tl-item-pad-y: 20px;
+    /* Sync speed (data-sync). The JS engine reads these three too. */
+    --tl-anchor: 0.5;
+    --tl-range-start: 0%;
+    --tl-range-end: 45%;
 
     position: relative;
     max-width: 800px;
     margin: 40px auto;
     padding: 20px 0;
     box-sizing: border-box;
-    scroll-timeline-name: --rawnaq-tl;
-    scroll-timeline-axis: block;
-    view-timeline-name: --rawnaq-tl-view;
-    view-timeline-axis: block;
 }
 
-/* Prefer inline scroll-timeline-name from PHP (data-tl-name / style) when set. */
+.rawnaq-timeline-wrapper[data-sync="slow"] {
+    --tl-anchor: 0.35;
+    --tl-range-end: 70%;
+}
+
+.rawnaq-timeline-wrapper[data-sync="fast"] {
+    --tl-anchor: 0.65;
+    --tl-range-end: 25%;
+}
+
+/* List container for assistive tech; it does not take part in layout. */
+.rawnaq-timeline-items {
+    display: contents;
+}
+
 /* Vertical track */
 .rawnaq-timeline-line-bg {
     position: absolute;
@@ -41,7 +55,7 @@
     bottom: 0;
     width: var(--tl-line-width);
     background-color: var(--tl-line-bg);
-    transform: translateX(-50%);
+    translate: -50% 0;
     z-index: 1;
     border-radius: 999px;
 }
@@ -52,11 +66,14 @@
     top: 0;
     width: var(--tl-line-width);
     background: var(--tl-line-active);
-    transform: translateX(-50%);
+    translate: -50% 0;
     transform-origin: top center;
     z-index: 2;
     height: 0%;
     border-radius: 999px;
+}
+
+.rawnaq-timeline-wrapper.tl-bound .rawnaq-timeline-line-active {
     will-change: height, transform;
 }
 
@@ -77,6 +94,14 @@
     background: repeating-linear-gradient(90deg, var(--tl-line-bg), var(--tl-line-bg) 6px, transparent 6px, transparent 12px);
 }
 
+.rawnaq-timeline-wrapper.line-dotted:not(.layout-horizontal) .rawnaq-timeline-line-bg {
+    background: radial-gradient(circle closest-side, var(--tl-line-bg) 90%, transparent) center top / var(--tl-line-width) calc(var(--tl-line-width) * 2) repeat-y;
+}
+
+.rawnaq-timeline-wrapper.line-dotted.layout-horizontal .rawnaq-timeline-line-bg {
+    background: radial-gradient(circle closest-side, var(--tl-line-bg) 90%, transparent) left center / calc(var(--tl-line-width) * 2) var(--tl-line-width) repeat-x;
+}
+
 /* Timeline items */
 .rawnaq-timeline-item {
     position: relative;
@@ -84,6 +109,16 @@
     padding: var(--tl-item-pad-y) 40px;
     box-sizing: border-box;
     z-index: 3;
+}
+
+/* RTL blocks start on the right; the offsets below are measured from the left. */
+.rawnaq-timeline-wrapper:not(.layout-horizontal) .rawnaq-timeline-item {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+/* Dim until revealed — only once the script is running, so content is readable without it. */
+.rawnaq-timeline-wrapper.tl-bound .rawnaq-timeline-item {
     opacity: 0.3;
     transform: translateY(20px);
     transition: opacity 0.6s ease, transform 0.6s ease;
@@ -117,8 +152,9 @@
 }
 
 .rawnaq-timeline-wrapper.layout-left .rawnaq-timeline-item .rawnaq-timeline-bullet {
-    right: -12px;
+    right: calc(var(--tl-bullet-size) / -2);
     left: auto;
+    margin-right: -20px;
 }
 
 .rawnaq-timeline-wrapper.layout-right .rawnaq-timeline-line-bg,
@@ -135,8 +171,9 @@
 }
 
 .rawnaq-timeline-wrapper.layout-right .rawnaq-timeline-item .rawnaq-timeline-bullet {
-    left: -12px;
+    left: calc(var(--tl-bullet-size) / -2);
     right: auto;
+    margin-left: -20px;
 }
 
 .rawnaq-timeline-bullet {
@@ -171,19 +208,27 @@
     left: calc(var(--tl-bullet-size) / -2);
 }
 
-.rawnaq-timeline-item.item-active {
+.rawnaq-timeline-wrapper.tl-bound .rawnaq-timeline-item.item-active,
+.rawnaq-timeline-wrapper.tl-bound .rawnaq-timeline-item:focus-within {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
 }
 
-.rawnaq-timeline-item.item-active .rawnaq-timeline-bullet {
+.rawnaq-timeline-item:focus-visible {
+    outline: 2px solid var(--tl-line-active);
+    outline-offset: -2px;
+}
+
+.rawnaq-timeline-item.item-active .rawnaq-timeline-bullet,
+.rawnaq-timeline-item:focus-within .rawnaq-timeline-bullet {
     border-color: var(--tl-bullet-active);
     background-color: #fff;
     transform: scale(1.15);
     box-shadow: 0 0 10px rgba(99, 102, 241, 0.35);
 }
 
-.rawnaq-timeline-item.item-active .rawnaq-timeline-bullet .num {
+.rawnaq-timeline-item.item-active .rawnaq-timeline-bullet .num,
+.rawnaq-timeline-item:focus-within .rawnaq-timeline-bullet .num {
     color: var(--tl-bullet-active);
 }
 
@@ -240,20 +285,13 @@
 }
 
 .rawnaq-timeline-wrapper.node-dot .rawnaq-timeline-bullet {
-    width: 18px;
-    height: 18px;
+    --tl-bullet-size: var(--tl-dot-size, 18px);
     border-width: 2.5px;
 }
 
-.rawnaq-timeline-wrapper.node-dot .rawnaq-timeline-item.left-item .rawnaq-timeline-bullet {
-    right: -9px;
-}
-
-.rawnaq-timeline-wrapper.node-dot .rawnaq-timeline-item.right-item .rawnaq-timeline-bullet {
-    left: -9px;
-}
-
+/* A date pill is as wide as its text, so it is centred on the line rather than offset by half a size. */
 .rawnaq-timeline-wrapper.node-date_pill .rawnaq-timeline-bullet {
+    --tl-bullet-size: 24px;
     width: auto;
     min-width: 48px;
     height: 24px;
@@ -262,11 +300,15 @@
 }
 
 .rawnaq-timeline-wrapper.node-date_pill .rawnaq-timeline-item.left-item .rawnaq-timeline-bullet {
-    right: -24px;
+    right: 0;
+    left: auto;
+    translate: 50% 0;
 }
 
 .rawnaq-timeline-wrapper.node-date_pill .rawnaq-timeline-item.right-item .rawnaq-timeline-bullet {
-    left: -24px;
+    left: 0;
+    right: auto;
+    translate: -50% 0;
 }
 
 /* Cards / media */
@@ -531,12 +573,43 @@
     border-right-color: var(--tl-bullet-active);
 }
 
+/* ── Milestone colour (per step) ── */
+.rawnaq-timeline-item.has-step-color {
+    --tl-bullet-border: var(--tl-step-color);
+    --tl-bullet-active: var(--tl-step-color);
+    --tl-meta: var(--tl-step-color);
+    --tl-glow-color: var(--tl-step-color);
+}
+
+/* !important: an explicit per-step colour beats the widget-wide colour controls. */
+.rawnaq-timeline-item.has-step-color .rawnaq-timeline-bullet {
+    border-color: var(--tl-step-color) !important;
+}
+
+.rawnaq-timeline-item.has-step-color .rawnaq-timeline-bullet .num,
+.rawnaq-timeline-item.has-step-color .rawnaq-timeline-bullet .bullet-icon,
+.rawnaq-timeline-item.has-step-color .rawnaq-timeline-bullet .bullet-date,
+.rawnaq-timeline-item.has-step-color .rawnaq-timeline-meta {
+    color: var(--tl-step-color) !important;
+}
+
+.rawnaq-timeline-item.has-step-color .bullet-dot {
+    background: var(--tl-step-color);
+}
+
+/* ── Load more ── */
 .rawnaq-timeline-load-more {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
     margin: 16px 0 0;
     position: relative;
     z-index: 5;
+}
+
+.rawnaq-timeline-load-more[hidden] {
+    display: none;
 }
 
 .rawnaq-timeline-load-more button {
@@ -556,7 +629,36 @@
 .rawnaq-timeline-load-more button:focus-visible {
     background: var(--tl-line-active);
     color: #fff;
-    outline: none;
+}
+
+.rawnaq-timeline-load-more button:focus-visible {
+    outline: 2px solid var(--tl-line-active);
+    outline-offset: 3px;
+}
+
+.rawnaq-timeline-load-more button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.rawnaq-timeline-error {
+    margin: 0;
+    font-size: 13px;
+    color: #b91c1c;
+    text-align: center;
+}
+
+.rawnaq-timeline-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
 }
 
 .rawnaq-timeline-engine-badge {
@@ -584,10 +686,6 @@
     transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.rawnaq-timeline-wrapper.tl-js-driven .rawnaq-timeline-item.item-leaving:not(.item-active) {
-    opacity: 0.45;
-}
-
 /* ── Horizontal layout ── */
 .rawnaq-timeline-wrapper.layout-horizontal {
     max-width: 100%;
@@ -600,22 +698,26 @@
     -webkit-overflow-scrolling: touch;
 }
 
+/* --tl-track: full scrollable width, measured by the script. */
 .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-bg,
 .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-active {
-    top: 18px;
+    /* Through the bullet centres: 28px wrapper padding + 18px inside the step. */
+    top: calc(46px - var(--tl-line-width) / 2);
     bottom: auto;
     left: 0;
-    right: 0;
-    width: auto;
+    right: auto;
+    width: var(--tl-track, 100%);
     height: var(--tl-line-width);
-    transform: none;
+    translate: none;
 }
 
 .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-active {
     width: 0%;
-    height: var(--tl-line-width);
     transform-origin: left center;
-    will-change: width, transform;
+}
+
+.rawnaq-timeline-wrapper.tl-bound.layout-horizontal .rawnaq-timeline-line-active {
+    will-change: width;
 }
 
 .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-item {
@@ -631,29 +733,20 @@
     top: calc(18px - var(--tl-bullet-size) / 2);
     left: 50% !important;
     right: auto !important;
-    transform: translateX(-50%);
-}
-
-.rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-item.item-active .rawnaq-timeline-bullet {
-    transform: translateX(-50%) scale(1.15);
+    translate: -50% 0;
 }
 
 .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-load-more {
     flex: 0 0 auto;
-    align-items: center;
+    justify-content: center;
     margin: 36px 12px 0;
 }
 
 /* ── CSS scroll-driven animations (modern browsers) ── */
 @supports (animation-timeline: view()) {
     @keyframes rawnaq-tl-line-fill-y {
-        from { transform: translateX(-50%) scaleY(0); }
-        to { transform: translateX(-50%) scaleY(1); }
-    }
-
-    @keyframes rawnaq-tl-line-fill-x {
-        from { transform: scaleX(0); }
-        to { transform: scaleX(1); }
+        from { transform: scaleY(0); }
+        to { transform: scaleY(1); }
     }
 
     @keyframes rawnaq-tl-item-in {
@@ -680,54 +773,43 @@
         }
     }
 
+    /* The fill tip stays on the anchor line, same as the JS engine. */
     .rawnaq-timeline-wrapper.tl-css-driven:not(.layout-horizontal) .rawnaq-timeline-line-active {
         height: 100%;
         animation: rawnaq-tl-line-fill-y linear both;
         animation-timeline: view();
-        animation-range: cover 0% cover 100%;
-    }
-
-    .rawnaq-timeline-wrapper.tl-css-driven.layout-horizontal .rawnaq-timeline-line-active {
-        width: 100%;
-        height: var(--tl-line-width);
-        animation: rawnaq-tl-line-fill-x linear both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 100%;
+        animation-range: cover calc((1 - var(--tl-anchor)) * 100vh) cover calc(100% - var(--tl-anchor) * 100vh);
     }
 
     .rawnaq-timeline-wrapper.tl-css-driven .rawnaq-timeline-item:not(.tl-hidden) {
         transition: none;
         animation: rawnaq-tl-item-in linear both;
         animation-timeline: view();
-        animation-range: entry 0% entry 45%;
+        animation-range: entry var(--tl-range-start) entry var(--tl-range-end);
     }
 
     .rawnaq-timeline-wrapper.tl-css-driven .rawnaq-timeline-item:not(.tl-hidden) .rawnaq-timeline-bullet {
         transition: none;
         animation: rawnaq-tl-bullet-on linear both;
         animation-timeline: view();
-        animation-range: entry 10% entry 55%;
+        animation-range: entry calc(var(--tl-range-end) * 0.22) entry calc(var(--tl-range-end) * 1.22);
     }
 
-    .rawnaq-timeline-wrapper.tl-css-driven.layout-horizontal .rawnaq-timeline-item:not(.tl-hidden) .rawnaq-timeline-bullet {
-        animation-name: rawnaq-tl-bullet-on-h;
+    /* The scrubbed bullet animation would otherwise replace the pulse. */
+    .rawnaq-timeline-wrapper.has-node-glow.tl-css-driven .rawnaq-timeline-item.item-active:not(.tl-hidden) .rawnaq-timeline-bullet {
+        animation: rawnaq-node-pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        animation-timeline: auto;
+        animation-range: normal;
     }
 
-    @keyframes rawnaq-tl-bullet-on-h {
-        from {
-            border-color: var(--tl-bullet-border);
-            box-shadow: none;
-            transform: translateX(-50%) scale(1);
-        }
-        to {
-            border-color: var(--tl-bullet-active);
-            box-shadow: 0 0 10px rgba(99, 102, 241, 0.35);
-            transform: translateX(-50%) scale(1.15);
-        }
+    /* Keyboard focus reveals a step that has not scrolled in yet. */
+    .rawnaq-timeline-wrapper.tl-css-driven .rawnaq-timeline-item:focus-within,
+    .rawnaq-timeline-wrapper.tl-css-driven .rawnaq-timeline-item:focus-within .rawnaq-timeline-bullet {
+        animation: none;
     }
 }
 
-/* Reduced motion */
+/* Static mode (set by the script for reduced motion) */
 .rawnaq-timeline-wrapper.tl-reduced-motion .rawnaq-timeline-item,
 .rawnaq-timeline-wrapper.tl-reduced-motion .rawnaq-timeline-line-active,
 .rawnaq-timeline-wrapper.tl-reduced-motion .rawnaq-timeline-bullet {
@@ -748,23 +830,36 @@
 
 .rawnaq-timeline-wrapper.tl-reduced-motion:not(.layout-horizontal) .rawnaq-timeline-line-active {
     height: 100%;
-    transform: translateX(-50%) scaleY(1);
 }
 
 .rawnaq-timeline-wrapper.tl-reduced-motion.layout-horizontal .rawnaq-timeline-line-active {
-    width: 100%;
-    transform: scaleX(1);
-}
-
-.rawnaq-timeline-wrapper.tl-reduced-motion.layout-horizontal .rawnaq-timeline-item .rawnaq-timeline-bullet {
-    transform: translateX(-50%);
+    width: var(--tl-track, 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .rawnaq-timeline-wrapper:not(.tl-bound) .rawnaq-timeline-item {
-        opacity: 1;
-        transform: none;
-        transition: none;
+    .rawnaq-timeline-wrapper .rawnaq-timeline-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .rawnaq-timeline-wrapper .rawnaq-timeline-item .rawnaq-timeline-bullet,
+    .rawnaq-timeline-wrapper .rawnaq-timeline-line-active {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media print {
+    .rawnaq-timeline-wrapper .rawnaq-timeline-item {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+
+    .rawnaq-timeline-wrapper .rawnaq-timeline-item .rawnaq-timeline-bullet {
+        animation: none !important;
     }
 }
 
@@ -797,8 +892,9 @@
 
 .rtl .rawnaq-timeline-wrapper.layout-left .rawnaq-timeline-item .rawnaq-timeline-bullet,
 [dir="rtl"] .rawnaq-timeline-wrapper.layout-left .rawnaq-timeline-item .rawnaq-timeline-bullet {
-    left: -12px;
+    left: calc(var(--tl-bullet-size) / -2);
     right: auto;
+    margin: 0 0 0 -20px;
 }
 
 .rtl .rawnaq-timeline-wrapper.layout-right .rawnaq-timeline-line-bg,
@@ -818,8 +914,23 @@
 
 .rtl .rawnaq-timeline-wrapper.layout-right .rawnaq-timeline-item .rawnaq-timeline-bullet,
 [dir="rtl"] .rawnaq-timeline-wrapper.layout-right .rawnaq-timeline-item .rawnaq-timeline-bullet {
-    right: -12px;
+    right: calc(var(--tl-bullet-size) / -2);
     left: auto;
+    margin: 0 -20px 0 0;
+}
+
+.rtl .rawnaq-timeline-wrapper.node-date_pill.layout-left .rawnaq-timeline-item .rawnaq-timeline-bullet,
+[dir="rtl"] .rawnaq-timeline-wrapper.node-date_pill.layout-left .rawnaq-timeline-item .rawnaq-timeline-bullet {
+    left: 0;
+    right: auto;
+    translate: -50% 0;
+}
+
+.rtl .rawnaq-timeline-wrapper.node-date_pill.layout-right .rawnaq-timeline-item .rawnaq-timeline-bullet,
+[dir="rtl"] .rawnaq-timeline-wrapper.node-date_pill.layout-right .rawnaq-timeline-item .rawnaq-timeline-bullet {
+    right: 0;
+    left: auto;
+    translate: 50% 0;
 }
 
 .rtl .rawnaq-timeline-card,
@@ -827,87 +938,114 @@
     text-align: right;
 }
 
+.rtl .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-bg,
 .rtl .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-active,
+[dir="rtl"] .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-bg,
 [dir="rtl"] .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-active {
+    left: auto;
+    right: 0;
     transform-origin: right center;
 }
 
-/* Mobile: vertical modes → left rail */
+/* Mobile: everything stacks on a side rail, except horizontal with data-mobile="scroll".
+   Logical properties mirror the rail in RTL. */
 @media (max-width: 767px) {
-    .rawnaq-timeline-wrapper:not(.layout-horizontal).layout-alternating .rawnaq-timeline-line-bg,
-    .rawnaq-timeline-wrapper:not(.layout-horizontal).layout-alternating .rawnaq-timeline-line-active,
-    .rawnaq-timeline-wrapper:not(.layout-horizontal).layout-left .rawnaq-timeline-line-bg,
-    .rawnaq-timeline-wrapper:not(.layout-horizontal).layout-left .rawnaq-timeline-line-active,
-    .rawnaq-timeline-wrapper:not(.layout-horizontal).layout-right .rawnaq-timeline-line-bg,
-    .rawnaq-timeline-wrapper:not(.layout-horizontal).layout-right .rawnaq-timeline-line-active {
-        left: 20px;
-        transform: translateX(-50%);
-    }
-
-    .rawnaq-timeline-wrapper:not(.layout-horizontal) .rawnaq-timeline-item,
-    .rawnaq-timeline-wrapper:not(.layout-horizontal).layout-left .rawnaq-timeline-item,
-    .rawnaq-timeline-wrapper:not(.layout-horizontal).layout-right .rawnaq-timeline-item {
-        width: 100% !important;
-        left: 0 !important;
-        padding-left: 50px !important;
-        padding-right: 20px !important;
-        text-align: left !important;
-    }
-
-    .rawnaq-timeline-wrapper:not(.layout-horizontal) .rawnaq-timeline-bullet,
-    .rawnaq-timeline-wrapper:not(.layout-horizontal).layout-left .rawnaq-timeline-item .rawnaq-timeline-bullet,
-    .rawnaq-timeline-wrapper:not(.layout-horizontal).layout-right .rawnaq-timeline-item .rawnaq-timeline-bullet {
-        left: calc(20px - var(--tl-bullet-size) / 2) !important;
-        right: auto !important;
-    }
-
-    .rawnaq-timeline-wrapper.layout-horizontal {
-        flex-direction: column;
-        overflow-x: visible;
-        scroll-snap-type: none;
-    }
-
-    .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-bg,
-    .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-active {
+    .rawnaq-timeline-wrapper:not(.layout-horizontal[data-mobile="scroll"]) .rawnaq-timeline-line-bg,
+    .rawnaq-timeline-wrapper:not(.layout-horizontal[data-mobile="scroll"]) .rawnaq-timeline-line-active {
         top: 0;
         bottom: 0;
-        left: 20px;
+        left: auto;
         right: auto;
+        inset-inline-start: 20px;
         width: var(--tl-line-width);
         height: auto;
-        transform: translateX(-50%);
+        translate: none;
+        margin-inline-start: calc(var(--tl-line-width) / -2);
     }
 
-    .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-active {
+    .rawnaq-timeline-wrapper:not(.layout-horizontal[data-mobile="scroll"]) .rawnaq-timeline-line-active {
+        bottom: auto;
         height: 0%;
-        width: var(--tl-line-width);
         transform-origin: top center;
     }
 
-    .rawnaq-timeline-wrapper.layout-horizontal.tl-css-driven .rawnaq-timeline-line-active {
-        height: 100%;
-        width: var(--tl-line-width);
-        animation-name: rawnaq-tl-line-fill-y;
-    }
-
-    .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-item {
+    .rawnaq-timeline-wrapper:not(.layout-horizontal[data-mobile="scroll"]) .rawnaq-timeline-item {
         flex: none;
-        width: 100%;
-        padding-left: 50px;
-        padding-right: 20px;
-        padding-top: var(--tl-item-pad-y);
+        width: 100% !important;
+        left: 0 !important;
+        padding-inline-start: 50px !important;
+        padding-inline-end: 20px !important;
+        text-align: start !important;
     }
 
-    .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-bullet {
+    .rawnaq-timeline-wrapper:not(.layout-horizontal[data-mobile="scroll"]) .rawnaq-timeline-item .rawnaq-timeline-bullet {
         top: 24px;
-        left: calc(20px - var(--tl-bullet-size) / 2) !important;
-        transform: none;
+        left: auto !important;
+        right: auto !important;
+        inset-inline-start: calc(20px - var(--tl-bullet-size) / 2) !important;
+        margin: 0;
+        translate: none;
     }
 
-    .rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-item.item-active .rawnaq-timeline-bullet,
-    .rawnaq-timeline-wrapper.layout-horizontal.tl-css-driven .rawnaq-timeline-item .rawnaq-timeline-bullet {
-        transform: none;
-        animation-name: rawnaq-tl-bullet-on;
+    /* Date pills are wider: move the rail in so they stay inside the timeline. */
+    .rawnaq-timeline-wrapper:not(.layout-horizontal[data-mobile="scroll"]).node-date_pill .rawnaq-timeline-line-bg,
+    .rawnaq-timeline-wrapper:not(.layout-horizontal[data-mobile="scroll"]).node-date_pill .rawnaq-timeline-line-active {
+        inset-inline-start: 34px;
+    }
+
+    .rawnaq-timeline-wrapper:not(.layout-horizontal[data-mobile="scroll"]).node-date_pill .rawnaq-timeline-item {
+        padding-inline-start: 76px !important;
+    }
+
+    .rawnaq-timeline-wrapper:not(.layout-horizontal[data-mobile="scroll"]).node-date_pill .rawnaq-timeline-item .rawnaq-timeline-bullet {
+        inset-inline-start: 34px !important;
+        translate: -50% 0;
+    }
+
+    [dir="rtl"] .rawnaq-timeline-wrapper:not(.layout-horizontal[data-mobile="scroll"]).node-date_pill .rawnaq-timeline-item .rawnaq-timeline-bullet {
+        translate: 50% 0;
+    }
+
+    .rawnaq-timeline-wrapper.layout-horizontal:not([data-mobile="scroll"]) {
+        flex-direction: column;
+        overflow-x: visible;
+        scroll-snap-type: none;
+        padding: 20px 0;
+    }
+
+    .rawnaq-timeline-wrapper.layout-horizontal:not([data-mobile="scroll"]) .rawnaq-timeline-item {
+        padding-top: var(--tl-item-pad-y);
+        padding-bottom: var(--tl-item-pad-y);
+    }
+
+    .rawnaq-timeline-wrapper.layout-horizontal:not([data-mobile="scroll"]) .rawnaq-timeline-load-more {
+        margin: 16px 0 0;
+    }
+
+    .rawnaq-timeline-wrapper.layout-horizontal:not([data-mobile="scroll"]).line-gradient .rawnaq-timeline-line-active {
+        background: linear-gradient(180deg, var(--tl-line-active) 0%, var(--tl-line-gradient-to, #f59e0b) 100%);
+    }
+
+    .rawnaq-timeline-wrapper.layout-horizontal:not([data-mobile="scroll"]).line-dashed .rawnaq-timeline-line-bg {
+        background: repeating-linear-gradient(180deg, var(--tl-line-bg), var(--tl-line-bg) 6px, transparent 6px, transparent 12px);
+    }
+
+    .rawnaq-timeline-wrapper.layout-horizontal:not([data-mobile="scroll"]).line-dotted .rawnaq-timeline-line-bg {
+        background: radial-gradient(circle closest-side, var(--tl-line-bg) 90%, transparent) center top / var(--tl-line-width) calc(var(--tl-line-width) * 2) repeat-y;
+    }
+
+    .rawnaq-timeline-wrapper.layout-horizontal:not([data-mobile="scroll"]).tl-reduced-motion .rawnaq-timeline-line-active {
+        width: var(--tl-line-width);
+        height: 100%;
+    }
+
+    @supports (animation-timeline: view()) {
+        .rawnaq-timeline-wrapper.layout-horizontal:not([data-mobile="scroll"]).tl-css-driven .rawnaq-timeline-line-active {
+            height: 100%;
+            animation: rawnaq-tl-line-fill-y linear both;
+            animation-timeline: view();
+            animation-range: cover calc((1 - var(--tl-anchor)) * 100vh) cover calc(100% - var(--tl-anchor) * 100vh);
+        }
     }
 
     .rawnaq-timeline-card {

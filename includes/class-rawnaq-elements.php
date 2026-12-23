@@ -598,34 +598,41 @@ class Rawnaq_Elements {
 
     /**
      * Public AJAX: load next query-mode timeline steps.
+     *
+     * No nonce on purpose: the button sits in cacheable pages and a stale nonce would
+     * break it. The request is read-only (published posts of public types) and rate limited.
      */
     public function ajax_timeline_load_more() {
-        check_ajax_referer( 'rawnaq_timeline_load_more', 'nonce' );
-
-        $raw_query = '';
-        if ( isset( $_POST['query'] ) ) {
-            $raw_query = sanitize_text_field( wp_unslash( $_POST['query'] ) );
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- public read-only endpoint, see above.
+        if ( ! function_exists( 'rawnaq_timeline_render_items_html' ) ) {
+            $this->timeline_load_error( __( 'The timeline module is disabled.', 'rawnaq' ), 404 );
         }
-        if ( is_string( $raw_query ) && '' !== $raw_query ) {
+        if ( ! rawnaq_timeline_rate_limit_ok() ) {
+            $this->timeline_load_error( __( 'Too many requests. Please wait a minute and try again.', 'rawnaq' ), 429 );
+        }
+
+        $raw_query = isset( $_POST['query'] ) ? sanitize_text_field( wp_unslash( $_POST['query'] ) ) : '';
+        $decoded   = null;
+        if ( '' !== $raw_query ) {
             // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- decoding our own base64-packed timeline query args, not obfuscated code.
-            $decoded = json_decode( base64_decode( $raw_query ), true );
-            if ( ! is_array( $decoded ) ) {
-                $decoded = json_decode( $raw_query, true );
-            }
-        } else {
-            $decoded = [];
+            $decoded = json_decode( (string) base64_decode( $raw_query ), true );
         }
         if ( ! is_array( $decoded ) ) {
-            $decoded = [];
+            $this->timeline_load_error( __( 'Invalid timeline query.', 'rawnaq' ), 400 );
         }
 
-        $offset = isset( $_POST['offset'] ) ? max( 0, absint( $_POST['offset'] ) ) : 0;
-        $chunk  = isset( $_POST['chunk'] ) ? max( 1, min( 20, absint( $_POST['chunk'] ) ) ) : 3;
-        $layout = isset( $_POST['layout'] ) ? sanitize_html_class( wp_unslash( $_POST['layout'] ) ) : 'alternating';
-        $node_style = isset( $_POST['node_style'] ) ? sanitize_key( wp_unslash( $_POST['node_style'] ) ) : 'number';
-        $show_numbers = ! empty( $_POST['show_numbers'] );
-
         $q = rawnaq_timeline_sanitize_query_args( $decoded );
+        if ( ! is_post_type_viewable( $q['post_type'] ) ) {
+            $this->timeline_load_error( __( 'Invalid timeline query.', 'rawnaq' ), 400 );
+        }
+
+        $offset       = isset( $_POST['offset'] ) ? absint( $_POST['offset'] ) : 0;
+        $chunk        = isset( $_POST['chunk'] ) ? max( 1, min( 20, absint( $_POST['chunk'] ) ) ) : 3;
+        $layout       = rawnaq_timeline_layout( isset( $_POST['layout'] ) ? sanitize_key( wp_unslash( $_POST['layout'] ) ) : '' );
+        $node_style   = rawnaq_timeline_node_style( isset( $_POST['node_style'] ) ? sanitize_key( wp_unslash( $_POST['node_style'] ) ) : '' );
+        $show_numbers = ! empty( $_POST['show_numbers'] );
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+
         $max = (int) $q['max'];
         if ( $offset >= $max ) {
             wp_send_json_success( [
@@ -635,26 +642,33 @@ class Rawnaq_Elements {
             ] );
         }
 
-        $per_page = min( $chunk, $max - $offset );
-        $result   = rawnaq_timeline_query_result(
+        $result = rawnaq_timeline_query_result(
             array_merge( $q, [
-                'posts_per_page' => $per_page,
+                'posts_per_page' => min( $chunk, $max - $offset ),
                 'offset'         => $offset,
             ] ),
             [ 'builder' => 'ajax' ]
         );
 
-        $steps      = $result['steps'];
-        $next       = $offset + count( $steps );
-        $found      = (int) $result['found_posts'];
-        $has_more   = $next < $max && $next < $found && count( $steps ) > 0;
-        $html       = rawnaq_timeline_render_items_html( $steps, $layout, $show_numbers, $offset, $node_style );
+        $steps = $result['steps'];
+        $next  = $offset + $result['fetched'];
+        $found = (int) $result['found_posts'];
 
         wp_send_json_success( [
-            'html'        => $html,
-            'has_more'    => $has_more,
+            'html'        => rawnaq_timeline_render_items_html( $steps, $layout, $show_numbers, $offset, $node_style ),
+            'has_more'    => $next < $max && $next < $found && $result['fetched'] > 0,
             'next_offset' => $next,
         ] );
+    }
+
+    /**
+     * Send a load-more failure and stop.
+     *
+     * @param string $message Visitor-facing message.
+     * @param int    $status  HTTP status.
+     */
+    private function timeline_load_error( $message, $status ) {
+        wp_send_json_error( [ 'message' => $message ], $status );
     }
 
     /**
@@ -723,7 +737,14 @@ class Rawnaq_Elements {
         );
         wp_localize_script( 'rawnaq-scroll-timeline', 'rawnaqTimeline', [
             'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-            'nonce'   => wp_create_nonce( 'rawnaq_timeline_load_more' ),
+            'i18n'    => [
+                'loadMore' => rawnaq_translate( 'load_more', __( 'Load more', 'rawnaq' ) ),
+                'loading'  => rawnaq_translate( 'loading', __( 'Loading…', 'rawnaq' ) ),
+                'error'    => rawnaq_translate( 'load_error', __( 'Could not load more steps.', 'rawnaq' ) ),
+                'retry'    => rawnaq_translate( 'retry', __( 'Try again', 'rawnaq' ) ),
+                /* translators: %d: number of timeline steps just added. */
+                'newItems' => rawnaq_translate( 'new_items', __( '%d more steps loaded', 'rawnaq' ) ),
+            ],
         ] );
 
         // 4. macOS Floating Dock Assets

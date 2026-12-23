@@ -1519,6 +1519,10 @@ function rawnaq_timeline_sanitize_tl_name( $name, $fallback = 'rawnaq-tl' ) {
 function rawnaq_i18n_strings() {
 	return [
 		'load_more'     => 'Load more',
+		'loading'       => 'Loading…',
+		'load_error'    => 'Could not load more steps.',
+		'retry'         => 'Try again',
+		'new_items'     => '%d more steps loaded',
 		'read_more'     => 'Read more',
 		'engine_badge'  => 'Native CSS scroll animations — no motion JS in this browser.',
 		'query_mode'    => 'Query mode',
@@ -1629,6 +1633,10 @@ function rawnaq_timeline_sanitize_query_args( $args ) {
 
 	$orderby = sanitize_key( $args['orderby'] ?? 'date' );
 	$allowed_orderby = [ 'date', 'title', 'menu_order', 'modified', 'rand', 'ID' ];
+	// sanitize_key() lowercases 'ID'.
+	if ( 'id' === $orderby ) {
+		$orderby = 'ID';
+	}
 	if ( ! in_array( $orderby, $allowed_orderby, true ) ) {
 		$orderby = 'date';
 	}
@@ -1667,6 +1675,8 @@ function rawnaq_timeline_sanitize_query_args( $args ) {
 		'terms'          => is_array( $args['terms'] ?? null ) ? $args['terms'] : (string) ( $args['terms'] ?? '' ),
 		'include'        => $args['include'] ?? ( $args['include_ids'] ?? '' ),
 		'exclude_ids'    => $args['exclude_ids'] ?? ( $args['exclude'] ?? '' ),
+		// Keeps a random order stable from one "Load more" page to the next.
+		'seed'           => absint( $args['seed'] ?? 0 ),
 	];
 }
 
@@ -1712,7 +1722,14 @@ function rawnaq_timeline_query_result( $args = [], $context = [] ) {
 		'no_found_rows'       => false,
 	];
 
+	if ( 'rand' === $orderby && $args['seed'] ) {
+		$query_args['orderby'] = 'RAND(' . $args['seed'] . ')';
+	}
+
 	if ( $include ) {
+		// WP_Query ignores post__not_in next to post__in, so apply the exclusions here.
+		$include                = array_diff( $include, $exclude );
+		$include                = $include ? array_values( $include ) : [ 0 ];
 		$query_args['post__in'] = $include;
 		$query_args['orderby']  = 'post__in';
 	}
@@ -1764,9 +1781,9 @@ function rawnaq_timeline_query_result( $args = [], $context = [] ) {
 				'meta'      => get_the_date( '', $post_id ),
 				'title'     => get_the_title( $post_id ),
 				'desc'      => $excerpt,
+				// No 'alt': the media library alt is used, then the title.
 				'image'     => [
 					'url' => $thumb ? $thumb : '',
-					'alt' => get_the_title( $post_id ),
 				],
 				'imageUrl'  => $thumb ? $thumb : '',
 				'imageId'   => (int) get_post_thumbnail_id( $post_id ),
@@ -1805,6 +1822,8 @@ function rawnaq_timeline_query_result( $args = [], $context = [] ) {
 	return [
 		'steps'          => $steps,
 		'found_posts'    => $found,
+		// Posts consumed by this page, even if a filter dropped or added steps.
+		'fetched'        => (int) $q->post_count,
 		'offset'         => $offset,
 		'posts_per_page' => $per_page,
 	];
@@ -1822,120 +1841,13 @@ function rawnaq_timeline_query_steps( $args = [], $context = [] ) {
 	return $result['steps'];
 }
 
-/**
- * Side class for a timeline item index + layout.
- *
- * @param int    $index  Zero-based index.
- * @param string $layout Layout mode.
- * @return string
- */
-function rawnaq_timeline_side_class( $index, $layout ) {
-	if ( 'horizontal' === $layout ) {
-		return 'h-item';
-	}
-	if ( 'left' === $layout ) {
-		return 'left-item';
-	}
-	if ( 'right' === $layout ) {
-		return 'right-item';
-	}
-	return ( 0 === ( (int) $index % 2 ) ) ? 'left-item' : 'right-item';
-}
-
-/**
- * Render timeline item HTML fragments (for SSR + AJAX).
- *
- * @param array  $steps        Steps.
- * @param string $layout       Layout mode.
- * @param bool   $show_numbers Show numbers.
- * @param int    $start_index  Numbering offset (0-based index of first step).
- * @return string
- */
-function rawnaq_timeline_render_items_html( $steps, $layout = 'alternating', $show_numbers = true, $start_index = 0, $node_style = 'number' ) {
-	$steps      = is_array( $steps ) ? $steps : [];
-	$layout     = sanitize_html_class( $layout );
-	$node_style = sanitize_key( $node_style ? $node_style : 'number' );
-	if ( ! in_array( $layout, [ 'alternating', 'left', 'right', 'horizontal' ], true ) ) {
-		$layout = 'alternating';
-	}
-	$start_index = max( 0, (int) $start_index );
-	ob_start();
-	foreach ( $steps as $i => $step ) {
-		$index        = $start_index + (int) $i;
-		$side         = rawnaq_timeline_side_class( $index, $layout );
-		$num          = str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT );
-		$meta         = $step['meta'] ?? '';
-		$title        = $step['title'] ?? '';
-		$desc         = $step['desc'] ?? '';
-		$icon         = $step['icon'] ?? '';
-		$status_badge = trim( (string) ( $step['status_badge'] ?? ( $step['status'] ?? '' ) ) );
-		$img          = $step['imageUrl'] ?? ( $step['image']['url'] ?? '' );
-		$video        = trim( (string) ( $step['video'] ?? ( $step['video_url']['url'] ?? '' ) ) );
-		$cta_text     = trim( (string) ( $step['ctaText'] ?? ( $step['cta_text'] ?? '' ) ) );
-		$cta_link     = $step['ctaLink'] ?? ( $step['cta_link']['url'] ?? '' );
-		$project_id   = (string) ( $step['projectId'] ?? ( $step['project_id'] ?? '' ) );
-		if ( ! $project_id && ! empty( $step['post_id'] ) ) {
-			$project_id = 'post-' . absint( $step['post_id'] );
-		}
-		$project_slug = (string) ( $step['projectSlug'] ?? ( $step['project_slug'] ?? '' ) );
-		?>
-		<div class="rawnaq-timeline-item <?php echo esc_attr( $side ); ?>"
-			<?php if ( $project_id ) : ?>data-project-id="<?php echo esc_attr( $project_id ); ?>"<?php endif; ?>
-			<?php if ( $project_slug ) : ?>data-project-slug="<?php echo esc_attr( $project_slug ); ?>"<?php endif; ?>>
-			<span class="rawnaq-timeline-bullet">
-				<?php if ( 'icon' === $node_style && ! empty( $step['selected_icon']['value'] ) && class_exists( '\Elementor\Icons_Manager' ) ) : ?>
-					<span class="bullet-icon"><?php \Elementor\Icons_Manager::render_icon( $step['selected_icon'], [ 'aria-hidden' => 'true' ] ); ?></span>
-				<?php elseif ( 'icon' === $node_style && ! empty( $icon ) ) : ?>
-					<span class="bullet-icon"><span class="dashicons <?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span></span>
-				<?php elseif ( 'date_pill' === $node_style && ! empty( $meta ) ) : ?>
-					<span class="bullet-date"><?php echo esc_html( $meta ); ?></span>
-				<?php elseif ( 'dot' === $node_style ) : ?>
-					<span class="bullet-dot"></span>
-				<?php elseif ( $show_numbers ) : ?>
-					<span class="num"><?php echo esc_html( $num ); ?></span>
-				<?php endif; ?>
-			</span>
-			<div class="rawnaq-timeline-card">
-				<?php if ( $video && function_exists( 'rawnaq_bento_video_markup' ) ) : ?>
-					<div class="rawnaq-timeline-media">
-						<?php echo rawnaq_bento_video_markup( $video ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					</div>
-				<?php elseif ( $img ) : ?>
-					<img class="rawnaq-timeline-thumb" src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy" />
-				<?php endif; ?>
-				<?php if ( $status_badge ) : ?>
-					<span class="rawnaq-timeline-status"><?php echo esc_html( $status_badge ); ?></span>
-				<?php endif; ?>
-				<?php if ( $meta && 'date_pill' !== $node_style ) : ?>
-					<span class="rawnaq-timeline-meta"><?php echo esc_html( $meta ); ?></span>
-				<?php endif; ?>
-				<?php if ( 'icon' !== $node_style && $icon ) : ?>
-					<span class="rawnaq-timeline-icon"><span class="dashicons <?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span></span>
-				<?php endif; ?>
-				<?php if ( 'icon' !== $node_style && ! empty( $step['selected_icon']['value'] ) && class_exists( '\Elementor\Icons_Manager' ) ) : ?>
-					<span class="rawnaq-timeline-icon">
-						<?php \Elementor\Icons_Manager::render_icon( $step['selected_icon'], [ 'aria-hidden' => 'true' ] ); ?>
-					</span>
-				<?php endif; ?>
-				<?php if ( $title ) : ?>
-					<h4><?php echo esc_html( $title ); ?></h4>
-				<?php endif; ?>
-				<?php if ( $desc ) : ?>
-					<p><?php echo esc_html( $desc ); ?></p>
-				<?php endif; ?>
-				<?php if ( $cta_text && $cta_link ) : ?>
-					<a class="rawnaq-timeline-cta" href="<?php echo esc_url( $cta_link ); ?>"><?php echo esc_html( $cta_text ); ?></a>
-				<?php endif; ?>
-			</div>
-		</div>
-		<?php
-	}
-	return (string) ob_get_clean();
-}
-
 require_once RAWNAQ_PATH . 'includes/rawnaq-smart-form.php';
 require_once RAWNAQ_PATH . 'includes/rawnaq-case-study.php';
 require_once RAWNAQ_PATH . 'includes/rawnaq-schema.php';
+
+if ( rawnaq_is_module_enabled( 'scroll-timeline' ) ) {
+	require_once RAWNAQ_PATH . 'includes/rawnaq-timeline.php';
+}
 
 if ( rawnaq_is_module_enabled( 'floating-dock' ) ) {
 	require_once RAWNAQ_PATH . 'includes/rawnaq-dock.php';

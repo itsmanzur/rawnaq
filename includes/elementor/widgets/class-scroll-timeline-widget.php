@@ -43,6 +43,14 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
             'rows'    => 3,
         ] );
 
+        $r->add_control( 'color', [
+            'label'       => esc_html__( 'Milestone Color', 'rawnaq' ),
+            'type'        => \Elementor\Controls_Manager::COLOR,
+            'default'     => '',
+            'global'      => [ 'active' => false ],
+            'description' => esc_html__( 'Optional. Colors the node and label of this step only.', 'rawnaq' ),
+        ] );
+
         $r->add_control( 'status_badge', [
             'label'       => esc_html__( 'Status / Pill Tag', 'rawnaq' ),
             'type'        => \Elementor\Controls_Manager::TEXT,
@@ -310,6 +318,28 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
             ],
         ] );
 
+        $this->add_control( 'sync_speed', [
+            'label'   => esc_html__( 'Sync Speed', 'rawnaq' ),
+            'type'    => \Elementor\Controls_Manager::SELECT,
+            'default' => 'normal',
+            'options' => [
+                'slow'   => esc_html__( 'Slow', 'rawnaq' ),
+                'normal' => esc_html__( 'Normal', 'rawnaq' ),
+                'fast'   => esc_html__( 'Fast', 'rawnaq' ),
+            ],
+        ] );
+
+        $this->add_control( 'mobile_layout', [
+            'label'     => esc_html__( 'Mobile Layout', 'rawnaq' ),
+            'type'      => \Elementor\Controls_Manager::SELECT,
+            'default'   => 'vertical',
+            'options'   => [
+                'vertical' => esc_html__( 'Vertical (stacked)', 'rawnaq' ),
+                'scroll'   => esc_html__( 'Horizontal scroll', 'rawnaq' ),
+            ],
+            'condition' => [ 'layout' => 'horizontal' ],
+        ] );
+
         $this->add_control( 'active_node_glow', [
             'label'        => esc_html__( 'Active Node Pulse Glow', 'rawnaq' ),
             'type'         => \Elementor\Controls_Manager::SWITCHER,
@@ -333,7 +363,7 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
             'type'        => \Elementor\Controls_Manager::TEXT,
             'default'     => '',
             'placeholder' => 'rawnaq-tl-my-section',
-            'description' => esc_html__( 'Optional CSS scroll-timeline name. Leave empty for auto (rawnaq-tl-{id}). Paste the same ID into Bento cells to sync.', 'rawnaq' ),
+            'description' => esc_html__( 'Optional. Leave empty for auto (rawnaq-tl-{id}). Use the same ID in a Bento cell or the Table of Contents to sync with this timeline.', 'rawnaq' ),
             'label_block' => true,
         ] );
 
@@ -384,7 +414,7 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
             'label'     => esc_html__( 'Line Background Color', 'rawnaq' ),
             'type'      => \Elementor\Controls_Manager::COLOR,
             'default'   => '#e2e8f0',
-            'selectors' => [ '{{WRAPPER}} .rawnaq-timeline-line-bg' => 'background-color: {{VALUE}};' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-timeline-wrapper' => '--tl-line-bg: {{VALUE}};' ],
         ] );
         $this->add_control( 'line_active', [
             'label'     => esc_html__( 'Active Line Color', 'rawnaq' ),
@@ -417,34 +447,28 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
             'label'     => esc_html__( 'Bullet Border Color', 'rawnaq' ),
             'type'      => \Elementor\Controls_Manager::COLOR,
             'default'   => '#cbd5e1',
-            'selectors' => [ '{{WRAPPER}} .rawnaq-timeline-bullet' => 'border-color: {{VALUE}};' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-timeline-wrapper' => '--tl-bullet-border: {{VALUE}};' ],
         ] );
         $this->add_control( 'bullet_active', [
             'label'     => esc_html__( 'Active Bullet Color', 'rawnaq' ),
             'type'      => \Elementor\Controls_Manager::COLOR,
             'default'   => '#6366f1',
-            'selectors' => [
-                '{{WRAPPER}} .rawnaq-timeline-item.item-active .rawnaq-timeline-bullet' => 'border-color: {{VALUE}};',
-                '{{WRAPPER}} .rawnaq-timeline-item.item-active .rawnaq-timeline-bullet .num' => 'color: {{VALUE}};',
-            ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-timeline-wrapper' => '--tl-bullet-active: {{VALUE}};' ],
         ] );
+        // No default: each node style keeps its own size until this is set.
         $this->add_responsive_control( 'bullet_size', [
             'label'      => esc_html__( 'Bullet Size', 'rawnaq' ),
             'type'       => \Elementor\Controls_Manager::SLIDER,
             'size_units' => [ 'px' ],
             'range'      => [ 'px' => [ 'min' => 16, 'max' => 48 ] ],
-            'default'    => [ 'unit' => 'px', 'size' => 28 ],
-            'selectors'  => [
-                '{{WRAPPER}} .rawnaq-timeline-bullet' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-                '{{WRAPPER}} .rawnaq-timeline-item.left-item .rawnaq-timeline-bullet' => 'right: calc({{SIZE}}{{UNIT}} / -2);',
-                '{{WRAPPER}} .rawnaq-timeline-item.right-item .rawnaq-timeline-bullet' => 'left: calc({{SIZE}}{{UNIT}} / -2);',
-            ],
+            'condition'  => [ 'node_style!' => 'date_pill' ],
+            'selectors'  => [ '{{WRAPPER}} .rawnaq-timeline-wrapper' => '--tl-bullet-size: {{SIZE}}{{UNIT}}; --tl-dot-size: {{SIZE}}{{UNIT}};' ],
         ] );
         $this->add_control( 'card_bg', [
             'label'     => esc_html__( 'Card Background Color', 'rawnaq' ),
             'type'      => \Elementor\Controls_Manager::COLOR,
             'default'   => '#ffffff',
-            'selectors' => [ '{{WRAPPER}} .rawnaq-timeline-card' => 'background-color: {{VALUE}};' ],
+            'selectors' => [ '{{WRAPPER}} .rawnaq-timeline-wrapper' => '--tl-card-bg: {{VALUE}};' ],
         ] );
         $this->add_responsive_control( 'glass_blur', [
             'label'      => esc_html__( 'Glass Blur Intensity', 'rawnaq' ),
@@ -468,7 +492,7 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
             'size_units' => [ 'px' ],
             'range'      => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
             'default'    => [ 'unit' => 'px', 'size' => 16 ],
-            'selectors'  => [ '{{WRAPPER}} .rawnaq-timeline-card' => 'border-radius: {{SIZE}}{{UNIT}};' ],
+            'selectors'  => [ '{{WRAPPER}} .rawnaq-timeline-wrapper' => '--tl-card-radius: {{SIZE}}{{UNIT}};' ],
         ] );
         $this->add_group_control(
             \Elementor\Group_Control_Box_Shadow::get_type(),
@@ -483,7 +507,7 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
             'size_units' => [ 'px' ],
             'range'      => [ 'px' => [ 'min' => 8, 'max' => 80 ] ],
             'default'    => [ 'unit' => 'px', 'size' => 20 ],
-            'selectors'  => [ '{{WRAPPER}} .rawnaq-timeline-item' => 'padding-top: {{SIZE}}{{UNIT}}; padding-bottom: {{SIZE}}{{UNIT}};' ],
+            'selectors'  => [ '{{WRAPPER}} .rawnaq-timeline-wrapper' => '--tl-item-pad-y: {{SIZE}}{{UNIT}};' ],
         ] );
         $this->add_control( 'meta_color', [
             'label'     => esc_html__( 'Meta Color', 'rawnaq' ),
@@ -526,74 +550,6 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
         $this->end_controls_section();
     }
 
-    private function side_class( $index, $layout ) {
-        if ( 'horizontal' === $layout ) {
-            return 'h-item';
-        }
-        if ( 'left' === $layout ) {
-            return 'left-item';
-        }
-        if ( 'right' === $layout ) {
-            return 'right-item';
-        }
-        return ( 0 === ( $index % 2 ) ) ? 'left-item' : 'right-item';
-    }
-
-    private function url_attrs( $url_setting ) {
-        if ( empty( $url_setting['url'] ) ) {
-            return '';
-        }
-        $attrs = ' href="' . esc_url( $url_setting['url'] ) . '"';
-        if ( ! empty( $url_setting['is_external'] ) ) {
-            $attrs .= ' target="_blank"';
-        }
-        $rel = [];
-        if ( ! empty( $url_setting['is_external'] ) ) {
-            $rel[] = 'noopener';
-        }
-        if ( ! empty( $url_setting['nofollow'] ) ) {
-            $rel[] = 'nofollow';
-        }
-        if ( $rel ) {
-            $attrs .= ' rel="' . esc_attr( implode( ' ', $rel ) ) . '"';
-        }
-        return $attrs;
-    }
-
-    private function render_step_icon( $step ) {
-        if ( ! empty( $step['selected_icon']['value'] ) ) {
-            echo '<span class="rawnaq-timeline-icon">';
-            \Elementor\Icons_Manager::render_icon( $step['selected_icon'], [ 'aria-hidden' => 'true' ] );
-            echo '</span>';
-        }
-    }
-
-    private function render_step_media( $step ) {
-        $video_url = '';
-        if ( ! empty( $step['video_url']['url'] ) ) {
-            $video_url = $step['video_url']['url'];
-        } elseif ( ! empty( $step['video_url'] ) && is_string( $step['video_url'] ) ) {
-            $video_url = $step['video_url'];
-        } elseif ( ! empty( $step['video'] ) && is_string( $step['video'] ) ) {
-            $video_url = $step['video'];
-        }
-
-        if ( $video_url && function_exists( 'rawnaq_bento_video_markup' ) ) {
-            echo '<div class="rawnaq-timeline-media">';
-            // Markup escaped inside helper.
-            echo rawnaq_bento_video_markup( $video_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo '</div>';
-            return;
-        }
-
-        $img = ! empty( $step['image']['url'] ) ? $step['image']['url'] : ( $step['imageUrl'] ?? '' );
-        if ( ! $img ) {
-            return;
-        }
-        $alt = ! empty( $step['image']['alt'] ) ? $step['image']['alt'] : ( $step['title'] ?? '' );
-        echo '<img class="rawnaq-timeline-thumb" src="' . esc_url( $img ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" />';
-    }
-
     private function is_elementor_edit_mode() {
         return class_exists( '\Elementor\Plugin' )
             && \Elementor\Plugin::$instance->editor
@@ -610,6 +566,7 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
             'include'     => $s['query_include'] ?? '',
             'exclude_ids' => $s['query_exclude'] ?? '',
             'max'         => max( 1, absint( $s['query_posts_per_page'] ?? 6 ) ),
+            'seed'        => wp_rand( 1, 999999 ),
         ];
     }
 
@@ -628,7 +585,8 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
         if ( 'query' === $source && function_exists( 'rawnaq_timeline_query_result' ) ) {
             $payload = $this->query_payload( $s );
             $max     = (int) $payload['max'];
-            $use_ajax = $initial_visible > 0;
+            // Load more refuses non-public types: print every step and reveal them in the page instead.
+            $use_ajax = $initial_visible > 0 && is_post_type_viewable( sanitize_key( $payload['post_type'] ) );
             $per_page = $use_ajax ? min( $initial_visible, $max ) : $max;
             $result   = rawnaq_timeline_query_result(
                 array_merge( $payload, [
@@ -642,7 +600,7 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
             );
             $bundle['steps']     = $result['steps'];
             $bundle['found']     = (int) $result['found_posts'];
-            $bundle['offset']    = count( $result['steps'] );
+            $bundle['offset']    = $result['fetched'];
             $bundle['use_ajax']  = $use_ajax;
             $bundle['has_more']  = $use_ajax && $bundle['offset'] < $max && $bundle['offset'] < $bundle['found'];
             // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- packing sanitized query args for a data attribute, not obfuscation.
@@ -672,135 +630,41 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
     }
 
     protected function render() {
-        $s               = $this->get_settings_for_display();
-        $source          = sanitize_key( $s['source'] ?? 'manual' );
-        $bundle          = $this->resolve_steps_bundle( $s );
-        $steps           = $bundle['steps'];
-        $layout          = $s['layout'] ?? 'alternating';
-        $show_numbers    = ( $s['show_numbers'] ?? '' ) === 'yes';
-        $initial_visible = max( 0, absint( $s['initial_visible'] ?? 0 ) );
-        $load_chunk      = max( 1, absint( $s['load_chunk'] ?? 3 ) );
-        $load_more_text  = trim( (string) ( $s['load_more_text'] ?? '' ) );
-        if ( '' === $load_more_text ) {
-            $load_more_text = function_exists( 'rawnaq_translate' )
-                ? rawnaq_translate( 'load_more', __( 'Load more', 'rawnaq' ) )
-                : __( 'Load more', 'rawnaq' );
-        } elseif ( function_exists( 'rawnaq_translate' ) ) {
-            $load_more_text = rawnaq_translate( 'load_more', $load_more_text );
-        }
-        $tl_name    = $this->resolve_tl_name( $s );
-        $skin       = sanitize_key( $s['timeline_skin'] ?? 'classic' );
-        $node_style = sanitize_key( $s['node_style'] ?? 'number' );
-        $line_style = sanitize_key( $s['line_style'] ?? 'solid' );
-        $active_glow= ( $s['active_node_glow'] ?? 'yes' ) === 'yes';
-        $card_hover = ( $s['card_hover_tilt'] ?? 'yes' ) === 'yes';
+        $s            = $this->get_settings_for_display();
+        $source       = sanitize_key( $s['source'] ?? 'manual' );
+        $bundle       = $this->resolve_steps_bundle( $s );
+        $node_style   = $s['node_style'] ?? 'number';
+        $show_numbers = ( $s['show_numbers'] ?? '' ) === 'yes';
+        $is_editor    = $this->is_elementor_edit_mode();
 
-        $wrap_class = 'rawnaq-timeline-wrapper layout-' . sanitize_html_class( $layout )
-            . ' skin-' . sanitize_html_class( $skin )
-            . ' node-' . sanitize_html_class( $node_style )
-            . ' line-' . sanitize_html_class( $line_style );
-        if ( $show_numbers && 'number' === $node_style ) {
-            $wrap_class .= ' show-numbers';
+        if ( 'query' === $source && ! $is_editor && function_exists( 'rawnaq_schema_print' ) && function_exists( 'rawnaq_schema_timeline' ) ) {
+            rawnaq_schema_print( rawnaq_schema_timeline( $bundle['steps'] ), 'timeline' );
         }
-        if ( $active_glow ) {
-            $wrap_class .= ' has-node-glow';
-        }
-        if ( $card_hover ) {
-            $wrap_class .= ' has-card-hover';
-        }
-        if ( $this->is_elementor_edit_mode() ) {
-            $wrap_class .= ' is-editor';
-        }
-        $wrap_style = 'scroll-timeline-name: --' . $tl_name . ';';
-        $show_load  = $bundle['use_ajax']
-            ? $bundle['has_more']
-            : ( $initial_visible > 0 && count( $steps ) > $initial_visible );
 
-        if ( 'query' === $source && ! $this->is_elementor_edit_mode() && function_exists( 'rawnaq_schema_print' ) && function_exists( 'rawnaq_schema_timeline' ) ) {
-            rawnaq_schema_print( rawnaq_schema_timeline( $steps ), 'timeline' );
-        }
-        ?>
-        <div
-            class="<?php echo esc_attr( $wrap_class ); ?>"
-            data-show-numbers="<?php echo ( $show_numbers && 'number' === $node_style ) ? '1' : '0'; ?>"
-            data-tl-name="<?php echo esc_attr( $tl_name ); ?>"
-            data-initial-visible="<?php echo esc_attr( (string) ( $bundle['use_ajax'] ? 0 : $initial_visible ) ); ?>"
-            data-load-chunk="<?php echo esc_attr( (string) $load_chunk ); ?>"
-            <?php if ( $bundle['use_ajax'] ) : ?>
-                data-tl-ajax="1"
-                data-tl-offset="<?php echo esc_attr( (string) $bundle['offset'] ); ?>"
-                data-tl-query="<?php echo esc_attr( $bundle['query_b64'] ); ?>"
-                data-tl-layout="<?php echo esc_attr( $layout ); ?>"
-            <?php endif; ?>
-            style="<?php echo esc_attr( $wrap_style ); ?>"
-        >
-            <div class="rawnaq-timeline-engine-badge" aria-hidden="true">
-                <?php echo esc_html( function_exists( 'rawnaq_translate' ) ? rawnaq_translate( 'engine_badge', __( 'Native CSS scroll animations — no motion JS in this browser.', 'rawnaq' ) ) : __( 'Native CSS scroll animations — no motion JS in this browser.', 'rawnaq' ) ); ?>
-            </div>
-            <div class="rawnaq-timeline-line-bg"></div>
-            <div class="rawnaq-timeline-line-active"></div>
-
-            <?php foreach ( $steps as $index => $step ) :
-                $side         = $this->side_class( $index, $layout );
-                $num          = str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT );
-                $status_badge = trim( (string) ( $step['status_badge'] ?? ( $step['status'] ?? '' ) ) );
-                $cta_text     = trim( (string) ( $step['cta_text'] ?? $step['ctaText'] ?? '' ) );
-                $cta_link     = $step['cta_link'] ?? [];
-                if ( empty( $cta_link['url'] ) && ! empty( $step['ctaLink'] ) ) {
-                    $cta_link = [ 'url' => $step['ctaLink'] ];
-                }
-                $project_id = (string) ( $step['project_id'] ?? $step['projectId'] ?? '' );
-                if ( ! $project_id && ! empty( $step['post_id'] ) ) {
-                    $project_id = 'post-' . absint( $step['post_id'] );
-                }
-                $project_slug = (string) ( $step['project_slug'] ?? $step['projectSlug'] ?? '' );
-                ?>
-                <div class="rawnaq-timeline-item <?php echo esc_attr( $side ); ?>"
-                    <?php if ( $project_id ) : ?>data-project-id="<?php echo esc_attr( $project_id ); ?>"<?php endif; ?>
-                    <?php if ( $project_slug ) : ?>data-project-slug="<?php echo esc_attr( $project_slug ); ?>"<?php endif; ?>>
-                    <span class="rawnaq-timeline-bullet">
-                        <?php if ( 'icon' === $node_style && ! empty( $step['selected_icon']['value'] ) ) : ?>
-                            <span class="bullet-icon"><?php \Elementor\Icons_Manager::render_icon( $step['selected_icon'], [ 'aria-hidden' => 'true' ] ); ?></span>
-                        <?php elseif ( 'date_pill' === $node_style && ! empty( $step['meta'] ) ) : ?>
-                            <span class="bullet-date"><?php echo esc_html( $step['meta'] ); ?></span>
-                        <?php elseif ( 'dot' === $node_style ) : ?>
-                            <span class="bullet-dot"></span>
-                        <?php elseif ( $show_numbers ) : ?>
-                            <span class="num"><?php echo esc_html( $num ); ?></span>
-                        <?php endif; ?>
-                    </span>
-                    <div class="rawnaq-timeline-card">
-                        <?php $this->render_step_media( $step ); ?>
-                        <?php if ( $status_badge ) : ?>
-                            <span class="rawnaq-timeline-status"><?php echo esc_html( $status_badge ); ?></span>
-                        <?php endif; ?>
-                        <?php if ( ! empty( $step['meta'] ) && 'date_pill' !== $node_style ) : ?>
-                            <span class="rawnaq-timeline-meta"><?php echo esc_html( $step['meta'] ); ?></span>
-                        <?php endif; ?>
-                        <?php if ( 'icon' !== $node_style ) { $this->render_step_icon( $step ); } ?>
-                        <?php if ( ! empty( $step['title'] ) ) : ?>
-                            <h4><?php echo esc_html( $step['title'] ); ?></h4>
-                        <?php endif; ?>
-                        <?php if ( ! empty( $step['desc'] ) ) : ?>
-                            <p><?php echo esc_html( $step['desc'] ); ?></p>
-                        <?php endif; ?>
-                        <?php if ( $cta_text && ! empty( $cta_link['url'] ) ) : ?>
-                            <a class="rawnaq-timeline-cta"<?php
-								// Already escaped inside url_attrs().
-								echo $this->url_attrs( $cta_link ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-							?>><?php echo esc_html( $cta_text ); ?></a>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-
-            <?php if ( $show_load ) : ?>
-                <div class="rawnaq-timeline-load-more">
-                    <button type="button"><?php echo esc_html( $load_more_text ); ?></button>
-                </div>
-            <?php endif; ?>
-        </div>
-        <?php
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper.
+        echo rawnaq_timeline_markup( $bundle['steps'], [
+            'layout'          => $s['layout'] ?? 'alternating',
+            'skin'            => $s['timeline_skin'] ?? 'classic',
+            'node_style'      => $node_style,
+            'line_style'      => $s['line_style'] ?? 'solid',
+            'show_numbers'    => $show_numbers,
+            'active_glow'     => ( $s['active_node_glow'] ?? 'yes' ) === 'yes',
+            'card_hover'      => ( $s['card_hover_tilt'] ?? 'yes' ) === 'yes',
+            'tl_name'         => $this->resolve_tl_name( $s ),
+            'sync'            => $s['sync_speed'] ?? 'normal',
+            'mobile'          => $s['mobile_layout'] ?? 'vertical',
+            'initial_visible' => absint( $s['initial_visible'] ?? 0 ),
+            'load_chunk'      => absint( $s['load_chunk'] ?? 3 ),
+            'load_more_text'  => (string) ( $s['load_more_text'] ?? '' ),
+            'ajax'            => $bundle['use_ajax']
+                ? [
+                    'offset'   => $bundle['offset'],
+                    'query'    => $bundle['query_b64'],
+                    'has_more' => $bundle['has_more'],
+                ]
+                : null,
+            'is_editor'       => $is_editor,
+        ] );
     }
 
     protected function content_template() {
@@ -820,6 +684,9 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
         var customTl = ( settings.timeline_name || '' ).toString().replace(/[^a-zA-Z0-9_-]/g, '');
         var tlName = customTl || ( 'rawnaq-tl-' + view.getID() );
         if ( /^[0-9]/.test( tlName ) ) { tlName = 'tl-' + tlName; }
+        var syncSpeed = settings.sync_speed || 'normal';
+        var mobileLayout = settings.mobile_layout || 'vertical';
+        var colorRe = /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([0-9.,%\s\/]+\)|var\(--[\w-]+\))$/i;
         var wrapClass = 'rawnaq-timeline-wrapper layout-' + layout + ' skin-' + skin + ' node-' + nodeStyle + ' line-' + lineStyle + ' is-editor' + ( showNumbers && nodeStyle === 'number' ? ' show-numbers' : '' ) + ( activeGlow ? ' has-node-glow' : '' ) + ( cardHover ? ' has-card-hover' : '' );
         var stepCount = ( settings.steps && settings.steps.length ) ? settings.steps.length : 0;
         #>
@@ -827,17 +694,19 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
             class="{{ wrapClass }}"
             data-show-numbers="{{ ( showNumbers && nodeStyle === 'number' ) ? '1' : '0' }}"
             data-tl-name="{{ tlName }}"
+            data-sync="{{ syncSpeed }}"
+            data-mobile="{{ mobileLayout }}"
             data-initial-visible="{{ initialVisible }}"
             data-load-chunk="{{ loadChunk }}"
-            style="scroll-timeline-name: --{{ tlName }};"
         >
             <div class="rawnaq-timeline-engine-badge" aria-hidden="true">
                 <?php echo esc_html__( 'Native CSS scroll animations — no motion JS in this browser.', 'rawnaq' ); ?>
             </div>
             <div class="rawnaq-timeline-line-bg"></div>
             <div class="rawnaq-timeline-line-active"></div>
+            <div class="rawnaq-timeline-items" role="list">
             <# if ( source === 'query' ) { #>
-                <div class="rawnaq-timeline-item left-item item-active">
+                <div class="rawnaq-timeline-item left-item item-active" role="listitem">
                     <span class="rawnaq-timeline-bullet"><# if ( showNumbers && nodeStyle === 'number' ) { #><span class="num">01</span><# } else if ( nodeStyle === 'dot' ) { #><span class="bullet-dot"></span><# } #></span>
                     <div class="rawnaq-timeline-card">
                         <span class="rawnaq-timeline-meta"><?php echo esc_html__( 'Query mode', 'rawnaq' ); ?></span>
@@ -864,8 +733,10 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
                     var iconHTML = elementor.helpers.renderIcon( view, step.selected_icon, { 'aria-hidden': true }, 'i', 'object' );
                     var ctaUrl = ( step.cta_link && step.cta_link.url ) ? step.cta_link.url : '';
                     var statusBadge = step.status_badge || step.status || '';
+                    var stepColor = colorRe.test( step.color || '' ) ? step.color : '';
+                    var imgAlt = ( step.image && step.image.alt ) ? step.image.alt : ( step.title || '' );
                     #>
-                    <div class="rawnaq-timeline-item {{ side }} item-active">
+                    <div class="rawnaq-timeline-item {{ side }} item-active{{ stepColor ? ' has-step-color' : '' }}" role="listitem"<# if ( stepColor ) { #> style="--tl-step-color:{{ stepColor }}"<# } #>>
                         <span class="rawnaq-timeline-bullet">
                             <# if ( nodeStyle === 'icon' && iconHTML && iconHTML.rendered ) { #>
                                 <span class="bullet-icon">{{{ iconHTML.value }}}</span>
@@ -883,7 +754,7 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
                                     <div class="rawnaq-bento-media" style="background:#1e1b2e;position:absolute;inset:0;" aria-hidden="true"></div>
                                 </div>
                             <# } else if ( img ) { #>
-                                <img class="rawnaq-timeline-thumb" src="{{ img }}" alt="" />
+                                <img class="rawnaq-timeline-thumb" src="{{ img }}" alt="{{ imgAlt }}" />
                             <# } #>
                             <# if ( statusBadge ) { #>
                                 <span class="rawnaq-timeline-status">{{{ statusBadge }}}</span>
@@ -905,6 +776,7 @@ class Rawnaq_Scroll_Timeline_Widget extends \Elementor\Widget_Base {
                 } );
             }
             #>
+            </div>
             <# if ( source !== 'query' && initialVisible > 0 && stepCount > initialVisible ) { #>
                 <div class="rawnaq-timeline-load-more">
                     <button type="button">{{{ loadMoreText }}}</button>

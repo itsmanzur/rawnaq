@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Rawnaq 1.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/itsmanzur/rawnaq/issues\n"
-"POT-Creation-Date: 2026-12-14 16:26+0000\n"
+"POT-Creation-Date: 2026-12-23 01:16+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1358,7 +1358,7 @@ msgstr ""
 
 #: includes/class-rawnaq-elements.php:258
 #: includes/elementor/widgets/class-smart-form-widget.php:413
-#: includes/gutenberg/class-gutenberg-loader.php:503
+#: includes/gutenberg/class-gutenberg-loader.php:505
 #: includes/rawnaq-smart-form.php:593
 #: includes/rawnaq-smart-form.php:3569
 msgid "I agree to the processing of my data."
@@ -1376,7 +1376,7 @@ msgstr ""
 #: includes/divi/modules/class-et-smart-form.php:121
 #: includes/divi/modules/class-et-smart-form.php:421
 #: includes/elementor/widgets/class-smart-form-widget.php:302
-#: includes/gutenberg/class-gutenberg-loader.php:494
+#: includes/gutenberg/class-gutenberg-loader.php:496
 #: includes/rawnaq-smart-form.php:532
 #: includes/rawnaq-smart-form.php:1850
 #: includes/rawnaq-smart-form.php:2943
@@ -1407,68 +1407,105 @@ msgid "Could not send email. Please try again later."
 msgstr ""
 
 #: includes/class-rawnaq-elements.php:549
-#: includes/class-rawnaq-elements.php:879
+#: includes/class-rawnaq-elements.php:900
 #: includes/elementor/widgets/class-smart-form-widget.php:396
-#: includes/gutenberg/class-gutenberg-loader.php:500
+#: includes/gutenberg/class-gutenberg-loader.php:502
 #: includes/rawnaq-smart-form.php:572
 #: includes/rawnaq-smart-form.php:3169
 msgid "Message sent successfully."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:791
+#: includes/class-rawnaq-elements.php:608
+msgid "The timeline module is disabled."
+msgstr ""
+
+#: includes/class-rawnaq-elements.php:611
+msgid "Too many requests. Please wait a minute and try again."
+msgstr ""
+
+#: includes/class-rawnaq-elements.php:621
+#: includes/class-rawnaq-elements.php:626
+msgid "Invalid timeline query."
+msgstr ""
+
+#: includes/class-rawnaq-elements.php:741
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:401
+#: includes/rawnaq-timeline.php:327
+msgid "Load more"
+msgstr ""
+
+#: includes/class-rawnaq-elements.php:742
+msgid "Loading…"
+msgstr ""
+
+#: includes/class-rawnaq-elements.php:743
+msgid "Could not load more steps."
+msgstr ""
+
+#: includes/class-rawnaq-elements.php:744
+msgid "Try again"
+msgstr ""
+
+#. translators: %d: number of timeline steps just added.
+#: includes/class-rawnaq-elements.php:746
+#, php-format
+msgid "%d more steps loaded"
+msgstr ""
+
+#: includes/class-rawnaq-elements.php:812
 #, php-format
 msgid "%s min read"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:792
+#: includes/class-rawnaq-elements.php:813
 #, php-format
 msgid "%s min left"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:793
+#: includes/class-rawnaq-elements.php:814
 msgid "Finished reading"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:794
+#: includes/class-rawnaq-elements.php:815
 #, php-format
 msgid "~%sm"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:795
+#: includes/class-rawnaq-elements.php:816
 #, php-format
 msgid "Estimated %s min section"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:796
+#: includes/class-rawnaq-elements.php:817
 msgid "Search headings..."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:797
+#: includes/class-rawnaq-elements.php:818
 msgid "Search headings"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:798
+#: includes/class-rawnaq-elements.php:819
 #: includes/rawnaq-scroll-progress-toc.php:471
 msgid "Toggle Table of Contents"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:799
+#: includes/class-rawnaq-elements.php:820
 msgid "Scroll to top of page"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:800
+#: includes/class-rawnaq-elements.php:821
 msgid "Back to top"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:801
+#: includes/class-rawnaq-elements.php:822
 msgid "Copy page link"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:802
+#: includes/class-rawnaq-elements.php:823
 msgid "Link Copied!"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:803
+#: includes/class-rawnaq-elements.php:824
 #: includes/rawnaq-helpers.php:114
 #: includes/rawnaq-helpers.php:131
 #: includes/rawnaq-helpers.php:168
@@ -1476,194 +1513,194 @@ msgstr ""
 msgid "Chapter %s"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:804
+#: includes/class-rawnaq-elements.php:825
 #, php-format
 msgid "Chapter %1$s: %2$s"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:805
+#: includes/class-rawnaq-elements.php:826
 #: includes/rawnaq-scroll-progress-toc.php:115
 #: includes/rawnaq-scroll-progress-toc.php:117
 msgid "Contents"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:806
+#: includes/class-rawnaq-elements.php:827
 msgid "Toggle Navigation Actions"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:826
+#: includes/class-rawnaq-elements.php:847
 msgid "Resize cell"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:827
+#: includes/class-rawnaq-elements.php:848
 msgid "Drag to resize"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:828
+#: includes/class-rawnaq-elements.php:849
 msgid "Pause video"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:829
+#: includes/class-rawnaq-elements.php:850
 msgid "Play video"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:867
+#: includes/class-rawnaq-elements.php:888
 #: includes/elementor/widgets/class-smart-form-widget.php:401
-#: includes/gutenberg/class-gutenberg-loader.php:501
+#: includes/gutenberg/class-gutenberg-loader.php:503
 #: includes/rawnaq-smart-form.php:579
 #: includes/rawnaq-smart-form.php:3170
 msgid "Please fill in the required fields correctly."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:868
+#: includes/class-rawnaq-elements.php:889
 msgid "This field is required."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:869
+#: includes/class-rawnaq-elements.php:890
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:870
+#: includes/class-rawnaq-elements.php:891
 msgid "Please enter a valid phone number."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:871
+#: includes/class-rawnaq-elements.php:892
 msgid "Please enter a valid website URL."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:872
+#: includes/class-rawnaq-elements.php:893
 #, php-format
 msgid "File exceeds maximum size of %s MB."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:873
+#: includes/class-rawnaq-elements.php:894
 #, php-format
 msgid "File type not allowed. Accepted: %s"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:874
+#: includes/class-rawnaq-elements.php:895
 msgid "Please select a rating."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:875
+#: includes/class-rawnaq-elements.php:896
 #, php-format
 msgid "Value must be at least %s."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:876
+#: includes/class-rawnaq-elements.php:897
 #, php-format
 msgid "Value must not exceed %s."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:877
+#: includes/class-rawnaq-elements.php:898
 #, php-format
 msgid "Value must be between %1$s and %2$s."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:878
+#: includes/class-rawnaq-elements.php:899
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:880
+#: includes/class-rawnaq-elements.php:901
 msgid "Remove file"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:881
+#: includes/class-rawnaq-elements.php:902
 #, php-format
 msgid "Remove file: %s"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:882
+#: includes/class-rawnaq-elements.php:903
 #, php-format
 msgid "File selected: %1$s (%2$s)"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:883
+#: includes/class-rawnaq-elements.php:904
 #: includes/rawnaq-smart-form.php:3220
 msgid "Review Your Submission"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:884
-#: includes/class-rawnaq-elements.php:885
+#: includes/class-rawnaq-elements.php:905
+#: includes/class-rawnaq-elements.php:906
 #, php-format
 msgid "Step %1$d of %2$d"
 msgstr ""
 
 #. translators: 1: Star value, 2: Max stars
-#: includes/class-rawnaq-elements.php:886
+#: includes/class-rawnaq-elements.php:907
 #: includes/rawnaq-smart-form.php:3402
 #, php-format
 msgid "%1$d out of %2$d stars"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:887
+#: includes/class-rawnaq-elements.php:908
 #: includes/rawnaq-smart-form.php:3508
 msgid "Type your name instead"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:888
+#: includes/class-rawnaq-elements.php:909
 msgid "Draw signature instead"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:889
+#: includes/class-rawnaq-elements.php:910
 #: includes/rawnaq-smart-form.php:3509
 msgid "Clear signature"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:890
+#: includes/class-rawnaq-elements.php:911
 #: includes/rawnaq-smart-form.php:3505
 msgid "Type your full name here..."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:891
+#: includes/class-rawnaq-elements.php:912
 #: includes/rawnaq-smart-form.php:3503
 msgid "Signature pad"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:892
+#: includes/class-rawnaq-elements.php:913
 msgid "MB"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:893
+#: includes/class-rawnaq-elements.php:914
 msgid "KB"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:894
+#: includes/class-rawnaq-elements.php:915
 #, php-format
 msgid "Inquiry regarding %s"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:895
+#: includes/class-rawnaq-elements.php:916
 #: includes/rawnaq-case-study.php:19
 msgid "Case Study"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:896
+#: includes/class-rawnaq-elements.php:917
 #, php-format
 msgid "I am interested in discussing a project similar to \"%s\"%s."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:897
+#: includes/class-rawnaq-elements.php:918
 #, php-format
 msgid " (Client: %s)"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:898
+#: includes/class-rawnaq-elements.php:919
 #, php-format
 msgid " for %s"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:899
+#: includes/class-rawnaq-elements.php:920
 msgid "Your session expired. Please reload the page and try again."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:900
+#: includes/class-rawnaq-elements.php:921
 #: includes/divi/modules/class-et-smart-form.php:311
 #: includes/divi/modules/class-et-smart-form.php:438
 #: includes/elementor/widgets/class-smart-form-widget.php:446
 #: includes/elementor/widgets/class-smart-form-widget.php:672
-#: includes/gutenberg/class-gutenberg-loader.php:516
-#: includes/gutenberg/class-gutenberg-loader.php:1652
+#: includes/gutenberg/class-gutenberg-loader.php:518
+#: includes/gutenberg/class-gutenberg-loader.php:1607
 #: includes/rawnaq-smart-form.php:628
 #: includes/rawnaq-smart-form.php:3066
 #: includes/rawnaq-smart-form.php:3150
@@ -1671,115 +1708,115 @@ msgstr ""
 msgid "Estimated total"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:920
+#: includes/class-rawnaq-elements.php:941
 msgid "Enter the sizes to see the quantities."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:921
+#: includes/class-rawnaq-elements.php:942
 msgid "Concrete volume"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:922
+#: includes/class-rawnaq-elements.php:943
 msgid "Cement (50 kg bags)"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:923
+#: includes/class-rawnaq-elements.php:944
 msgid "Sand"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:924
+#: includes/class-rawnaq-elements.php:945
 msgid "Aggregate"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:925
+#: includes/class-rawnaq-elements.php:946
 msgid "Bricks"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:926
+#: includes/class-rawnaq-elements.php:947
 msgid "Wall area (net)"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:927
+#: includes/class-rawnaq-elements.php:948
 msgid "Tiles"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:928
+#: includes/class-rawnaq-elements.php:949
 msgid "Floor area"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:929
+#: includes/class-rawnaq-elements.php:950
 msgid "Boxes"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:930
+#: includes/class-rawnaq-elements.php:951
 msgid "Paint needed"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:931
+#: includes/class-rawnaq-elements.php:952
 msgid "Area to paint"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:932
+#: includes/class-rawnaq-elements.php:953
 msgid "Steel weight"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:933
+#: includes/class-rawnaq-elements.php:954
 msgid "Steel weight (lb)"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:934
+#: includes/class-rawnaq-elements.php:955
 msgid "Steel weight (tonnes)"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:935
+#: includes/class-rawnaq-elements.php:956
 msgid "Total length"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:936
+#: includes/class-rawnaq-elements.php:957
 msgid "Weight per metre"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:960
+#: includes/class-rawnaq-elements.php:981
 msgid "Year"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:961
+#: includes/class-rawnaq-elements.php:982
 msgid "Scope"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:962
+#: includes/class-rawnaq-elements.php:983
 msgid "Budget"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:963
+#: includes/class-rawnaq-elements.php:984
 #: includes/elementor/widgets/class-case-study-grid-widget.php:154
 #: includes/rawnaq-case-study.php:165
 msgid "Client"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:964
+#: includes/class-rawnaq-elements.php:985
 #, php-format
 msgid "Image %1$d of %2$d"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:965
+#: includes/class-rawnaq-elements.php:986
 #, php-format
 msgid "Showing %d projects"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:966
+#: includes/class-rawnaq-elements.php:987
 msgid "No matching projects."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:967
+#: includes/class-rawnaq-elements.php:988
 msgid "Could not load projects. Please try again."
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:968
+#: includes/class-rawnaq-elements.php:989
 msgid "Retry"
 msgstr ""
 
-#: includes/class-rawnaq-elements.php:969
+#: includes/class-rawnaq-elements.php:990
 #: includes/rawnaq-case-study.php:1192
 #: includes/rawnaq-dock.php:568
 msgid "Close"
@@ -1814,7 +1851,7 @@ msgstr ""
 #: includes/class-rawnaq-smart-form-admin.php:50
 #: includes/divi/modules/class-et-case-study-grid.php:54
 #: includes/elementor/widgets/class-case-study-grid-widget.php:62
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:212
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:220
 #: includes/elementor/widgets/class-smart-form-widget.php:102
 msgid "Date"
 msgstr ""
@@ -2262,9 +2299,9 @@ msgstr ""
 #: includes/elementor/widgets/class-floating-dock-widget.php:395
 #: includes/elementor/widgets/class-scroll-story-widget.php:73
 #: includes/elementor/widgets/class-scroll-story-widget.php:82
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:316
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:325
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:343
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:346
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:355
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:373
 msgid "Yes"
 msgstr ""
 
@@ -2311,9 +2348,9 @@ msgstr ""
 #: includes/elementor/widgets/class-floating-dock-widget.php:396
 #: includes/elementor/widgets/class-scroll-story-widget.php:74
 #: includes/elementor/widgets/class-scroll-story-widget.php:83
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:317
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:326
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:344
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:347
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:356
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:374
 msgid "No"
 msgstr ""
 
@@ -2401,7 +2438,7 @@ msgstr ""
 #: includes/elementor/widgets/class-hub-diagram-widget.php:23
 #: includes/elementor/widgets/class-material-calc-widget.php:78
 #: includes/elementor/widgets/class-scroll-story-widget.php:98
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:213
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:221
 #: includes/elementor/widgets/class-tilt-card-widget.php:76
 msgid "Title"
 msgstr ""
@@ -2416,7 +2453,7 @@ msgstr ""
 
 #: includes/divi/modules/class-et-case-study-grid.php:58
 #: includes/elementor/widgets/class-case-study-grid-widget.php:66
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:216
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:224
 msgid "Random"
 msgstr ""
 
@@ -2430,13 +2467,13 @@ msgstr ""
 
 #: includes/divi/modules/class-et-case-study-grid.php:70
 #: includes/elementor/widgets/class-case-study-grid-widget.php:76
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:226
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:234
 msgid "Descending"
 msgstr ""
 
 #: includes/divi/modules/class-et-case-study-grid.php:71
 #: includes/elementor/widgets/class-case-study-grid-widget.php:77
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:227
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:235
 msgid "Ascending"
 msgstr ""
 
@@ -2541,7 +2578,7 @@ msgid "0 displays all cards initially with no load more button."
 msgstr ""
 
 #: includes/divi/modules/class-et-case-study-grid.php:225
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:360
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:390
 msgid "Load More Chunk Size"
 msgstr ""
 
@@ -2550,8 +2587,8 @@ msgid "Accent Glow & Badge Color"
 msgstr ""
 
 #: includes/divi/modules/class-et-case-study-grid.php:244
-#: includes/divi/modules/class-et-scroll-timeline.php:122
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:444
+#: includes/divi/modules/class-et-scroll-timeline.php:181
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:468
 #: includes/elementor/widgets/class-tilt-card-widget.php:310
 msgid "Card Background Color"
 msgstr ""
@@ -2567,7 +2604,7 @@ msgid "Text Color"
 msgstr ""
 
 #: includes/divi/modules/class-et-case-study-grid.php:265
-#: includes/divi/modules/class-et-scroll-timeline.php:136
+#: includes/divi/modules/class-et-scroll-timeline.php:195
 #: includes/divi/modules/class-et-tilt-card.php:207
 msgid "Card Border Radius (px)"
 msgstr ""
@@ -3124,7 +3161,7 @@ msgstr ""
 #: includes/divi/modules/class-et-hub-diagram.php:87
 #: includes/divi/modules/class-et-scroll-timeline.php:69
 #: includes/elementor/widgets/class-hub-diagram-widget.php:252
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:295
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:303
 msgid "Solid Line"
 msgstr ""
 
@@ -3584,22 +3621,77 @@ msgid "Timeline Milestones (JSON)"
 msgstr ""
 
 #: includes/divi/modules/class-et-scroll-timeline.php:103
-msgid "JSON array of milestones [{title, desc, meta, icon, link, ctaText}]"
+msgid "JSON array of up to 50 milestones [{title, desc, meta, icon, link, ctaText, color}]"
 msgstr ""
 
 #: includes/divi/modules/class-et-scroll-timeline.php:108
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:322
+msgid "Sync Speed"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:112
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:326
+msgid "Slow"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:113
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:327
+msgid "Normal"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:114
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:328
+msgid "Fast"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:120
+msgid "Mobile Layout (horizontal only)"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:124
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:337
+msgid "Vertical (stacked)"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:125
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:338
+msgid "Horizontal scroll"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:131
+#: includes/elementor/widgets/class-bento-grid-widget.php:659
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:519
+#: includes/elementor/widgets/class-tilt-card-widget.php:331
+msgid "Title Color"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:137
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:532
+#: includes/elementor/widgets/class-tilt-card-widget.php:346
+msgid "Description Color"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:143
+msgid "Bullet Size (px)"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:155
+msgid "Line Thickness (px)"
+msgstr ""
+
+#: includes/divi/modules/class-et-scroll-timeline.php:167
 msgid "Active Progress Line Color"
 msgstr ""
 
-#: includes/divi/modules/class-et-scroll-timeline.php:115
+#: includes/divi/modules/class-et-scroll-timeline.php:174
 msgid "Inactive Spine Background"
 msgstr ""
 
-#: includes/divi/modules/class-et-scroll-timeline.php:129
+#: includes/divi/modules/class-et-scroll-timeline.php:188
 msgid "Meta / Year Badge Color"
 msgstr ""
 
-#: includes/divi/modules/class-et-scroll-timeline.php:148
+#: includes/divi/modules/class-et-scroll-timeline.php:207
 msgid "Vertical Item Spacing (px)"
 msgstr ""
 
@@ -3661,7 +3753,7 @@ msgstr ""
 #: includes/divi/modules/class-et-smart-form.php:83
 #: includes/divi/modules/class-et-smart-form.php:418
 #: includes/elementor/widgets/class-smart-form-widget.php:391
-#: includes/gutenberg/class-gutenberg-loader.php:499
+#: includes/gutenberg/class-gutenberg-loader.php:501
 #: includes/rawnaq-dock.php:607
 #: includes/rawnaq-smart-form.php:565
 #: includes/rawnaq-smart-form.php:3168
@@ -3720,7 +3812,7 @@ msgstr ""
 
 #: includes/divi/modules/class-et-smart-form.php:150
 #: includes/elementor/widgets/class-smart-form-widget.php:325
-#: includes/gutenberg/class-gutenberg-loader.php:529
+#: includes/gutenberg/class-gutenberg-loader.php:531
 #: includes/rawnaq-smart-form.php:700
 #: includes/rawnaq-smart-form.php:3633
 msgid "We received your message"
@@ -4044,13 +4136,13 @@ msgstr ""
 
 #: includes/divi/modules/class-et-tilt-card.php:274
 #: includes/elementor/widgets/class-tilt-card-widget.php:514
-#: includes/gutenberg/class-gutenberg-loader.php:841
+#: includes/gutenberg/class-gutenberg-loader.php:843
 msgid "Flip card"
 msgstr ""
 
 #: includes/divi/modules/class-et-tilt-card.php:358
 #: includes/elementor/widgets/class-tilt-card-widget.php:557
-#: includes/gutenberg/class-gutenberg-loader.php:879
+#: includes/gutenberg/class-gutenberg-loader.php:881
 msgid "Open link"
 msgstr ""
 
@@ -4120,7 +4212,7 @@ msgid "Choose a layout, then click Apply Preset to replace cells (spans + conten
 msgstr ""
 
 #: includes/elementor/widgets/class-bento-grid-widget.php:77
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:140
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:148
 #: includes/elementor/widgets/class-smart-form-widget.php:70
 msgid "Apply Preset"
 msgstr ""
@@ -4193,7 +4285,7 @@ msgstr ""
 #: includes/elementor/widgets/class-bento-grid-widget.php:175
 #: includes/elementor/widgets/class-bento-grid-widget.php:351
 #: includes/elementor/widgets/class-flow-chart-widget.php:190
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:76
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:84
 msgid "Image"
 msgstr ""
 
@@ -4338,13 +4430,13 @@ msgstr ""
 #: includes/elementor/widgets/class-floating-dock-widget.php:274
 #: includes/elementor/widgets/class-flow-chart-widget.php:175
 #: includes/elementor/widgets/class-hub-diagram-widget.php:85
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:54
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:62
 #: includes/elementor/widgets/class-tilt-card-widget.php:90
 msgid "Icon"
 msgstr ""
 
 #: includes/elementor/widgets/class-bento-grid-widget.php:357
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:63
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:71
 msgid "Video URL"
 msgstr ""
 
@@ -4534,12 +4626,6 @@ msgstr ""
 msgid "Typography"
 msgstr ""
 
-#: includes/elementor/widgets/class-bento-grid-widget.php:659
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:495
-#: includes/elementor/widgets/class-tilt-card-widget.php:331
-msgid "Title Color"
-msgstr ""
-
 #: includes/elementor/widgets/class-bento-grid-widget.php:668
 msgid "Subtitle Color"
 msgstr ""
@@ -4635,7 +4721,7 @@ msgid "Order by"
 msgstr ""
 
 #: includes/elementor/widgets/class-case-study-grid-widget.php:64
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:214
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:222
 msgid "Menu order"
 msgstr ""
 
@@ -4648,7 +4734,7 @@ msgid "Order by field. Note: Random order is treated as Date in paginated querie
 msgstr ""
 
 #: includes/elementor/widgets/class-case-study-grid-widget.php:72
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:222
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:230
 msgid "Order"
 msgstr ""
 
@@ -4865,7 +4951,7 @@ msgid "Card Border"
 msgstr ""
 
 #: includes/elementor/widgets/class-case-study-grid-widget.php:375
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:466
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:490
 msgid "Card Radius"
 msgstr ""
 
@@ -5127,7 +5213,7 @@ msgid "Floating dock"
 msgstr ""
 
 #: includes/elementor/widgets/class-flow-chart-widget.php:23
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:302
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:310
 msgid "Layout Mode"
 msgstr ""
 
@@ -5732,18 +5818,18 @@ msgid "Media Caption"
 msgstr ""
 
 #: includes/elementor/widgets/class-scroll-story-widget.php:139
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:82
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:90
 msgid "CTA Text"
 msgstr ""
 
 #: includes/elementor/widgets/class-scroll-story-widget.php:145
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:89
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:97
 #: includes/elementor/widgets/class-tilt-card-widget.php:113
 msgid "CTA Link"
 msgstr ""
 
 #: includes/elementor/widgets/class-scroll-story-widget.php:152
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:100
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:108
 msgid "Case-Study project ID"
 msgstr ""
 
@@ -5752,7 +5838,7 @@ msgid "Match Case-Study card id (e.g. post-123). Highlights related card on scro
 msgstr ""
 
 #: includes/elementor/widgets/class-scroll-story-widget.php:159
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:107
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:115
 msgid "Case-Study project slug"
 msgstr ""
 
@@ -5821,7 +5907,7 @@ msgid "Read Full Case Study"
 msgstr ""
 
 #: includes/elementor/widgets/class-scroll-story-widget.php:200
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:379
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:409
 msgid "Style & Colors"
 msgstr ""
 
@@ -5836,7 +5922,7 @@ msgid "Pin Offset"
 msgstr ""
 
 #: includes/elementor/widgets/class-scroll-timeline-widget.php:18
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:153
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:161
 msgid "Timeline Steps"
 msgstr ""
 
@@ -5849,297 +5935,296 @@ msgid "Step Title"
 msgstr ""
 
 #: includes/elementor/widgets/class-scroll-timeline-widget.php:47
+msgid "Milestone Color"
+msgstr ""
+
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:51
+msgid "Optional. Colors the node and label of this step only."
+msgstr ""
+
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:55
 msgid "Status / Pill Tag"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:66
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:74
 msgid "YouTube, Vimeo, or mp4/webm. Shown instead of the image when set."
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:103
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:111
 msgid "Match Case-Study card id (e.g. post-123)."
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:113
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:121
 msgid "Steps Source"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:117
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:125
 msgid "Manual steps"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:118
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:126
 msgid "Posts / CPT query"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:122
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:130
 msgid "— Choose a preset —"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:130
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:138
 msgid "Agency Preset"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:135
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:143
 msgid "Seed steps for Company Story, Changelog, or Case Study. Apply replaces the Steps repeater."
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:141
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:149
 msgid "Apply Preset to Steps"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:149
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:157
 msgid "Replaces timeline steps with the selected preset."
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:179
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:187
 msgid "Query"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:189
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:197
 msgid "Post"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:193
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:201
 msgid "Post Type"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:200
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:208
 msgid "Posts Per Page"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:208
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:216
 msgid "Order By"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:215
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:223
 msgid "Modified"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:217
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:225
 msgid "ID"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:232
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:240
 msgid "Taxonomy"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:235
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:243
 msgid "Optional. e.g. category, post_tag, or a CPT taxonomy slug."
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:239
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:247
 msgid "Term Slugs"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:242
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:250
 msgid "Comma-separated term slugs (requires Taxonomy)."
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:246
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:254
 msgid "Include IDs"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:249
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:257
 msgid "Optional. When set, only these posts are shown (order preserved)."
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:253
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:261
 msgid "Exclude IDs"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:261
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:269
 #: includes/elementor/widgets/class-smart-form-widget.php:34
 msgid "Layout & Theme"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:266
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:274
 msgid "Design Skin / Theme"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:270
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:278
 msgid "Classic Card (Modern Clean)"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:271
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:279
 msgid "Glassmorphism (Frosted Glass)"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:272
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:280
 msgid "Minimal Editorial (Cardless)"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:273
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:281
 msgid "Gradient Glow (Illuminated)"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:274
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:282
 msgid "Process / Roadmap (Milestone Steps)"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:279
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:287
 msgid "Node Indicator Style"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:283
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:291
 msgid "Step Number (01, 02...)"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:284
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:292
 msgid "Icon Pointer"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:285
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:293
 msgid "Pulse Dot (Minimal)"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:286
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:294
 msgid "Date / Year Pill"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:291
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:299
 msgid "Connecting Line Style"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:296
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:304
 msgid "Dual-Color Gradient"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:297
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:305
 msgid "Dashed Blueprint"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:306
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:314
 msgid "Alternating (Left / Right)"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:307
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:315
 msgid "All Left"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:308
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:316
 msgid "All Right"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:309
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:317
 msgid "Horizontal"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:314
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:333
+msgid "Mobile Layout"
+msgstr ""
+
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:344
 msgid "Active Node Pulse Glow"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:323
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:353
 msgid "Card Hover Elevation"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:332
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:362
 msgid "Named Timeline ID"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:336
-msgid "Optional CSS scroll-timeline name. Leave empty for auto (rawnaq-tl-{id}). Paste the same ID into Bento cells to sync."
-msgstr ""
-
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:341
-msgid "Show Step Numbers"
-msgstr ""
-
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:351
-msgid "Initial Visible Steps"
-msgstr ""
-
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:356
-msgid "0 = show all. Otherwise hide remaining steps behind Load More."
-msgstr ""
-
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:369
-msgid "Load More Label"
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:366
+msgid "Optional. Leave empty for auto (rawnaq-tl-{id}). Use the same ID in a Bento cell or the Table of Contents to sync with this timeline."
 msgstr ""
 
 #: includes/elementor/widgets/class-scroll-timeline-widget.php:371
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:686
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:687
-#: includes/gutenberg/class-gutenberg-loader.php:966
-#: includes/gutenberg/class-gutenberg-loader.php:967
-msgid "Load more"
+msgid "Show Step Numbers"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:384
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:381
+msgid "Initial Visible Steps"
+msgstr ""
+
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:386
+msgid "0 = show all. Otherwise hide remaining steps behind Load More."
+msgstr ""
+
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:399
+msgid "Load More Label"
+msgstr ""
+
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:414
 msgid "Line Background Color"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:390
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:420
 msgid "Active Line Color"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:396
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:426
 msgid "Gradient Line End Color"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:403
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:433
 msgid "Glow & Active Pulse Color"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:409
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:439
 msgid "Line Thickness"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:417
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:447
 msgid "Bullet Border Color"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:423
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:453
 msgid "Active Bullet Color"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:432
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:460
 msgid "Bullet Size"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:450
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:474
 msgid "Glass Blur Intensity"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:459
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:483
 msgid "Glass Border Color"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:481
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:505
 msgid "Item Spacing"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:489
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:513
 msgid "Meta Color"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:508
-#: includes/elementor/widgets/class-tilt-card-widget.php:346
-msgid "Description Color"
-msgstr ""
-
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:521
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:545
 msgid "CTA Color"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:738
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:835
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:703
+#: includes/rawnaq-timeline.php:352
 msgid "Native CSS scroll animations — no motion JS in this browser."
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:843
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:712
 msgid "Query mode"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:844
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:713
 msgid "Posts load on the frontend"
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:845
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:714
 msgid "Save and preview the page to see live CPT / post results."
 msgstr ""
 
-#: includes/elementor/widgets/class-scroll-timeline-widget.php:846
+#: includes/elementor/widgets/class-scroll-timeline-widget.php:715
 msgid "Named timeline:"
 msgstr ""
 
@@ -6743,12 +6828,12 @@ msgid "Back Text Color"
 msgstr ""
 
 #. translators: %d: star count
-#: includes/rawnaq-bento.php:465
+#: includes/rawnaq-bento.php:462
 #, php-format
 msgid "%d out of 5 stars"
 msgstr ""
 
-#: includes/rawnaq-bento.php:556
+#: includes/rawnaq-bento.php:553
 msgid "Open"
 msgstr ""
 
@@ -7382,8 +7467,8 @@ msgstr ""
 msgid "Blog"
 msgstr ""
 
-#: includes/rawnaq-helpers.php:1749
-#: includes/rawnaq-helpers.php:1750
+#: includes/rawnaq-helpers.php:1766
+#: includes/rawnaq-helpers.php:1767
 msgid "Read more"
 msgstr ""
 

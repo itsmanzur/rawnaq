@@ -441,9 +441,6 @@ function rawnaq_bento_render_cell( array $cell, $index, array $ctx ) {
 	}
 
 	$style = $layout['style'];
-	if ( $cell['sync'] ) {
-		$style .= 'animation-timeline:--' . $cell['sync'] . ';';
-	}
 	if ( $cell['bg'] ) {
 		$style .= 'background-color:' . $cell['bg'] . ';';
 	}

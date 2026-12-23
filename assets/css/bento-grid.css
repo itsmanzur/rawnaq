@@ -1082,27 +1082,24 @@
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
+        translate: none !important;
     }
 }
 
-/* Named Timeline Sync — opacity scrub driven by Scroll Timeline scroll-timeline-name */
-@supports (animation-timeline: view()) {
-    @keyframes rawnaq-bento-tl-sync-in {
-        from {
-            opacity: 0.35;
-            transform: translateY(12px);
-        }
-        to {
-            opacity: 1;
-            transform: none;
-        }
-    }
-
+@media print {
     .rawnaq-bento-cell.tl-sync {
-        animation: rawnaq-bento-tl-sync-in linear both;
-        /* animation-timeline set inline from data-tl-sync / PHP */
-        animation-range: cover 0% cover 70%;
+        opacity: 1 !important;
+        translate: none !important;
     }
+}
+
+/* Timeline sync: scroll-timeline.js sets --tl-progress (0–1) on cells that follow a timeline.
+   `translate` so hover effects that use `transform` still work. */
+.rawnaq-bento-cell.tl-sync.tl-linked {
+    opacity: calc(0.35 + 0.65 * var(--tl-progress));
+    translate: 0 calc(12px * (1 - var(--tl-progress)));
+    /* No opacity transition: it would trail behind the scroll position. */
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .rawnaq-bento-editor-frame {
