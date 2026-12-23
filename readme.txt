@@ -164,6 +164,8 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Fixed: 3D Tilt Card colours with transparency (rgba) were dropped on the site; line breaks in the description now show.
 * Fixed: On a 3D Tilt Card that flips, the hidden side no longer blocks clicks on the buttons of the side that shows.
 * Fixed: With the content at the top, the 3D Tilt Card title no longer runs under the icon and badge.
+* Improved: Material Quantity Calculator works in the block editor exactly as on the site (tabs, unit switch, live results); the title, intro and quote button text are typed in place, and the quote button and its link are in the block toolbar.
+* Fixed: Material Quantity Calculator accent colours with transparency (rgba) were dropped; the block's anchor and margin now reach the site.
 * Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
 
 = 1.9.0 =

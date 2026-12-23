@@ -45,3 +45,31 @@
 .rawnaq-tilt-card.rawnaq-is-editing .rawnaq-tilt-btn:empty {
 	min-height: 1.4em;
 }
+
+/* ── Material Quantity Calculator ── */
+
+/* The live calculator sits in two extra wrappers; keep the layout of the site. */
+.rawnaq-mc .rawnaq-mc-live-host,
+.rawnaq-mc .rawnaq-mc-live,
+.rawnaq-mc .rawnaq-mc-cta-wrap {
+	display: contents;
+}
+
+.rawnaq-mc .rawnaq-mc-cta[contenteditable="true"] {
+	cursor: text;
+	min-width: 6em;
+}
+
+/* No link yet: the button will not show on the site. */
+.rawnaq-mc .rawnaq-mc-cta.is-unlinked {
+	opacity: 0.6;
+	outline: 1px dashed currentColor;
+	outline-offset: 2px;
+}
+
+.rawnaq-mc .rawnaq-mc-cta-hint {
+	display: block;
+	margin-top: 8px;
+	font-size: 12px;
+	color: #b45309;
+}

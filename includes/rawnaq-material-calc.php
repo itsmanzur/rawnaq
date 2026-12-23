@@ -156,7 +156,7 @@ function rawnaq_mc_cfg_sanitize( array $raw ): array {
 		$unit = 'metric';
 	}
 
-	$accent = sanitize_hex_color( $raw['accent'] ?? '' );
+	$accent = rawnaq_sanitize_css_color( $raw['accent'] ?? '' );
 
 	return [
 		'calculators' => $list,

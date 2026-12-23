@@ -53,8 +53,8 @@ class Rawnaq_Gutenberg_Loader {
             $args = [];
             if ( $block[1] ) {
                 $method = $block[1];
-                // These two already put the wrapper class on their own root.
-                $args['render_callback'] = in_array( $folder, [ 'material-calc', 'scroll-progress-toc' ], true )
+                // This one already puts the wrapper class on its own root.
+                $args['render_callback'] = 'scroll-progress-toc' === $folder
                     ? [ $this, $method ]
                     : function ( $attributes, $content = '', $instance = null ) use ( $method ) {
                         return $this->with_wrapper( $this->$method( $attributes, $content, $instance ) );
@@ -83,6 +83,30 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
+        wp_register_script(
+            'rawnaq-block-material-calc',
+            rawnaq_asset_url( 'js/block-material-calc.js' ),
+            [ 'rawnaq-block-lib', 'rawnaq-material-calc' ],
+            RAWNAQ_VERSION,
+            true
+        );
+        if ( function_exists( 'rawnaq_mc_calculators' ) ) {
+            wp_localize_script(
+                'rawnaq-block-material-calc',
+                'rawnaqMaterialCalcBlock',
+                [
+                    'calculators' => rawnaq_mc_calculators(),
+                    'strings'     => [
+                        'calcType' => __( 'Calculator type', 'rawnaq' ),
+                        'units'    => __( 'Units', 'rawnaq' ),
+                        'metric'   => __( 'Metric', 'rawnaq' ),
+                        'imperial' => __( 'Feet / inches', 'rawnaq' ),
+                        'note'     => __( 'Estimates only. Quantities depend on site conditions and the materials you use, so confirm with your engineer or supplier before ordering.', 'rawnaq' ),
+                    ],
+                ]
+            );
+        }
+
         // Blocks that still use the shared editor bundle until their own step.
         wp_register_script(
             'rawnaq-gutenberg-editor',
@@ -101,7 +125,7 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 
@@ -923,16 +947,9 @@ class Rawnaq_Gutenberg_Loader {
         wp_enqueue_style( 'rawnaq-material-calc' );
         wp_enqueue_script( 'rawnaq-material-calc' );
 
-        $wrapper_attrs = [];
-        if ( function_exists( 'get_block_wrapper_attributes' ) ) {
-            $w_str = get_block_wrapper_attributes();
-            if ( preg_match( '/\bclass=[\'"]([^\'"]+)[\'"]/', $w_str, $cm ) ) {
-                $wrapper_attrs['class'] = $cm[1];
-            }
-        }
-
+        // Wrapper attributes (class, anchor, margin) are added by with_wrapper().
         if ( function_exists( 'rawnaq_mc_cfg_sanitize' ) && function_exists( 'rawnaq_mc_markup' ) ) {
-            return rawnaq_mc_markup( rawnaq_mc_cfg_sanitize( (array) $attributes ), [], $wrapper_attrs );
+            return rawnaq_mc_markup( rawnaq_mc_cfg_sanitize( (array) $attributes ) );
         }
 
         return '';

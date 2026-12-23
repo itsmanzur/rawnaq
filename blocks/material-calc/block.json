@@ -59,10 +59,15 @@
 			"margin": true
 		}
 	},
-	"editorScript": "rawnaq-gutenberg-editor",
+	"editorScript": "rawnaq-block-material-calc",
 	"editorStyle": [
 		"rawnaq-material-calc",
 		"rawnaq-blocks-editor"
 	],
-	"style": "rawnaq-material-calc"
+	"style": "rawnaq-material-calc",
+	"example": {
+		"attributes": {
+			"calculators": "concrete,bricks,tiles"
+		}
+	}
 }
