@@ -1,0 +1,115 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/hub-diagram",
+	"title": "Hub Diagram (Rawnaq)",
+	"category": "design",
+	"icon": "networking",
+	"description": "A central hub with linked cards above and below, for services or process maps.",
+	"keywords": [
+		"diagram",
+		"hub",
+		"process",
+		"services"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"centerTitle": {
+			"type": "string",
+			"default": "STUDY 2D & 3D"
+		},
+		"centerSubtitle": {
+			"type": "string",
+			"default": "REVIEW WITH\nCLIENT"
+		},
+		"centerIcon": {
+			"type": "string",
+			"default": ""
+		},
+		"lineColor": {
+			"type": "string",
+			"default": "#c2c2c2"
+		},
+		"seg1Color": {
+			"type": "string",
+			"default": "#E8793A"
+		},
+		"seg2Color": {
+			"type": "string",
+			"default": "#D4A92A"
+		},
+		"seg3Color": {
+			"type": "string",
+			"default": "#26B8B8"
+		},
+		"cardShape": {
+			"type": "string",
+			"default": "rect"
+		},
+		"lineStyle": {
+			"type": "string",
+			"default": "solid"
+		},
+		"lineCurve": {
+			"type": "string",
+			"default": "orthogonal"
+		},
+		"glowLines": {
+			"type": "string",
+			"default": "no"
+		},
+		"pulseEffect": {
+			"type": "string",
+			"default": "yes"
+		},
+		"showStepNumbers": {
+			"type": "boolean",
+			"default": false
+		},
+		"centerStyle": {
+			"type": "string",
+			"default": "conic"
+		},
+		"layoutFlow": {
+			"type": "string",
+			"default": "horizontal"
+		},
+		"showExport": {
+			"type": "boolean",
+			"default": true
+		},
+		"importJson": {
+			"type": "string",
+			"default": ""
+		},
+		"height": {
+			"type": "number",
+			"default": 540
+		},
+		"topNodesJson": {
+			"type": "string",
+			"default": "[{\"label\":\"Design\",\"color\":\"#E8793A\",\"cardBg\":\"#ffffff\",\"cardColor\":\"#1a1a1a\",\"icon\":\"dashicons-art\",\"link\":\"\",\"target\":\"_self\"},{\"label\":\"P&ID\",\"color\":\"#D4A92A\",\"cardBg\":\"#ffffff\",\"cardColor\":\"#1a1a1a\",\"icon\":\"dashicons-editor-justify\",\"link\":\"\",\"target\":\"_self\"},{\"label\":\"Sketch\",\"color\":\"#26B8B8\",\"cardBg\":\"#ffffff\",\"cardColor\":\"#1a1a1a\",\"icon\":\"dashicons-welcome-write-blog\",\"link\":\"\",\"target\":\"_self\"},{\"label\":\"Specification\",\"color\":\"#E8793A\",\"cardBg\":\"#ffffff\",\"cardColor\":\"#1a1a1a\",\"icon\":\"dashicons-clipboard\",\"link\":\"\",\"target\":\"_self\"}]"
+		},
+		"botNodesJson": {
+			"type": "string",
+			"default": "[{\"label\":\"MTO/BOQ\",\"color\":\"#E8793A\",\"cardBg\":\"#ffffff\",\"cardColor\":\"#1a1a1a\",\"icon\":\"dashicons-list-view\",\"link\":\"\",\"target\":\"_self\"},{\"label\":\"3D CAD Model\",\"color\":\"#D4A92A\",\"cardBg\":\"#ffffff\",\"cardColor\":\"#1a1a1a\",\"icon\":\"dashicons-format-image\",\"link\":\"\",\"target\":\"_self\"},{\"label\":\"Drawings\",\"color\":\"#26B8B8\",\"cardBg\":\"#ffffff\",\"cardColor\":\"#1a1a1a\",\"icon\":\"dashicons-portfolio\",\"link\":\"\",\"target\":\"_self\"},{\"label\":\"Pipe Isometric\",\"color\":\"#E8793A\",\"cardBg\":\"#ffffff\",\"cardColor\":\"#1a1a1a\",\"icon\":\"dashicons-chart-area\",\"link\":\"\",\"target\":\"_self\"}]"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-hub-diagram",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-hub-diagram"
+}

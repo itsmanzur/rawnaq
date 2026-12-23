@@ -1,0 +1,143 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/bento-grid",
+	"title": "Bento Grid (Rawnaq)",
+	"category": "design",
+	"icon": "grid-view",
+	"description": "A bento-style grid of feature, image, stat and post cells.",
+	"keywords": [
+		"bento",
+		"grid",
+		"features",
+		"portfolio"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"theme": {
+			"type": "string",
+			"default": "elevated"
+		},
+		"cardStyle": {
+			"type": "string",
+			"default": "elevated"
+		},
+		"preset": {
+			"type": "string",
+			"default": "featured"
+		},
+		"columns": {
+			"type": "number",
+			"default": 4
+		},
+		"rowHeight": {
+			"type": "number",
+			"default": 140
+		},
+		"gap": {
+			"type": "number",
+			"default": 16
+		},
+		"columnGap": {
+			"type": "number",
+			"default": 16
+		},
+		"rowGap": {
+			"type": "number",
+			"default": 16
+		},
+		"radius": {
+			"type": "number",
+			"default": 18
+		},
+		"reveal": {
+			"type": "boolean",
+			"default": true
+		},
+		"hoverEffect": {
+			"type": "string",
+			"default": "lift"
+		},
+		"hairline": {
+			"type": "boolean",
+			"default": false
+		},
+		"overlayOpacity": {
+			"type": "number",
+			"default": 100
+		},
+		"tagBg": {
+			"type": "string",
+			"default": "#fef3c7"
+		},
+		"tagColor": {
+			"type": "string",
+			"default": "#92400e"
+		},
+		"titleColor": {
+			"type": "string",
+			"default": "#13231c"
+		},
+		"subColor": {
+			"type": "string",
+			"default": "#5c6f66"
+		},
+		"iconColor": {
+			"type": "string",
+			"default": "#0f766e"
+		},
+		"statColor": {
+			"type": "string",
+			"default": "#0f766e"
+		},
+		"cellBg": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"cellBorder": {
+			"type": "string",
+			"default": "#d7e2dc"
+		},
+		"featuredFrom": {
+			"type": "string",
+			"default": "#0f766e"
+		},
+		"featuredTo": {
+			"type": "string",
+			"default": "#134e4a"
+		},
+		"ctaBg": {
+			"type": "string",
+			"default": "#fbbf24"
+		},
+		"ctaColor": {
+			"type": "string",
+			"default": "#92400e"
+		},
+		"titleTag": {
+			"type": "string",
+			"default": "div"
+		},
+		"cellsJson": {
+			"type": "string",
+			"default": "[{\"type\":\"featured\",\"col\":2,\"row\":2,\"tag\":\"Spatial Intelligence\",\"title\":\"Autonomous Spatial Design & AI Architecture\",\"subtitle\":\"End-to-end cognitive spatial modeling and real-time biometric telemetry delivering 99.8% operational precision.\",\"icon\":\"dashicons-networking\",\"image\":\"\",\"video\":\"\",\"stat\":\"\",\"suffix\":\"\",\"prefix\":\"\",\"link\":\"\"},{\"type\":\"image\",\"col\":2,\"row\":1,\"tag\":\"Global Landmark\",\"title\":\"Turnkey Penthouse & Commercial Flagships\",\"subtitle\":\"Award-winning sustainable luxury landmarks delivered across 18 countries.\",\"icon\":\"\",\"image\":\"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900\",\"video\":\"\",\"stat\":\"\",\"suffix\":\"\",\"prefix\":\"\",\"link\":\"\"},{\"type\":\"stat\",\"col\":1,\"row\":1,\"tag\":\"Growth Index\",\"title\":\"\",\"subtitle\":\"Average Client ROI\",\"icon\":\"\",\"image\":\"\",\"video\":\"\",\"stat\":\"240\",\"suffix\":\"%\",\"prefix\":\"+\",\"link\":\"\"},{\"type\":\"text\",\"col\":1,\"row\":1,\"tag\":\"Core Tech\",\"title\":\"Sub-50ms Telemetry\",\"subtitle\":\"Streaming WebSocket events\",\"icon\":\"dashicons-performance\",\"image\":\"\",\"video\":\"\",\"stat\":\"\",\"suffix\":\"\",\"prefix\":\"\",\"link\":\"\"}]"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-bento-grid",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-bento-grid"
+}

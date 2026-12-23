@@ -1,0 +1,184 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/tilt-card",
+	"title": "3D Tilt Card (Rawnaq)",
+	"category": "design",
+	"icon": "parallax",
+	"description": "A card that tilts in 3D on hover, with image, badge, button and an optional back face.",
+	"keywords": [
+		"card",
+		"tilt",
+		"3d",
+		"flip",
+		"service"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Creative Service"
+		},
+		"desc": {
+			"type": "string",
+			"default": "We design premium, high-speed interfaces tailored to stand out."
+		},
+		"icon": {
+			"type": "string",
+			"default": "dashicons-star-filled"
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"badge": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaText": {
+			"type": "string",
+			"default": "Learn more"
+		},
+		"ctaLink": {
+			"type": "string",
+			"default": ""
+		},
+		"link": {
+			"type": "string",
+			"default": ""
+		},
+		"target": {
+			"type": "string",
+			"default": "_self"
+		},
+		"maxTilt": {
+			"type": "number",
+			"default": 15
+		},
+		"contentAlign": {
+			"type": "string",
+			"default": "bottom"
+		},
+		"overlay": {
+			"type": "number",
+			"default": 0.7
+		},
+		"glare": {
+			"type": "number",
+			"default": 0.45
+		},
+		"hoverScale": {
+			"type": "number",
+			"default": 1.03
+		},
+		"radius": {
+			"type": "number",
+			"default": 20
+		},
+		"height": {
+			"type": "number",
+			"default": 380
+		},
+		"cardBg": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"badgeBg": {
+			"type": "string",
+			"default": "#6366f1"
+		},
+		"badgeColor": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"titleColor": {
+			"type": "string",
+			"default": ""
+		},
+		"descColor": {
+			"type": "string",
+			"default": ""
+		},
+		"iconColor": {
+			"type": "string",
+			"default": ""
+		},
+		"btnBg": {
+			"type": "string",
+			"default": "#6366f1"
+		},
+		"btnColor": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"enableFlip": {
+			"type": "boolean",
+			"default": false
+		},
+		"flipTrigger": {
+			"type": "string",
+			"default": "hover"
+		},
+		"enableSpotlight": {
+			"type": "boolean",
+			"default": true
+		},
+		"enableHolo": {
+			"type": "boolean",
+			"default": false
+		},
+		"enableGyro": {
+			"type": "boolean",
+			"default": true
+		},
+		"backTitle": {
+			"type": "string",
+			"default": "Why choose us"
+		},
+		"backDesc": {
+			"type": "string",
+			"default": "Add the extra detail or a persuasive reason on the reverse side."
+		},
+		"backCtaText": {
+			"type": "string",
+			"default": "Get started"
+		},
+		"backCtaLink": {
+			"type": "string",
+			"default": ""
+		},
+		"backBg": {
+			"type": "string",
+			"default": "#4338ca"
+		},
+		"backColor": {
+			"type": "string",
+			"default": "#ffffff"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rawnaq-block-tilt-card",
+	"editorStyle": [
+		"rawnaq-tilt-card",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-tilt-card"
+}

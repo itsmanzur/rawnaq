@@ -1,0 +1,68 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/material-calc",
+	"title": "Material Quantity Calculator (Rawnaq)",
+	"category": "design",
+	"icon": "calculator",
+	"description": "Estimate concrete, bricks, tiles, paint and steel bar quantities.",
+	"keywords": [
+		"calculator",
+		"concrete",
+		"bricks",
+		"tiles",
+		"paint"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"calculators": {
+			"type": "string",
+			"default": "concrete,bricks,tiles,paint,rebar"
+		},
+		"unit": {
+			"type": "string",
+			"default": "metric"
+		},
+		"title": {
+			"type": "string",
+			"default": "Material quantity calculator"
+		},
+		"intro": {
+			"type": "string",
+			"default": "Quick estimates for concrete, bricks, tiles, paint and steel."
+		},
+		"showCta": {
+			"type": "boolean",
+			"default": false
+		},
+		"ctaText": {
+			"type": "string",
+			"default": "Get a quote for this project"
+		},
+		"ctaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"accent": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-material-calc",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-material-calc"
+}

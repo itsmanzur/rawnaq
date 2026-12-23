@@ -1,0 +1,47 @@
+/*
+ * Rawnaq blocks: editor canvas only.
+ * Loaded inside the block editor (also in its iframe), never on the site.
+ */
+
+/* ── Shared: list item toolbar on the canvas ── */
+.rawnaq-item-actions {
+	display: inline-flex;
+	gap: 2px;
+	padding: 2px;
+	background: #fff;
+	border: 1px solid #1e1e1e;
+	border-radius: 2px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+	z-index: 30;
+}
+
+/* ── 3D Tilt Card ── */
+
+/* No tilt, zoom or hover flip while editing: the text must stay put. */
+.rawnaq-tilt-card.rawnaq-is-editing,
+.rawnaq-tilt-card.rawnaq-is-editing:hover {
+	transform: none !important;
+}
+
+.rawnaq-tilt-card.rawnaq-is-editing .rawnaq-tilt-btn:hover {
+	transform: translateZ(45px);
+}
+
+/* Show the back face only when "Edit back side" is on. */
+.rawnaq-tilt-card.rawnaq-is-editing.is-flip:not(.is-flipped):hover .rawnaq-tilt-flip,
+.rawnaq-tilt-card.rawnaq-is-editing.is-flip:not(.is-flipped):focus-within .rawnaq-tilt-flip {
+	transform: none;
+}
+
+.rawnaq-tilt-card.rawnaq-is-editing [contenteditable="true"] {
+	cursor: text;
+}
+
+.rawnaq-tilt-card.rawnaq-is-editing .rawnaq-tilt-btn[contenteditable="true"] {
+	min-width: 4em;
+}
+
+.rawnaq-tilt-card.rawnaq-is-editing .rawnaq-tilt-badge:empty,
+.rawnaq-tilt-card.rawnaq-is-editing .rawnaq-tilt-btn:empty {
+	min-height: 1.4em;
+}

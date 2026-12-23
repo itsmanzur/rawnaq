@@ -156,6 +156,16 @@ Source code: https://github.com/itsmanzur/rawnaq
 
 == Changelog ==
 
+= Unreleased =
+* Improved: Every block is registered from its own block.json (block API version 3), so the block editor and the site use the same settings and defaults.
+* Added: Margin, HTML anchor, extra CSS class and wide or full alignment on the blocks, applied on the site as well.
+* Improved: 3D Tilt Card is edited on the canvas: type the badge, title, description and button text in place, pick the image, links, content position and back side from the block toolbar.
+* Added: 3D Tilt Card gains the spotlight, holographic shine and phone-tilt switches, an icon picker and image alt text in the block editor.
+* Fixed: 3D Tilt Card colours with transparency (rgba) were dropped on the site; line breaks in the description now show.
+* Fixed: On a 3D Tilt Card that flips, the hidden side no longer blocks clicks on the buttons of the side that shows.
+* Fixed: With the content at the top, the 3D Tilt Card title no longer runs under the icon and badge.
+* Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
+
 = 1.9.0 =
 * Improved: Scroll Sync Timeline scrolls much lighter — only timelines near the screen are measured.
 * Added: Per-step milestone colour, Sync Speed (slow, normal, fast) and a mobile layout choice for horizontal timelines.

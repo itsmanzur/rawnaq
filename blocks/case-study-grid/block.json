@@ -1,0 +1,131 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/case-study-grid",
+	"title": "Case-Study Grid (Rawnaq)",
+	"category": "design",
+	"icon": "portfolio",
+	"description": "A filterable grid of projects with a details popup.",
+	"keywords": [
+		"case study",
+		"portfolio",
+		"projects",
+		"grid"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"source": {
+			"type": "string",
+			"default": "manual"
+		},
+		"projectsJson": {
+			"type": "string",
+			"default": "[]"
+		},
+		"queryNumber": {
+			"type": "number",
+			"default": 12
+		},
+		"queryOrderby": {
+			"type": "string",
+			"default": "date"
+		},
+		"queryOrder": {
+			"type": "string",
+			"default": "DESC"
+		},
+		"querySector": {
+			"type": "string",
+			"default": ""
+		},
+		"layout": {
+			"type": "string",
+			"default": "bento"
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"showFilter": {
+			"type": "boolean",
+			"default": true
+		},
+		"filterYear": {
+			"type": "boolean",
+			"default": true
+		},
+		"filterService": {
+			"type": "boolean",
+			"default": true
+		},
+		"sort": {
+			"type": "string",
+			"default": "custom"
+		},
+		"hideBudget": {
+			"type": "boolean",
+			"default": false
+		},
+		"hideClient": {
+			"type": "boolean",
+			"default": false
+		},
+		"clickAction": {
+			"type": "string",
+			"default": "modal"
+		},
+		"discussTarget": {
+			"type": "string",
+			"default": "auto"
+		},
+		"initialVisible": {
+			"type": "number",
+			"default": 0
+		},
+		"loadChunk": {
+			"type": "number",
+			"default": 6
+		},
+		"cardStyle": {
+			"type": "string",
+			"default": "elevated"
+		},
+		"accent": {
+			"type": "string",
+			"default": "#0f766e"
+		},
+		"cardBg": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"cardBorder": {
+			"type": "string",
+			"default": "rgba(0,0,0,0.08)"
+		},
+		"textColor": {
+			"type": "string",
+			"default": ""
+		},
+		"radius": {
+			"type": "number",
+			"default": 18
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-case-study-grid",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-case-study-grid"
+}

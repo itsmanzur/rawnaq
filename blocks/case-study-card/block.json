@@ -1,0 +1,96 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/case-study-card",
+	"title": "Case-Study Card (Rawnaq)",
+	"category": "design",
+	"parent": [
+		"rawnaq/case-study-grid"
+	],
+	"icon": "portfolio",
+	"description": "One project in a Case-Study Grid.",
+	"keywords": [
+		"case study",
+		"project"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Project"
+		},
+		"image": {
+			"type": "string",
+			"default": ""
+		},
+		"galleryJson": {
+			"type": "string",
+			"default": "[]"
+		},
+		"projectId": {
+			"type": "string",
+			"default": ""
+		},
+		"projectSlug": {
+			"type": "string",
+			"default": ""
+		},
+		"sector": {
+			"type": "string",
+			"default": ""
+		},
+		"size": {
+			"type": "string",
+			"default": ""
+		},
+		"budget": {
+			"type": "string",
+			"default": ""
+		},
+		"year": {
+			"type": "string",
+			"default": ""
+		},
+		"client": {
+			"type": "string",
+			"default": ""
+		},
+		"services": {
+			"type": "string",
+			"default": ""
+		},
+		"excerpt": {
+			"type": "string",
+			"default": ""
+		},
+		"detail": {
+			"type": "string",
+			"default": ""
+		},
+		"link": {
+			"type": "string",
+			"default": ""
+		},
+		"featured": {
+			"type": "boolean",
+			"default": false
+		},
+		"col": {
+			"type": "number",
+			"default": 1
+		},
+		"row": {
+			"type": "number",
+			"default": 1
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-case-study-grid",
+		"rawnaq-blocks-editor"
+	]
+}

@@ -1,0 +1,220 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/floating-dock",
+	"title": "Floating Dock Menu (Rawnaq)",
+	"category": "design",
+	"icon": "menu",
+	"description": "A floating dock of links, or a WhatsApp contact button.",
+	"keywords": [
+		"dock",
+		"menu",
+		"whatsapp",
+		"contact"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"position": {
+			"type": "string",
+			"default": "bottom"
+		},
+		"itemsJson": {
+			"type": "string",
+			"default": "[{\"label\":\"Home\",\"icon\":\"dashicons-admin-home\",\"link\":\"#\",\"target\":\"_self\",\"badge\":\"\",\"color\":\"#6366f1\"},{\"label\":\"Messages\",\"icon\":\"dashicons-email-alt\",\"link\":\"#\",\"target\":\"_self\",\"badge\":\"3\",\"color\":\"#6366f1\"},{\"label\":\"Settings\",\"icon\":\"dashicons-admin-generic\",\"link\":\"#\",\"target\":\"_self\",\"badge\":\"\",\"color\":\"#6366f1\"}]"
+		},
+		"offset": {
+			"type": "number",
+			"default": 20
+		},
+		"hideMobile": {
+			"type": "boolean",
+			"default": false
+		},
+		"mobileLabels": {
+			"type": "boolean",
+			"default": false
+		},
+		"dockBg": {
+			"type": "string",
+			"default": "rgba(255,255,255,0.55)"
+		},
+		"dockBorder": {
+			"type": "string",
+			"default": "rgba(255,255,255,0.5)"
+		},
+		"dockBlur": {
+			"type": "number",
+			"default": 16
+		},
+		"dockRadius": {
+			"type": "number",
+			"default": 24
+		},
+		"dockGap": {
+			"type": "number",
+			"default": 12
+		},
+		"dockPad": {
+			"type": "number",
+			"default": 10
+		},
+		"itemBg": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"iconColor": {
+			"type": "string",
+			"default": "#444444"
+		},
+		"itemSize": {
+			"type": "number",
+			"default": 48
+		},
+		"itemRadius": {
+			"type": "number",
+			"default": 12
+		},
+		"badgeBg": {
+			"type": "string",
+			"default": "#ef4444"
+		},
+		"badgeColor": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"magnify": {
+			"type": "boolean",
+			"default": true
+		},
+		"maxScale": {
+			"type": "number",
+			"default": 1.6
+		},
+		"whatsappMode": {
+			"type": "boolean",
+			"default": false
+		},
+		"positionWa": {
+			"type": "string",
+			"default": "right"
+		},
+		"primaryChannel": {
+			"type": "string",
+			"default": "whatsapp"
+		},
+		"agentsJson": {
+			"type": "string",
+			"default": "[{\"name\":\"Customer Support\",\"role\":\"Live Support\",\"number\":\"8801700000000\",\"avatar\":\"\",\"msg\":\"আসসালামু আলাইকুম, আমি {pageTitle} পেজ থেকে লিখছি ({url})।\"}]"
+		},
+		"defaultMsg": {
+			"type": "string",
+			"default": "আসসালামু আলাইকুম, আমি {pageTitle} থেকে যোগাযোগ করছি।"
+		},
+		"secCall": {
+			"type": "string",
+			"default": ""
+		},
+		"secMessenger": {
+			"type": "string",
+			"default": ""
+		},
+		"secEmail": {
+			"type": "string",
+			"default": ""
+		},
+		"secTelegram": {
+			"type": "string",
+			"default": ""
+		},
+		"timezone": {
+			"type": "string",
+			"default": ""
+		},
+		"defaultCountry": {
+			"type": "string",
+			"default": ""
+		},
+		"scheduleJson": {
+			"type": "string",
+			"default": "{\"mon\":{\"enabled\":true,\"open\":\"09:00\",\"close\":\"18:00\"},\"tue\":{\"enabled\":true,\"open\":\"09:00\",\"close\":\"18:00\"},\"wed\":{\"enabled\":true,\"open\":\"09:00\",\"close\":\"18:00\"},\"thu\":{\"enabled\":true,\"open\":\"09:00\",\"close\":\"18:00\"},\"fri\":{\"enabled\":true,\"open\":\"09:00\",\"close\":\"18:00\"},\"sat\":{\"enabled\":false,\"open\":\"09:00\",\"close\":\"18:00\"},\"sun\":{\"enabled\":false,\"open\":\"09:00\",\"close\":\"18:00\"}}"
+		},
+		"offHoursBehavior": {
+			"type": "string",
+			"default": "offline_badge"
+		},
+		"offHoursRedirect": {
+			"type": "string",
+			"default": ""
+		},
+		"offHoursEmail": {
+			"type": "string",
+			"default": ""
+		},
+		"offHoursFormNote": {
+			"type": "string",
+			"default": "We are offline right now. Leave a message and we will reply by email."
+		},
+		"qrFallback": {
+			"type": "boolean",
+			"default": true
+		},
+		"desktopAction": {
+			"type": "string",
+			"default": "choice"
+		},
+		"triggerDelay": {
+			"type": "number",
+			"default": 0
+		},
+		"triggerScroll": {
+			"type": "number",
+			"default": 0
+		},
+		"greetingText": {
+			"type": "string",
+			"default": "আসসালামু আলাইকুম, সাহায্য লাগবে?"
+		},
+		"hideDesktop": {
+			"type": "boolean",
+			"default": false
+		},
+		"safeOffset": {
+			"type": "number",
+			"default": 0
+		},
+		"visMode": {
+			"type": "string",
+			"default": "all"
+		},
+		"visIds": {
+			"type": "string",
+			"default": ""
+		},
+		"visIncludeFront": {
+			"type": "boolean",
+			"default": false
+		},
+		"visIncludeProducts": {
+			"type": "boolean",
+			"default": false
+		},
+		"trackClicks": {
+			"type": "boolean",
+			"default": true
+		},
+		"autohide": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-floating-dock",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-floating-dock"
+}

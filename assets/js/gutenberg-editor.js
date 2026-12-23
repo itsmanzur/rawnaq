@@ -14,6 +14,7 @@
     var SelectControl = components.SelectControl;
     var ToggleControl = components.ToggleControl;
     var ColorPalette = components.ColorPalette;
+    var withBlockProps = window.rawnaqBlockLib.withBlockProps;
     var useEffect = element.useEffect;
     var useRef = element.useRef;
     var Fragment = element.Fragment;
@@ -136,28 +137,7 @@
     // 1. HUB DIAGRAM BLOCK
     // ─────────────────────────────────────────────────────────
     registerBlockType('rawnaq/hub-diagram', {
-        title: 'Hub Diagram (Rawnaq)',
-        icon: 'networking',
-        category: 'design',
-        attributes: {
-            centerTitle:    { type: 'string', default: 'STUDY 2D & 3D' },
-            centerSubtitle: { type: 'string', default: "REVIEW WITH\nCLIENT" },
-            lineColor:      { type: 'string', default: '#c2c2c2' },
-            seg1Color:      { type: 'string', default: '#E8793A' },
-            seg2Color:      { type: 'string', default: '#D4A92A' },
-            seg3Color:      { type: 'string', default: '#26B8B8' },
-            cardShape:      { type: 'string', default: 'rect' },
-            lineStyle:      { type: 'string', default: 'solid' },
-            glowLines:      { type: 'string', default: 'no' },
-            centerStyle:    { type: 'string', default: 'conic' },
-            layoutFlow:     { type: 'string', default: 'horizontal' },
-            showExport:     { type: 'boolean', default: true },
-            importJson:     { type: 'string', default: '' },
-            height:         { type: 'number', default: 540 },
-            topNodesJson:   { type: 'string', default: '[{"label":"Design","color":"#E8793A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-art","link":"","target":"_self"},{"label":"P&ID","color":"#D4A92A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-editor-justify","link":"","target":"_self"},{"label":"Sketch","color":"#26B8B8","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-welcome-write-blog","link":"","target":"_self"},{"label":"Specification","color":"#E8793A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-clipboard","link":"","target":"_self"}]' },
-            botNodesJson:   { type: 'string', default: '[{"label":"MTO/BOQ","color":"#E8793A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-list-view","link":"","target":"_self"},{"label":"3D CAD Model","color":"#D4A92A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-format-image","link":"","target":"_self"},{"label":"Drawings","color":"#26B8B8","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-portfolio","link":"","target":"_self"},{"label":"Pipe Isometric","color":"#E8793A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-chart-area","link":"","target":"_self"}]' },
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var attributes = props.attributes;
             var setAttributes = props.setAttributes;
             var hostRef = useRef(null);
@@ -380,305 +360,7 @@
                     }
                 })
             );
-        },
-        save: function() { return null; }
-    });
-
-    // ─────────────────────────────────────────────────────────
-    // 2. 3D TILT CARD BLOCK
-    // ─────────────────────────────────────────────────────────
-    registerBlockType('rawnaq/tilt-card', {
-        title: '3D Tilt Card (Rawnaq)',
-        icon: 'parallax',
-        category: 'design',
-        attributes: {
-            title:         { type: 'string', default: 'Creative Service' },
-            desc:          { type: 'string', default: 'We design premium, high-speed interfaces.' },
-            icon:          { type: 'string', default: 'dashicons-star-filled' },
-            imageUrl:      { type: 'string', default: '' },
-            imageId:       { type: 'number', default: 0 },
-            imageAlt:      { type: 'string', default: '' },
-            badge:         { type: 'string', default: '' },
-            ctaText:       { type: 'string', default: 'Learn more' },
-            ctaLink:       { type: 'string', default: '' },
-            link:          { type: 'string', default: '' },
-            target:        { type: 'string', default: '_self' },
-            maxTilt:       { type: 'number', default: 15 },
-            contentAlign:  { type: 'string', default: 'bottom' },
-            overlay:       { type: 'number', default: 0.7 },
-            glare:         { type: 'number', default: 0.45 },
-            hoverScale:    { type: 'number', default: 1.03 },
-            radius:        { type: 'number', default: 20 },
-            height:        { type: 'number', default: 380 },
-            cardBg:        { type: 'string', default: '#ffffff' },
-            badgeBg:       { type: 'string', default: '#6366f1' },
-            badgeColor:    { type: 'string', default: '#ffffff' },
-            titleColor:    { type: 'string', default: '' },
-            descColor:     { type: 'string', default: '' },
-            iconColor:     { type: 'string', default: '' },
-            btnBg:         { type: 'string', default: '#6366f1' },
-            btnColor:      { type: 'string', default: '#ffffff' },
-            enableFlip:    { type: 'boolean', default: false },
-            flipTrigger:   { type: 'string', default: 'hover' },
-            backTitle:     { type: 'string', default: 'Why choose us' },
-            backDesc:      { type: 'string', default: 'Add the extra detail or a persuasive reason on the reverse side.' },
-            backCtaText:   { type: 'string', default: 'Get started' },
-            backCtaLink:   { type: 'string', default: '' },
-            backBg:        { type: 'string', default: '#4338ca' },
-            backColor:     { type: 'string', default: '#ffffff' }
-        },
-        edit: function(props) {
-            var attributes = props.attributes;
-            var setAttributes = props.setAttributes;
-            var hasImage = !!attributes.imageUrl;
-            var ctaUrl = attributes.ctaLink || attributes.link;
-            var enableFlip = !!attributes.enableFlip;
-            var flipTrigger = attributes.flipTrigger === 'click' ? 'click' : 'hover';
-            var cardStyle = {
-                border: '1px dashed #ccc',
-                borderRadius: attributes.radius + 'px',
-                height: attributes.height + 'px',
-                '--overlay': String(attributes.overlay),
-                '--glare': String(attributes.glare),
-                '--hover-scale': String(attributes.hoverScale),
-                '--tilt-card-bg': attributes.cardBg || '#ffffff',
-                '--tilt-badge-bg': attributes.badgeBg || '#6366f1',
-                '--tilt-badge-color': attributes.badgeColor || '#ffffff',
-                '--tilt-btn-bg': attributes.btnBg || '#6366f1',
-                '--tilt-btn-color': attributes.btnColor || '#ffffff'
-            };
-            if (attributes.titleColor) cardStyle['--tilt-title'] = attributes.titleColor;
-            if (attributes.descColor) cardStyle['--tilt-desc'] = attributes.descColor;
-            if (attributes.iconColor) cardStyle['--tilt-icon'] = attributes.iconColor;
-
-            return el(Fragment, {},
-                el(InspectorControls, {},
-                    el(PanelBody, { title: 'Card Content', initialOpen: true },
-                        el(MediaUploadCheck || 'div', {},
-                            el(MediaUpload, {
-                                onSelect: function(media) {
-                                    setAttributes({
-                                        imageUrl: media.url || '',
-                                        imageId: media.id || 0,
-                                        imageAlt: media.alt || attributes.title || ''
-                                    });
-                                },
-                                allowedTypes: ['image'],
-                                value: attributes.imageId,
-                                render: function(obj) {
-                                    return el('div', { style: { marginBottom: '16px' } },
-                                        el('p', { style: { margin: '0 0 8px', fontWeight: 600 } }, 'Card Image'),
-                                        hasImage ? el('img', {
-                                            src: attributes.imageUrl,
-                                            alt: attributes.imageAlt || '',
-                                            style: { width: '100%', borderRadius: '8px', marginBottom: '8px', display: 'block' }
-                                        }) : null,
-                                        el(Button, {
-                                            isSecondary: !hasImage,
-                                            isPrimary: !!hasImage,
-                                            onClick: obj.open
-                                        }, hasImage ? 'Replace Image' : 'Upload Image'),
-                                        hasImage ? el(Button, {
-                                            isLink: true,
-                                            isDestructive: true,
-                                            style: { marginLeft: '10px' },
-                                            onClick: function() {
-                                                setAttributes({ imageUrl: '', imageId: 0, imageAlt: '' });
-                                            }
-                                        }, 'Remove') : null
-                                    );
-                                }
-                            })
-                        ),
-                        el(TextControl, { label: 'Badge / Eyebrow', value: attributes.badge, onChange: function(val) { setAttributes({ badge: val }); } }),
-                        el(TextControl, { label: 'Title', value: attributes.title, onChange: function(val) { setAttributes({ title: val }); } }),
-                        el(TextareaControl, { label: 'Description', value: attributes.desc, onChange: function(val) { setAttributes({ desc: val }); } }),
-                        el(TextControl, { label: 'Dashicon Class', value: attributes.icon, onChange: function(val) { setAttributes({ icon: val }); } }),
-                        el(TextControl, { label: 'CTA Button Text', value: attributes.ctaText, onChange: function(val) { setAttributes({ ctaText: val }); } }),
-                        el(TextControl, { label: 'CTA Link', value: attributes.ctaLink, onChange: function(val) { setAttributes({ ctaLink: val }); } }),
-                        el(TextControl, { label: 'Card Stretch Link', value: attributes.link, onChange: function(val) { setAttributes({ link: val }); } }),
-                        el(SelectControl, {
-                            label: 'Link Target', value: attributes.target,
-                            options: [ { label: 'Same Tab', value: '_self' }, { label: 'New Tab', value: '_blank' } ],
-                            onChange: function(val) { setAttributes({ target: val }); }
-                        })
-                    ),
-                    el(PanelBody, { title: 'Style & Colors', initialOpen: true },
-                        el(ColorControl, {
-                            label: 'Card Background',
-                            value: attributes.cardBg,
-                            defaultValue: '#ffffff',
-                            onChange: function(val) { setAttributes({ cardBg: val }); }
-                        }),
-                        el(ColorControl, {
-                            label: 'Badge Background',
-                            value: attributes.badgeBg,
-                            defaultValue: '#6366f1',
-                            onChange: function(val) { setAttributes({ badgeBg: val }); }
-                        }),
-                        el(ColorControl, {
-                            label: 'Badge Text',
-                            value: attributes.badgeColor,
-                            defaultValue: '#ffffff',
-                            onChange: function(val) { setAttributes({ badgeColor: val }); }
-                        }),
-                        el(ColorControl, {
-                            label: 'Title Color',
-                            value: attributes.titleColor,
-                            defaultValue: '',
-                            help: 'Leave empty for auto (dark / white on image)',
-                            onChange: function(val) { setAttributes({ titleColor: val }); }
-                        }),
-                        el(ColorControl, {
-                            label: 'Description Color',
-                            value: attributes.descColor,
-                            defaultValue: '',
-                            help: 'Leave empty for auto',
-                            onChange: function(val) { setAttributes({ descColor: val }); }
-                        }),
-                        el(ColorControl, {
-                            label: 'Icon Color',
-                            value: attributes.iconColor,
-                            defaultValue: '',
-                            help: 'Leave empty for auto',
-                            onChange: function(val) { setAttributes({ iconColor: val }); }
-                        }),
-                        el(ColorControl, {
-                            label: 'Button Background',
-                            value: attributes.btnBg,
-                            defaultValue: '#6366f1',
-                            onChange: function(val) { setAttributes({ btnBg: val }); }
-                        }),
-                        el(ColorControl, {
-                            label: 'Button Text',
-                            value: attributes.btnColor,
-                            defaultValue: '#ffffff',
-                            onChange: function(val) { setAttributes({ btnColor: val }); }
-                        })
-                    ),
-                    el(PanelBody, { title: 'Layout & Motion', initialOpen: false },
-                        el(SelectControl, {
-                            label: 'Content Align', value: attributes.contentAlign,
-                            options: [
-                                { label: 'Top', value: 'top' },
-                                { label: 'Center', value: 'center' },
-                                { label: 'Bottom', value: 'bottom' }
-                            ],
-                            onChange: function(val) { setAttributes({ contentAlign: val }); }
-                        }),
-                        el(RangeControl, { label: 'Card Height', value: attributes.height, onChange: function(val) { setAttributes({ height: val }); }, min: 220, max: 560 }),
-                        el(RangeControl, { label: 'Border Radius', value: attributes.radius, onChange: function(val) { setAttributes({ radius: val }); }, min: 0, max: 48 }),
-                        el(RangeControl, { label: 'Max Tilt', value: attributes.maxTilt, onChange: function(val) { setAttributes({ maxTilt: val }); }, min: 0, max: 45 }),
-                        el(RangeControl, {
-                            label: 'Overlay Strength',
-                            value: Math.round(attributes.overlay * 100),
-                            onChange: function(val) { setAttributes({ overlay: (val || 0) / 100 }); },
-                            min: 0, max: 100
-                        }),
-                        el(RangeControl, {
-                            label: 'Glare Intensity',
-                            value: Math.round(attributes.glare * 100),
-                            onChange: function(val) { setAttributes({ glare: (val || 0) / 100 }); },
-                            min: 0, max: 100
-                        }),
-                        el(RangeControl, {
-                            label: 'Hover Scale (%)',
-                            value: Math.round(attributes.hoverScale * 100),
-                            onChange: function(val) { setAttributes({ hoverScale: (val || 100) / 100 }); },
-                            min: 100, max: 108
-                        })
-                    ),
-                    el(PanelBody, { title: 'Flip / Back Face', initialOpen: false },
-                        el(ToggleControl, {
-                            label: 'Enable flip',
-                            checked: enableFlip,
-                            help: '3D tilt pauses while flip is on.',
-                            onChange: function(v) { setAttributes({ enableFlip: !!v }); }
-                        }),
-                        enableFlip ? el(SelectControl, {
-                            label: 'Flip trigger',
-                            value: flipTrigger,
-                            options: [ { label: 'Hover', value: 'hover' }, { label: 'Click / Tap', value: 'click' } ],
-                            onChange: function(v) { setAttributes({ flipTrigger: v }); }
-                        }) : null,
-                        enableFlip ? el(TextControl, { label: 'Back title', value: attributes.backTitle, onChange: function(v) { setAttributes({ backTitle: v }); } }) : null,
-                        enableFlip ? el(TextareaControl, { label: 'Back description', value: attributes.backDesc, onChange: function(v) { setAttributes({ backDesc: v }); } }) : null,
-                        enableFlip ? el(TextControl, { label: 'Back CTA text', value: attributes.backCtaText, onChange: function(v) { setAttributes({ backCtaText: v }); } }) : null,
-                        enableFlip ? el(TextControl, { label: 'Back CTA link', value: attributes.backCtaLink, onChange: function(v) { setAttributes({ backCtaLink: v }); } }) : null,
-                        enableFlip ? el(ColorControl, {
-                            label: 'Back Background',
-                            value: attributes.backBg,
-                            defaultValue: '#4338ca',
-                            onChange: function(v) { setAttributes({ backBg: v }); }
-                        }) : null,
-                        enableFlip ? el(ColorControl, {
-                            label: 'Back Text',
-                            value: attributes.backColor,
-                            defaultValue: '#ffffff',
-                            onChange: function(v) { setAttributes({ backColor: v }); }
-                        }) : null
-                    )
-                ),
-                (function() {
-                    var frontChildren = [
-                        hasImage ? el('img', {
-                            key: 'img',
-                            className: 'rawnaq-tilt-image',
-                            src: attributes.imageUrl,
-                            alt: attributes.imageAlt || attributes.title || ''
-                        }) : null,
-                        hasImage ? el('span', { key: 'ov', className: 'rawnaq-tilt-overlay' }) : null,
-                        el('span', { key: 'gl', className: 'rawnaq-tilt-glare' }),
-                        attributes.badge ? el('span', { key: 'bd', className: 'rawnaq-tilt-badge' }, attributes.badge) : null,
-                        attributes.icon ? el('span', { key: 'ic', className: 'rawnaq-tilt-icon dashicons ' + attributes.icon }) : null,
-                        el('div', { key: 'ct', className: 'rawnaq-tilt-content' },
-                            attributes.title ? el('h3', { className: 'rawnaq-tilt-title' }, attributes.title) : null,
-                            attributes.desc ? el('p', { className: 'rawnaq-tilt-desc' }, attributes.desc) : null,
-                            attributes.ctaText && ctaUrl
-                                ? el('a', { className: 'rawnaq-tilt-btn', href: ctaUrl }, attributes.ctaText)
-                                : (attributes.ctaText ? el('span', { className: 'rawnaq-tilt-btn is-static' }, attributes.ctaText) : null)
-                        )
-                    ];
-
-                    var cardClass = 'rawnaq-tilt-card align-' + attributes.contentAlign + (hasImage ? ' has-image' : '');
-                    if (enableFlip) { cardClass += ' is-flip flip-' + flipTrigger; }
-
-                    var cardChildren;
-                    if (enableFlip) {
-                        var backCta = attributes.backCtaText || '';
-                        cardChildren = [
-                            el('div', { key: 'flip', className: 'rawnaq-tilt-flip' },
-                                el('div', { className: 'rawnaq-tilt-face rawnaq-tilt-front' }, frontChildren),
-                                el('div', {
-                                    className: 'rawnaq-tilt-back',
-                                    style: { '--tilt-back-bg': attributes.backBg || '#4338ca', '--tilt-back-color': attributes.backColor || '#ffffff' }
-                                },
-                                    el('div', { className: 'rawnaq-tilt-back-inner' },
-                                        attributes.backTitle ? el('h3', { className: 'rawnaq-tilt-back-title' }, attributes.backTitle) : null,
-                                        attributes.backDesc ? el('p', { className: 'rawnaq-tilt-back-desc' }, attributes.backDesc) : null,
-                                        backCta && attributes.backCtaLink
-                                            ? el('a', { className: 'rawnaq-tilt-btn rawnaq-tilt-back-btn', href: attributes.backCtaLink }, backCta)
-                                            : (backCta ? el('span', { className: 'rawnaq-tilt-btn is-static' }, backCta) : null)
-                                    )
-                                )
-                            )
-                        ];
-                    } else {
-                        cardChildren = frontChildren;
-                    }
-
-                    return el('div', { className: 'rawnaq-tilt-container' },
-                        el('div', {
-                            className: cardClass,
-                            style: cardStyle,
-                            'data-tilt-max': attributes.maxTilt,
-                            'data-hover-scale': attributes.hoverScale,
-                            'data-glare': attributes.glare
-                        }, cardChildren)
-                    );
-                })()
-            );
-        },
+        }),
         save: function() { return null; }
     });
 
@@ -686,56 +368,7 @@
     // 3. SCROLL TIMELINE BLOCK
     // ─────────────────────────────────────────────────────────
     registerBlockType('rawnaq/scroll-timeline', {
-        title: 'Scroll Sync Timeline (Rawnaq)',
-        icon: 'time-line',
-        category: 'design',
-        attributes: {
-            stepsJson: {
-                type: 'string',
-                default: '[{"meta":"Phase 1","title":"Ideation & Sketching","desc":"Gather initial ideas and draft blueprints.","icon":"","imageUrl":"","imageId":0,"video":"","ctaText":"","ctaLink":""},{"meta":"Phase 2","title":"Prototype Review","desc":"Interactive mockups and client reviews.","icon":"","imageUrl":"","imageId":0,"video":"","ctaText":"","ctaLink":""},{"meta":"Phase 3","title":"Development & Coding","desc":"Build, test, and deploy clean code.","icon":"","imageUrl":"","imageId":0,"video":"","ctaText":"","ctaLink":""}]'
-            },
-            layout: { type: 'string', default: 'alternating' },
-            showNumbers: { type: 'boolean', default: true },
-            timelineName: { type: 'string', default: '' },
-            syncSpeed: { type: 'string', default: 'normal' },
-            mobileLayout: { type: 'string', default: 'vertical' },
-            source: { type: 'string', default: 'manual' },
-            postType: { type: 'string', default: 'post' },
-            postsPerPage: { type: 'number', default: 6 },
-            orderby: { type: 'string', default: 'date' },
-            order: { type: 'string', default: 'DESC' },
-            taxonomy: { type: 'string', default: '' },
-            terms: { type: 'string', default: '' },
-            includeIds: { type: 'string', default: '' },
-            excludeIds: { type: 'string', default: '' },
-            lineBg: { type: 'string', default: '#e2e8f0' },
-            lineActive: { type: 'string', default: '#6366f1' },
-            lineWidth: { type: 'number', default: 4 },
-            bulletBorder: { type: 'string', default: '#cbd5e1' },
-            bulletActive: { type: 'string', default: '#6366f1' },
-            cardBg: { type: 'string', default: '#ffffff' },
-            metaColor: { type: 'string', default: '#6366f1' },
-            titleColor: { type: 'string', default: '#1a1a1a' },
-            descColor: { type: 'string', default: '#666666' },
-            ctaColor: { type: 'string', default: '#6366f1' },
-            cardRadius: { type: 'number', default: 16 },
-            bulletSize: { type: 'number', default: 28 },
-            itemGap: { type: 'number', default: 20 },
-            initialVisible: { type: 'number', default: 0 },
-            loadChunk: { type: 'number', default: 3 },
-            loadMoreText: { type: 'string', default: 'Load more' },
-            agencyPreset: { type: 'string', default: '' },
-            skin: { type: 'string', default: 'classic' },
-            nodeStyle: { type: 'string', default: 'number' },
-            lineStyle: { type: 'string', default: 'solid' },
-            lineGradientTo: { type: 'string', default: '#f59e0b' },
-            glowColor: { type: 'string', default: 'rgba(99, 102, 241, 0.45)' },
-            glassBlur: { type: 'number', default: 16 },
-            glassBorder: { type: 'string', default: 'rgba(255, 255, 255, 0.45)' },
-            activeNodeGlow: { type: 'boolean', default: true },
-            cardHoverTilt: { type: 'boolean', default: true }
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var attributes = props.attributes;
             var setAttributes = props.setAttributes;
             var steps = safeParseJson(attributes.stepsJson, []);
@@ -1319,7 +952,7 @@
                     ) : null
                 )
             );
-        },
+        }),
         save: function() { return null; }
     });
 
@@ -1329,69 +962,7 @@
     var defaultWaSchedule = '{"mon":{"enabled":true,"open":"09:00","close":"18:00"},"tue":{"enabled":true,"open":"09:00","close":"18:00"},"wed":{"enabled":true,"open":"09:00","close":"18:00"},"thu":{"enabled":true,"open":"09:00","close":"18:00"},"fri":{"enabled":true,"open":"09:00","close":"18:00"},"sat":{"enabled":false,"open":"09:00","close":"18:00"},"sun":{"enabled":false,"open":"09:00","close":"18:00"}}';
 
     registerBlockType('rawnaq/floating-dock', {
-        title: 'Floating Dock Menu (Rawnaq)',
-        icon: 'navigator',
-        category: 'design',
-        attributes: {
-            position: { type: 'string', default: 'bottom' },
-            itemsJson: {
-                type: 'string',
-                default: '[{"label":"Home","icon":"dashicons-admin-home","link":"#","target":"_self","badge":"","color":"#6366f1"},{"label":"Messages","icon":"dashicons-email-alt","link":"#","target":"_self","badge":"3","color":"#6366f1"},{"label":"Settings","icon":"dashicons-admin-generic","link":"#","target":"_self","badge":"","color":"#6366f1"}]'
-            },
-            offset: { type: 'number', default: 20 },
-            hideMobile: { type: 'boolean', default: false },
-            mobileLabels: { type: 'boolean', default: false },
-            dockBg: { type: 'string', default: 'rgba(255,255,255,0.55)' },
-            dockBorder: { type: 'string', default: 'rgba(255,255,255,0.5)' },
-            dockBlur: { type: 'number', default: 16 },
-            dockRadius: { type: 'number', default: 24 },
-            dockGap: { type: 'number', default: 12 },
-            dockPad: { type: 'number', default: 10 },
-            itemBg: { type: 'string', default: '#ffffff' },
-            iconColor: { type: 'string', default: '#444444' },
-            itemSize: { type: 'number', default: 48 },
-            itemRadius: { type: 'number', default: 12 },
-            badgeBg: { type: 'string', default: '#ef4444' },
-            badgeColor: { type: 'string', default: '#ffffff' },
-            magnify: { type: 'boolean', default: true },
-            maxScale: { type: 'number', default: 1.6 },
-            whatsappMode: { type: 'boolean', default: false },
-            positionWa: { type: 'string', default: 'right' },
-            primaryChannel: { type: 'string', default: 'whatsapp' },
-            agentsJson: {
-                type: 'string',
-                default: '[{"name":"Customer Support","role":"Live Support","number":"8801700000000","avatar":"","msg":"আসসালামু আলাইকুম, আমি {pageTitle} পেজ থেকে লিখছি ({url})।"}]'
-            },
-            defaultMsg: {
-                type: 'string',
-                default: 'আসসালামু আলাইকুম, আমি {pageTitle} থেকে যোগাযোগ করছি।'
-            },
-            secCall: { type: 'string', default: '' },
-            secMessenger: { type: 'string', default: '' },
-            secEmail: { type: 'string', default: '' },
-            secTelegram: { type: 'string', default: '' },
-            timezone: { type: 'string', default: '' },
-            defaultCountry: { type: 'string', default: '' },
-            scheduleJson: { type: 'string', default: defaultWaSchedule },
-            offHoursBehavior: { type: 'string', default: 'offline_badge' },
-            offHoursRedirect: { type: 'string', default: '' },
-            offHoursEmail: { type: 'string', default: '' },
-            offHoursFormNote: { type: 'string', default: 'We are offline right now. Leave a message and we will reply by email.' },
-            qrFallback: { type: 'boolean', default: true },
-            desktopAction: { type: 'string', default: 'choice' },
-            triggerDelay: { type: 'number', default: 0 },
-            triggerScroll: { type: 'number', default: 0 },
-            greetingText: { type: 'string', default: 'আসসালামু আলাইকুম, সাহায্য লাগবে?' },
-            hideDesktop: { type: 'boolean', default: false },
-            safeOffset: { type: 'number', default: 0 },
-            visMode: { type: 'string', default: 'all' },
-            visIds: { type: 'string', default: '' },
-            visIncludeFront: { type: 'boolean', default: false },
-            visIncludeProducts: { type: 'boolean', default: false },
-            trackClicks: { type: 'boolean', default: true },
-            autohide: { type: 'boolean', default: false }
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var attributes = props.attributes;
             var setAttributes = props.setAttributes;
             var items = safeParseJson(attributes.itemsJson, []);
@@ -1924,7 +1495,7 @@
                     }, previewItems)
                 )
             );
-        },
+        }),
         save: function() { return null; }
     });
 
@@ -1932,41 +1503,7 @@
     // 5. FLOW CHART BLOCK
     // ─────────────────────────────────────────────────────────
     registerBlockType('rawnaq/flow-chart', {
-        title: 'Flow Chart (Rawnaq)',
-        icon: 'networking',
-        category: 'design',
-        attributes: {
-            mode: { type: 'string', default: 'org' },
-            connector: { type: 'string', default: 'curved' },
-            direction: { type: 'string', default: 'tb' },
-            shape: { type: 'string', default: 'rect' },
-            avatarShape: { type: 'string', default: 'rounded' },
-            avatarSize: { type: 'number', default: 30 },
-            avatarGap: { type: 'number', default: 8 },
-            avatarBg: { type: 'string', default: '#FEF3C7' },
-            avatarIconColor: { type: 'string', default: '#92400E' },
-            avatarIconSize: { type: 'number', default: 14 },
-            avatarBorderColor: { type: 'string', default: '' },
-            avatarBorderWidth: { type: 'number', default: 0 },
-            avatarObjectFit: { type: 'string', default: 'cover' },
-            avatarShadow: { type: 'boolean', default: false },
-            showExport: { type: 'boolean', default: true },
-            enableZoom: { type: 'boolean', default: true },
-            nodesJson: {
-                type: 'string',
-                default: '[{"id":"ceo","parent":"","title":"Founder / CEO","role":"Leadership","icon":"★","image":"","detail":"Leads the company.","link":"","decision":false,"x_pos":0,"y_pos":0,"badge":"","status":"default"}]'
-            },
-            accentColor:    { type: 'string', default: '#FBBF24' },
-            rootColorFrom:  { type: 'string', default: '#4338CA' },
-            rootColorTo:    { type: 'string', default: '#7C3AED' },
-            lineColor:      { type: 'string', default: '#E6E2F0' },
-            dataSource: { type: 'string', default: 'manual' },
-            usersRole: { type: 'string', default: '' },
-            usersNumber: { type: 'number', default: 20 },
-            nodeBg:         { type: 'string', default: '#ffffff' },
-            nodeRadius:     { type: 'number', default: 14 }
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var attributes = props.attributes;
             var setAttributes = props.setAttributes;
             var nodes = safeParseJson(attributes.nodesJson, []);
@@ -2376,7 +1913,7 @@
                     )
                 )
             );
-        },
+        }),
         save: function() { return null; }
     });
 
@@ -2384,37 +1921,7 @@
     // 6. SCROLL PROGRESS + TOC BLOCK
     // ─────────────────────────────────────────────────────────
     registerBlockType('rawnaq/scroll-progress-toc', {
-        title: 'Scroll Progress + TOC (Rawnaq)',
-        icon: 'list-view',
-        category: 'design',
-        attributes: {
-            progress: { type: 'string', default: 'both' },
-            barPosition: { type: 'string', default: 'top' },
-            progressTarget: { type: 'string', default: 'page' },
-            progressSelector: { type: 'string', default: '' },
-            clickToTop: { type: 'boolean', default: true },
-            tocPosition: { type: 'string', default: 'sticky' },
-            tocTitle: { type: 'string', default: 'Contents' },
-            tocCollapsible: { type: 'boolean', default: true },
-            source: { type: 'string', default: 'auto' },
-            levels: { type: 'string', default: 'h2,h3' },
-            contentSelector: { type: 'string', default: '' },
-            hideIfShort: { type: 'boolean', default: true },
-            scrollOffset: { type: 'number', default: 80 },
-            smooth: { type: 'boolean', default: true },
-            readingTime: { type: 'boolean', default: true },
-            showPercent: { type: 'boolean', default: true },
-            mobileCollapse: { type: 'boolean', default: true },
-            manualJson: { type: 'string', default: '[]' },
-            collapseSubs: { type: 'boolean', default: false },
-            showSearch: { type: 'boolean', default: false },
-            urlHashSync: { type: 'boolean', default: false },
-            sectionReadingTime: { type: 'boolean', default: false },
-            dockAttach: { type: 'boolean', default: false },
-            syncTimeline: { type: 'string', default: '' },
-            ringSize: { type: 'number', default: 56 }
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var attributes = props.attributes;
             var setAttributes = props.setAttributes;
             var manual = safeParseJson(attributes.manualJson, []);
@@ -2635,7 +2142,7 @@
                     )
                 )
             );
-        },
+        }),
         save: function() { return null; }
     });
 
@@ -2708,39 +2215,6 @@
     }
 
     registerBlockType('rawnaq/bento-cell', {
-        title: 'Bento Cell (Rawnaq)',
-        icon: 'screenoptions',
-        category: 'design',
-        parent: [ 'rawnaq/bento-grid' ],
-        attributes: {
-            cellType: { type: 'string', default: 'text' },
-            colSpan: { type: 'number', default: 1 },
-            rowSpan: { type: 'number', default: 1 },
-            colMd: { type: 'number', default: 0 },
-            rowMd: { type: 'number', default: 0 },
-            colSm: { type: 'number', default: 0 },
-            rowSm: { type: 'number', default: 0 },
-            orderDesk: { type: 'number', default: 0 },
-            orderMd: { type: 'number', default: 0 },
-            orderSm: { type: 'number', default: 0 },
-            align: { type: 'string', default: '' },
-            tag: { type: 'string', default: '' },
-            link: { type: 'string', default: '' },
-            mediaUrl: { type: 'string', default: '' },
-            tagBg: { type: 'string', default: '' },
-            tagColor: { type: 'string', default: '' },
-            postSource: { type: 'string', default: 'latest' },
-            postId: { type: 'number', default: 0 },
-            postOffset: { type: 'number', default: 0 },
-            postCategory: { type: 'string', default: '' },
-            postDisplayMode: { type: 'string', default: 'cover' },
-            postShowImage: { type: 'boolean', default: true },
-            postShowBadge: { type: 'boolean', default: true },
-            postShowDate: { type: 'boolean', default: true },
-            postShowAuthor: { type: 'boolean', default: false },
-            postExcerptLength: { type: 'number', default: 14 },
-            postReadMore: { type: 'string', default: '' }
-        },
         edit: function(props) {
             var a = props.attributes;
             var setAttributes = props.setAttributes;
@@ -2944,37 +2418,7 @@
     })();
 
     registerBlockType('rawnaq/bento-grid', {
-        title: 'Bento Grid (Rawnaq)',
-        icon: 'grid-view',
-        category: 'design',
-        attributes: {
-            preset: { type: 'string', default: 'featured' },
-            columns: { type: 'number', default: 4 },
-            rowHeight: { type: 'number', default: 140 },
-            gap: { type: 'number', default: 16 },
-            columnGap: { type: 'number', default: 16 },
-            rowGap: { type: 'number', default: 16 },
-            radius: { type: 'number', default: 18 },
-            reveal: { type: 'boolean', default: true },
-            hoverEffect: { type: 'string', default: 'lift' },
-            hairline: { type: 'boolean', default: false },
-            overlayOpacity: { type: 'number', default: 100 },
-            tagBg: { type: 'string', default: '#fef3c7' },
-            tagColor: { type: 'string', default: '#92400e' },
-            titleColor: { type: 'string', default: '#13231c' },
-            subColor: { type: 'string', default: '#5c6f66' },
-            iconColor: { type: 'string', default: '#0f766e' },
-            statColor: { type: 'string', default: '#0f766e' },
-            cellBg: { type: 'string', default: '#ffffff' },
-            cellBorder: { type: 'string', default: '#d7e2dc' },
-            featuredFrom: { type: 'string', default: '#0f766e' },
-            featuredTo: { type: 'string', default: '#134e4a' },
-            ctaBg: { type: 'string', default: '#fbbf24' },
-            ctaColor: { type: 'string', default: '#92400e' },
-            titleTag: { type: 'string', default: 'div' },
-            cellsJson: { type: 'string', default: defaultBentoCells }
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var attributes = props.attributes;
             var setAttributes = props.setAttributes;
             var clientId = props.clientId;
@@ -3154,32 +2598,14 @@
                     )
                 )
             );
-        },
+        }),
         save: function() {
             return el(InnerBlocks.Content);
         }
     });
 
     registerBlockType('rawnaq/scroll-story', {
-        title: 'Scroll Story Chapters (Rawnaq)',
-        icon: 'book-alt',
-        category: 'design',
-        attributes: {
-            mediaSide: { type: 'string', default: 'left' },
-            cardStyle: { type: 'string', default: 'cards' },
-            mediaRatio: { type: 'string', default: '4-5' },
-            accent: { type: 'string', default: '#0f766e' },
-            cardBg: { type: 'string', default: '' },
-            textColor: { type: 'string', default: '' },
-            pinTop: { type: 'number', default: 96 },
-            showCounter: { type: 'boolean', default: true },
-            showProgress: { type: 'boolean', default: true },
-            chaptersJson: {
-                type: 'string',
-                default: '[{"kicker":"01 · Discovery & Vision","title":"Reimagining Enterprise Financial Intelligence","body":"Fragmented workflows and legacy analytics were slowing strategic decisions. We designed a cohesive operational canvas that synthesizes complex multi-currency data into actionable intelligence in real time.","image":"","caption":"Intelligent portfolio overview & predictive risk modelling.","ctaText":"View Discovery Notes","ctaUrl":"#"},{"kicker":"02 · System Architecture","title":"Sub-50ms Micro-Frontend & Event Sync","body":"Engineered with lightweight web components and streaming event-sinks. The modular dashboard dynamically coordinates multi-window widgets with zero state drift and effortless responsive adaptation.","image":"","caption":"Modular dashboard widget architecture running in real-time.","ctaText":"Explore Tech Stack","ctaUrl":"#"},{"kicker":"03 · Measurable Impact","title":"4.8x Efficiency Boost Across 120k Users","body":"Accelerated decision turnaround from 3 days to under 4 hours. Automated risk scoring and tactile interactive charts drove a 99.4% customer satisfaction score within the first quarter.","image":"","caption":"Performance analytics post-migration across 12 enterprise regions.","ctaText":"Read Full Case Study","ctaUrl":"#"}]'
-            }
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var attributes = props.attributes;
             var setAttributes = props.setAttributes;
             var chapters = safeParseJson(attributes.chaptersJson, []);
@@ -3514,64 +2940,12 @@
                     )
                 )
             );
-        },
+        }),
         save: function() { return null; }
     });
 
     registerBlockType('rawnaq/smart-form', {
-        title: 'Smart Form (Rawnaq)',
-        icon: 'email-alt',
-        category: 'design',
-        attributes: {
-            fieldsJson: {
-                type: 'string',
-                default: '[{"id":"name","type":"text","label":"Name","placeholder":"","required":true,"options":"","width":"50","step":1,"helpText":""},{"id":"email","type":"email","label":"Email","placeholder":"","required":true,"options":"","width":"50","step":1,"helpText":""},{"id":"phone","type":"phone","label":"Phone","placeholder":"","required":false,"options":"","width":"100","step":1,"helpText":""},{"id":"message","type":"textarea","label":"Message","placeholder":"","required":true,"options":"","width":"100","step":1,"helpText":""}]'
-            },
-            preset: { type: 'string', default: 'quick_contact' },
-            deliveryEmail: { type: 'boolean', default: true },
-            deliveryWhatsapp: { type: 'boolean', default: true },
-            emailTo: { type: 'string', default: '' },
-            emailSubject: { type: 'string', default: 'New website inquiry' },
-            waNumber: { type: 'string', default: '' },
-            waTemplate: { type: 'string', default: 'New inquiry:\nName: {name}\nPhone: {phone}\nEmail: {email}\nMessage: {message}\nPage: {pageTitle}\nURL: {url}' },
-            afterSubmit: { type: 'string', default: 'message' },
-            redirectUrl: { type: 'string', default: '' },
-            submitLabel: { type: 'string', default: 'Send message' },
-            successMessage: { type: 'string', default: 'Message sent successfully.' },
-            errorMessage: { type: 'string', default: 'Please fill in the required fields correctly.' },
-            consentEnabled: { type: 'boolean', default: false },
-            consentText: { type: 'string', default: 'I agree to the processing of my data.' },
-            logSubmissions: { type: 'boolean', default: true },
-            celebrationEffect: { type: 'boolean', default: false },
-            urlPrefill: { type: 'boolean', default: false },
-            estimator: { type: 'boolean', default: false },
-            estimatorLabel: { type: 'string', default: 'Estimated total' },
-            estimatorCurrency: { type: 'string', default: '$' },
-            recaptchaEnabled: { type: 'boolean', default: false },
-            webhookEnabled: { type: 'boolean', default: false },
-            webhookUrl: { type: 'string', default: '' },
-            emailHtml: { type: 'boolean', default: true },
-            crmProvider: { type: 'string', default: 'none' },
-            crmAudience: { type: 'string', default: '' },
-            mailchimpStatus: { type: 'string', default: 'pending' },
-            buttonFullWidth: { type: 'boolean', default: false },
-            accent: { type: 'string', default: '#fbbf24' },
-            accentDeep: { type: 'string', default: '#0f766e' },
-            buttonText: { type: 'string', default: '#92400e' },
-            labelColor: { type: 'string', default: '' },
-            inputBg: { type: 'string', default: '' },
-            inputBorder: { type: 'string', default: '' },
-            inputText: { type: 'string', default: '' },
-            theme: { type: 'string', default: 'elevated' },
-            inputSize: { type: 'string', default: 'md' },
-            radius: { type: 'string', default: '12px' },
-            autoResponderEnabled: { type: 'boolean', default: false },
-            autoResponderSubject: { type: 'string', default: 'We received your message' },
-            autoResponderMessage: { type: 'string', default: 'Hi {first_name},\n\nThank you for reaching out to us. We have received your submission and will get back to you shortly.\n\nBest regards,\n{site_title}' },
-            autoResponderFromName: { type: 'string', default: '' },
-            formLabel: { type: 'string', default: '' }
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var attributes = props.attributes;
             var setAttributes = props.setAttributes;
             var fields = safeParseJson(attributes.fieldsJson, []);
@@ -4104,7 +3478,7 @@
                     )
                 )
             );
-        },
+        }),
         save: function() { return null; }
     });
 
@@ -4145,30 +3519,7 @@
     ];
 
     registerBlockType('rawnaq/case-study-card', {
-        title: 'Case-Study Card',
-        icon: 'portfolio',
-        category: 'design',
-        parent: [ 'rawnaq/case-study-grid' ],
-        attributes: {
-            title: { type: 'string', default: 'Project' },
-            image: { type: 'string', default: '' },
-            galleryJson: { type: 'string', default: '[]' },
-            projectId: { type: 'string', default: '' },
-            projectSlug: { type: 'string', default: '' },
-            sector: { type: 'string', default: '' },
-            size: { type: 'string', default: '' },
-            budget: { type: 'string', default: '' },
-            year: { type: 'string', default: '' },
-            client: { type: 'string', default: '' },
-            services: { type: 'string', default: '' },
-            excerpt: { type: 'string', default: '' },
-            detail: { type: 'string', default: '' },
-            link: { type: 'string', default: '' },
-            featured: { type: 'boolean', default: false },
-            col: { type: 'number', default: 1 },
-            row: { type: 'number', default: 1 }
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var a = props.attributes;
             var setAttributes = props.setAttributes;
             var gallery = safeParseJson(a.galleryJson, []);
@@ -4294,41 +3645,12 @@
                     )
                 )
             );
-        },
+        }),
         save: function() { return null; }
     });
 
     registerBlockType('rawnaq/case-study-grid', {
-        title: 'Case-Study Grid (Rawnaq)',
-        icon: 'portfolio',
-        category: 'design',
-        attributes: {
-            source: { type: 'string', default: 'manual' },
-            projectsJson: { type: 'string', default: JSON.stringify(defaultCaseStudyProjects) },
-            queryNumber: { type: 'number', default: 12 },
-            queryOrderby: { type: 'string', default: 'date' },
-            queryOrder: { type: 'string', default: 'DESC' },
-            querySector: { type: 'string', default: '' },
-            layout: { type: 'string', default: 'bento' },
-            columns: { type: 'number', default: 3 },
-            cardStyle: { type: 'string', default: 'elevated' },
-            showFilter: { type: 'boolean', default: true },
-            filterYear: { type: 'boolean', default: true },
-            filterService: { type: 'boolean', default: true },
-            sort: { type: 'string', default: 'custom' },
-            hideBudget: { type: 'boolean', default: false },
-            hideClient: { type: 'boolean', default: false },
-            clickAction: { type: 'string', default: 'modal' },
-            discussTarget: { type: 'string', default: 'auto' },
-            initialVisible: { type: 'number', default: 0 },
-            loadChunk: { type: 'number', default: 6 },
-            accent: { type: 'string', default: '#0f766e' },
-            cardBg: { type: 'string', default: '#ffffff' },
-            cardBorder: { type: 'string', default: 'rgba(0,0,0,0.08)' },
-            textColor: { type: 'string', default: '' },
-            radius: { type: 'number', default: 18 }
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var attributes = props.attributes;
             var setAttributes = props.setAttributes;
             var clientId = props.clientId;
@@ -4593,7 +3915,7 @@
                         })
                 )
             );
-        },
+        }),
         save: function() {
             return el(InnerBlocks.Content);
         }
@@ -4609,20 +3931,7 @@
     };
 
     registerBlockType('rawnaq/material-calc', {
-        title: 'Material Quantity Calculator (Rawnaq)',
-        icon: 'calculator',
-        category: 'design',
-        attributes: {
-            calculators: { type: 'string', default: 'concrete,bricks,tiles,paint,rebar' },
-            unit: { type: 'string', default: 'metric' },
-            title: { type: 'string', default: 'Material quantity calculator' },
-            intro: { type: 'string', default: 'Quick estimates for concrete, bricks, tiles, paint and steel.' },
-            showCta: { type: 'boolean', default: false },
-            ctaText: { type: 'string', default: 'Get a quote for this project' },
-            ctaUrl: { type: 'string', default: '' },
-            accent: { type: 'string', default: '' }
-        },
-        edit: function(props) {
+        edit: withBlockProps(function(props) {
             var a = props.attributes;
             var set = props.setAttributes;
             var chosen = (a.calculators || '').split(',').filter(Boolean);
@@ -4678,7 +3987,7 @@
                     el('p', { className: 'rawnaq-mc-note' }, 'The calculator is interactive on the live page.')
                 )
             );
-        },
+        }),
         save: function() {
             return null;
         }

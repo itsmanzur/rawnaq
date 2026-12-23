@@ -1,0 +1,137 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 1,
+	"name": "rawnaq/bento-cell",
+	"title": "Bento Cell (Rawnaq)",
+	"category": "design",
+	"parent": [
+		"rawnaq/bento-grid"
+	],
+	"icon": "screenoptions",
+	"description": "One cell of a Bento Grid.",
+	"keywords": [
+		"bento",
+		"cell"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"cellType": {
+			"type": "string",
+			"default": "text"
+		},
+		"colSpan": {
+			"type": "number",
+			"default": 1
+		},
+		"rowSpan": {
+			"type": "number",
+			"default": 1
+		},
+		"colMd": {
+			"type": "number",
+			"default": 0
+		},
+		"rowMd": {
+			"type": "number",
+			"default": 0
+		},
+		"colSm": {
+			"type": "number",
+			"default": 0
+		},
+		"rowSm": {
+			"type": "number",
+			"default": 0
+		},
+		"orderDesk": {
+			"type": "number",
+			"default": 0
+		},
+		"orderMd": {
+			"type": "number",
+			"default": 0
+		},
+		"orderSm": {
+			"type": "number",
+			"default": 0
+		},
+		"align": {
+			"type": "string",
+			"default": ""
+		},
+		"tag": {
+			"type": "string",
+			"default": ""
+		},
+		"link": {
+			"type": "string",
+			"default": ""
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"tagBg": {
+			"type": "string",
+			"default": ""
+		},
+		"tagColor": {
+			"type": "string",
+			"default": ""
+		},
+		"postSource": {
+			"type": "string",
+			"default": "latest"
+		},
+		"postId": {
+			"type": "number",
+			"default": 0
+		},
+		"postOffset": {
+			"type": "number",
+			"default": 0
+		},
+		"postCategory": {
+			"type": "string",
+			"default": ""
+		},
+		"postDisplayMode": {
+			"type": "string",
+			"default": "cover"
+		},
+		"postShowImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"postShowBadge": {
+			"type": "boolean",
+			"default": true
+		},
+		"postShowDate": {
+			"type": "boolean",
+			"default": true
+		},
+		"postShowAuthor": {
+			"type": "boolean",
+			"default": false
+		},
+		"postExcerptLength": {
+			"type": "number",
+			"default": 14
+		},
+		"postReadMore": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-bento-grid",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-bento-grid"
+}

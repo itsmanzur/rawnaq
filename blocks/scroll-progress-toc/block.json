@@ -1,0 +1,132 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/scroll-progress-toc",
+	"title": "Scroll Progress + TOC (Rawnaq)",
+	"category": "design",
+	"icon": "list-view",
+	"description": "A reading progress bar and table of contents.",
+	"keywords": [
+		"toc",
+		"table of contents",
+		"progress",
+		"reading"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"progress": {
+			"type": "string",
+			"default": "both"
+		},
+		"barPosition": {
+			"type": "string",
+			"default": "top"
+		},
+		"progressTarget": {
+			"type": "string",
+			"default": "page"
+		},
+		"progressSelector": {
+			"type": "string",
+			"default": ""
+		},
+		"clickToTop": {
+			"type": "boolean",
+			"default": true
+		},
+		"tocPosition": {
+			"type": "string",
+			"default": "sticky"
+		},
+		"tocTitle": {
+			"type": "string",
+			"default": "Contents"
+		},
+		"tocCollapsible": {
+			"type": "boolean",
+			"default": true
+		},
+		"source": {
+			"type": "string",
+			"default": "auto"
+		},
+		"levels": {
+			"type": "string",
+			"default": "h2,h3"
+		},
+		"contentSelector": {
+			"type": "string",
+			"default": ""
+		},
+		"hideIfShort": {
+			"type": "boolean",
+			"default": true
+		},
+		"scrollOffset": {
+			"type": "number",
+			"default": 80
+		},
+		"smooth": {
+			"type": "boolean",
+			"default": true
+		},
+		"readingTime": {
+			"type": "boolean",
+			"default": true
+		},
+		"showPercent": {
+			"type": "boolean",
+			"default": true
+		},
+		"mobileCollapse": {
+			"type": "boolean",
+			"default": true
+		},
+		"manualJson": {
+			"type": "string",
+			"default": "[]"
+		},
+		"collapseSubs": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSearch": {
+			"type": "boolean",
+			"default": false
+		},
+		"urlHashSync": {
+			"type": "boolean",
+			"default": false
+		},
+		"sectionReadingTime": {
+			"type": "boolean",
+			"default": false
+		},
+		"dockAttach": {
+			"type": "boolean",
+			"default": false
+		},
+		"syncTimeline": {
+			"type": "string",
+			"default": ""
+		},
+		"ringSize": {
+			"type": "number",
+			"default": 56
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-scroll-progress-toc",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-scroll-progress-toc"
+}

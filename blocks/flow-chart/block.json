@@ -1,0 +1,139 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/flow-chart",
+	"title": "Flow Chart (Rawnaq)",
+	"category": "design",
+	"icon": "networking",
+	"description": "An org chart or flow chart with connected nodes.",
+	"keywords": [
+		"flow",
+		"chart",
+		"org chart",
+		"tree"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"mode": {
+			"type": "string",
+			"default": "org"
+		},
+		"connector": {
+			"type": "string",
+			"default": "curved"
+		},
+		"direction": {
+			"type": "string",
+			"default": "tb"
+		},
+		"shape": {
+			"type": "string",
+			"default": "rect"
+		},
+		"avatarShape": {
+			"type": "string",
+			"default": "rounded"
+		},
+		"avatarSize": {
+			"type": "number",
+			"default": 30
+		},
+		"avatarGap": {
+			"type": "number",
+			"default": 8
+		},
+		"avatarBg": {
+			"type": "string",
+			"default": "#FEF3C7"
+		},
+		"avatarIconColor": {
+			"type": "string",
+			"default": "#92400E"
+		},
+		"avatarIconSize": {
+			"type": "number",
+			"default": 14
+		},
+		"avatarBorderColor": {
+			"type": "string",
+			"default": ""
+		},
+		"avatarBorderWidth": {
+			"type": "number",
+			"default": 0
+		},
+		"avatarObjectFit": {
+			"type": "string",
+			"default": "cover"
+		},
+		"avatarShadow": {
+			"type": "boolean",
+			"default": false
+		},
+		"showExport": {
+			"type": "boolean",
+			"default": true
+		},
+		"enableZoom": {
+			"type": "boolean",
+			"default": true
+		},
+		"accentColor": {
+			"type": "string",
+			"default": "#FBBF24"
+		},
+		"rootColorFrom": {
+			"type": "string",
+			"default": "#4338CA"
+		},
+		"rootColorTo": {
+			"type": "string",
+			"default": "#7C3AED"
+		},
+		"lineColor": {
+			"type": "string",
+			"default": "#E6E2F0"
+		},
+		"nodeBg": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"nodeRadius": {
+			"type": "number",
+			"default": 14
+		},
+		"dataSource": {
+			"type": "string",
+			"default": "manual"
+		},
+		"usersRole": {
+			"type": "string",
+			"default": ""
+		},
+		"usersNumber": {
+			"type": "number",
+			"default": 20
+		},
+		"nodesJson": {
+			"type": "string",
+			"default": "[{\"id\":\"ceo\",\"parent\":\"\",\"title\":\"Founder / CEO\",\"role\":\"Leadership\",\"icon\":\"★\",\"image\":\"\",\"detail\":\"Leads the company.\",\"link\":\"\",\"decision\":false,\"x\":40,\"y\":5},{\"id\":\"eng\",\"parent\":\"ceo\",\"title\":\"Engineering\",\"role\":\"Product\",\"icon\":\"⚙\",\"image\":\"\",\"detail\":\"Engineering roadmap.\",\"link\":\"\",\"decision\":false,\"x\":15,\"y\":40},{\"id\":\"ops\",\"parent\":\"ceo\",\"title\":\"Operations\",\"role\":\"Delivery\",\"icon\":\"◆\",\"image\":\"\",\"detail\":\"Project delivery.\",\"link\":\"\",\"decision\":false,\"x\":40,\"y\":40},{\"id\":\"e1\",\"parent\":\"eng\",\"title\":\"Frontend\",\"role\":\"Team\",\"icon\":\"▪\",\"image\":\"\",\"detail\":\"UI work.\",\"link\":\"\",\"decision\":false,\"x\":5,\"y\":75}]"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-flow-chart",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-flow-chart"
+}

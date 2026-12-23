@@ -291,16 +291,16 @@ class Rawnaq_ET_Floating_Dock extends ET_Builder_Module {
 	}
 
 	/** A prop, or the field default when Divi did not pass it at all. */
-	private function prop( $key, $default = '' ) {
+	private function dock_prop( $key, $default = '' ) {
 		return isset( $this->props[ $key ] ) ? $this->props[ $key ] : $default;
 	}
 
 	public function render( $attrs, $content = null, $render_slug = '' ) {
 		$visible = rawnaq_dock_is_visible( [
-			'mode'             => $this->prop( 'vis_mode', 'all' ),
-			'ids'              => $this->prop( 'vis_ids' ),
-			'include_front'    => 'on' === $this->prop( 'vis_include_front', 'off' ),
-			'include_products' => 'on' === $this->prop( 'vis_include_products', 'off' ),
+			'mode'             => $this->dock_prop( 'vis_mode', 'all' ),
+			'ids'              => $this->dock_prop( 'vis_ids' ),
+			'include_front'    => 'on' === $this->dock_prop( 'vis_include_front', 'off' ),
+			'include_products' => 'on' === $this->dock_prop( 'vis_include_products', 'off' ),
 		] );
 		if ( ! $visible ) {
 			return '';
@@ -310,66 +310,66 @@ class Rawnaq_ET_Floating_Dock extends ET_Builder_Module {
 		wp_enqueue_style( 'dashicons' );
 		wp_enqueue_script( 'rawnaq-floating-dock' );
 
-		$is_wa_mode   = 'on' === $this->prop( 'whatsapp_mode', 'off' );
-		$track_clicks = 'off' !== $this->prop( 'track_clicks', 'on' );
-		$item_size    = absint( $this->prop( 'item_size', 48 ) );
+		$is_wa_mode   = 'on' === $this->dock_prop( 'whatsapp_mode', 'off' );
+		$track_clicks = 'off' !== $this->dock_prop( 'track_clicks', 'on' );
+		$item_size    = absint( $this->dock_prop( 'item_size', 48 ) );
 
-		$position = $this->prop( 'dock_position', 'bottom' );
+		$position = $this->dock_prop( 'dock_position', 'bottom' );
 		if ( $is_wa_mode ) {
 			wp_enqueue_script( 'rawnaq-qrcode' );
 			// Docks saved before this field existed keep following the screen position.
-			$position = $this->prop( 'position_wa' )
-				? $this->prop( 'position_wa' )
+			$position = $this->dock_prop( 'position_wa' )
+				? $this->dock_prop( 'position_wa' )
 				: ( 'left' === $position ? 'left' : 'right' );
 		}
 
 		$cfg = [
 			'whatsapp'     => $is_wa_mode,
 			'position'     => $position,
-			'hide_mobile'  => 'on' === $this->prop( 'hide_mobile', 'off' ),
-			'hide_desktop' => 'on' === $this->prop( 'hide_desktop', 'off' ),
-			'magnify'      => 'on' === $this->prop( 'enable_magnify', 'on' ),
-			'max_scale'    => floatval( $this->prop( 'max_scale', 1.6 ) ),
+			'hide_mobile'  => 'on' === $this->dock_prop( 'hide_mobile', 'off' ),
+			'hide_desktop' => 'on' === $this->dock_prop( 'hide_desktop', 'off' ),
+			'magnify'      => 'on' === $this->dock_prop( 'enable_magnify', 'on' ),
+			'max_scale'    => floatval( $this->dock_prop( 'max_scale', 1.6 ) ),
 			'item_size'    => $item_size,
 			'track_clicks' => $track_clicks,
-			'autohide'     => 'on' === $this->prop( 'autohide', 'off' ),
+			'autohide'     => 'on' === $this->dock_prop( 'autohide', 'off' ),
 			'sizes'        => [
-				'--dock-blur'        => intval( $this->prop( 'dock_blur', 16 ) ),
-				'--dock-radius'      => intval( $this->prop( 'dock_radius', 24 ) ),
+				'--dock-blur'        => intval( $this->dock_prop( 'dock_blur', 16 ) ),
+				'--dock-radius'      => intval( $this->dock_prop( 'dock_radius', 24 ) ),
 				'--dock-item-size'   => $item_size,
 				'--dock-offset'      => 20,
-				'--dock-safe-offset' => intval( $this->prop( 'safe_offset', 0 ) ),
+				'--dock-safe-offset' => intval( $this->dock_prop( 'safe_offset', 0 ) ),
 			],
 			'colors'       => [
-				'--dock-bg'     => [ $this->prop( 'dock_bg' ), 'rgba(255, 255, 255, 0.55)' ],
-				'--dock-border' => [ $this->prop( 'dock_border' ), 'rgba(255, 255, 255, 0.5)' ],
+				'--dock-bg'     => [ $this->dock_prop( 'dock_bg' ), 'rgba(255, 255, 255, 0.55)' ],
+				'--dock-border' => [ $this->dock_prop( 'dock_border' ), 'rgba(255, 255, 255, 0.5)' ],
 			],
 		];
 
 		if ( $is_wa_mode ) {
 			$cfg['wa'] = rawnaq_dock_wa_config( [
-				'primaryChannel'   => $this->prop( 'primary_channel', 'whatsapp' ),
-				'agents'           => rawnaq_dock_decode_json( $this->prop( 'wa_agents_json', '[]' ) ),
-				'defaultCountry'   => $this->prop( 'default_country' ),
-				'defaultMsg'       => $this->prop( 'default_msg', self::DEFAULT_MESSAGE ),
-				'secCall'          => $this->prop( 'sec_call' ),
-				'secMessenger'     => $this->prop( 'sec_messenger' ),
-				'secEmail'         => $this->prop( 'sec_email' ),
-				'secTelegram'      => $this->prop( 'sec_telegram' ),
-				'timezone'         => $this->prop( 'timezone' ),
-				'schedule'         => $this->prop( 'schedule_json' ),
-				'offHoursBehavior' => $this->prop( 'off_hours_behavior', 'offline_badge' ),
-				'offHoursRedirect' => $this->prop( 'off_hours_redirect_url' ),
-				'offHoursEmail'    => $this->prop( 'off_hours_email' ),
-				'offHoursFormNote' => $this->prop( 'off_hours_form_note', self::DEFAULT_FORM_NOTE ),
-				'desktopAction'    => $this->prop( 'desktop_action', 'choice' ),
-				'triggerDelay'     => $this->prop( 'trigger_delay', 0 ),
-				'triggerScroll'    => $this->prop( 'trigger_scroll', 0 ),
-				'greetingText'     => $this->prop( 'greeting_text', self::DEFAULT_GREETING ),
+				'primaryChannel'   => $this->dock_prop( 'primary_channel', 'whatsapp' ),
+				'agents'           => rawnaq_dock_decode_json( $this->dock_prop( 'wa_agents_json', '[]' ) ),
+				'defaultCountry'   => $this->dock_prop( 'default_country' ),
+				'defaultMsg'       => $this->dock_prop( 'default_msg', self::DEFAULT_MESSAGE ),
+				'secCall'          => $this->dock_prop( 'sec_call' ),
+				'secMessenger'     => $this->dock_prop( 'sec_messenger' ),
+				'secEmail'         => $this->dock_prop( 'sec_email' ),
+				'secTelegram'      => $this->dock_prop( 'sec_telegram' ),
+				'timezone'         => $this->dock_prop( 'timezone' ),
+				'schedule'         => $this->dock_prop( 'schedule_json' ),
+				'offHoursBehavior' => $this->dock_prop( 'off_hours_behavior', 'offline_badge' ),
+				'offHoursRedirect' => $this->dock_prop( 'off_hours_redirect_url' ),
+				'offHoursEmail'    => $this->dock_prop( 'off_hours_email' ),
+				'offHoursFormNote' => $this->dock_prop( 'off_hours_form_note', self::DEFAULT_FORM_NOTE ),
+				'desktopAction'    => $this->dock_prop( 'desktop_action', 'choice' ),
+				'triggerDelay'     => $this->dock_prop( 'trigger_delay', 0 ),
+				'triggerScroll'    => $this->dock_prop( 'trigger_scroll', 0 ),
+				'greetingText'     => $this->dock_prop( 'greeting_text', self::DEFAULT_GREETING ),
 				'trackClicks'      => $track_clicks,
 			] );
 		} else {
-			$cfg['items'] = rawnaq_dock_normalize_items( rawnaq_dock_decode_json( $this->prop( 'items_json' ) ), 'divi' );
+			$cfg['items'] = rawnaq_dock_normalize_items( rawnaq_dock_decode_json( $this->dock_prop( 'items_json' ) ), 'divi' );
 		}
 
 		return rawnaq_dock_markup( $cfg );

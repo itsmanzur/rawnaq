@@ -1,0 +1,211 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/smart-form",
+	"title": "Smart Form (Rawnaq)",
+	"category": "design",
+	"icon": "email-alt",
+	"description": "A contact or quote form that sends by email and WhatsApp.",
+	"keywords": [
+		"form",
+		"contact",
+		"quote",
+		"whatsapp"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"fieldsJson": {
+			"type": "string",
+			"default": "[{\"id\":\"name\",\"type\":\"text\",\"label\":\"Name\",\"placeholder\":\"\",\"required\":true,\"options\":\"\",\"width\":\"50\",\"step\":1},{\"id\":\"email\",\"type\":\"email\",\"label\":\"Email\",\"placeholder\":\"\",\"required\":true,\"options\":\"\",\"width\":\"50\",\"step\":1},{\"id\":\"phone\",\"type\":\"phone\",\"label\":\"Phone\",\"placeholder\":\"\",\"required\":false,\"options\":\"\",\"width\":\"100\",\"step\":1},{\"id\":\"message\",\"type\":\"textarea\",\"label\":\"Message\",\"placeholder\":\"\",\"required\":true,\"options\":\"\",\"width\":\"100\",\"step\":1}]"
+		},
+		"deliveryEmail": {
+			"type": "boolean",
+			"default": true
+		},
+		"deliveryWhatsapp": {
+			"type": "boolean",
+			"default": true
+		},
+		"emailTo": {
+			"type": "string",
+			"default": ""
+		},
+		"emailSubject": {
+			"type": "string",
+			"default": "New website inquiry"
+		},
+		"waNumber": {
+			"type": "string",
+			"default": ""
+		},
+		"waTemplate": {
+			"type": "string",
+			"default": "New inquiry:\nName: {name}\nPhone: {phone}\nEmail: {email}\nMessage: {message}\nPage: {pageTitle}\nURL: {url}"
+		},
+		"afterSubmit": {
+			"type": "string",
+			"default": "message"
+		},
+		"redirectUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"submitLabel": {
+			"type": "string",
+			"default": "Send message"
+		},
+		"successMessage": {
+			"type": "string",
+			"default": "Message sent successfully."
+		},
+		"errorMessage": {
+			"type": "string",
+			"default": "Please fill in the required fields correctly."
+		},
+		"consentEnabled": {
+			"type": "boolean",
+			"default": false
+		},
+		"consentText": {
+			"type": "string",
+			"default": "I agree to the processing of my data."
+		},
+		"logSubmissions": {
+			"type": "boolean",
+			"default": true
+		},
+		"recaptchaEnabled": {
+			"type": "boolean",
+			"default": false
+		},
+		"webhookEnabled": {
+			"type": "boolean",
+			"default": false
+		},
+		"webhookUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"emailHtml": {
+			"type": "boolean",
+			"default": true
+		},
+		"crmProvider": {
+			"type": "string",
+			"default": "none"
+		},
+		"crmAudience": {
+			"type": "string",
+			"default": ""
+		},
+		"mailchimpStatus": {
+			"type": "string",
+			"default": "pending"
+		},
+		"buttonFullWidth": {
+			"type": "boolean",
+			"default": false
+		},
+		"celebrationEffect": {
+			"type": "boolean",
+			"default": false
+		},
+		"urlPrefill": {
+			"type": "boolean",
+			"default": false
+		},
+		"estimator": {
+			"type": "boolean",
+			"default": false
+		},
+		"estimatorLabel": {
+			"type": "string",
+			"default": "Estimated total"
+		},
+		"estimatorCurrency": {
+			"type": "string",
+			"default": "$"
+		},
+		"accent": {
+			"type": "string",
+			"default": "#fbbf24"
+		},
+		"accentDeep": {
+			"type": "string",
+			"default": "#0f766e"
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "#92400e"
+		},
+		"labelColor": {
+			"type": "string",
+			"default": ""
+		},
+		"inputBg": {
+			"type": "string",
+			"default": ""
+		},
+		"inputBorder": {
+			"type": "string",
+			"default": ""
+		},
+		"inputText": {
+			"type": "string",
+			"default": ""
+		},
+		"theme": {
+			"type": "string",
+			"default": "elevated"
+		},
+		"inputSize": {
+			"type": "string",
+			"default": "md"
+		},
+		"radius": {
+			"type": "string",
+			"default": "12px"
+		},
+		"autoResponderEnabled": {
+			"type": "boolean",
+			"default": false
+		},
+		"autoResponderSubject": {
+			"type": "string",
+			"default": "We received your message"
+		},
+		"autoResponderMessage": {
+			"type": "string",
+			"default": ""
+		},
+		"autoResponderFromName": {
+			"type": "string",
+			"default": ""
+		},
+		"formLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"preset": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-smart-form",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-smart-form"
+}

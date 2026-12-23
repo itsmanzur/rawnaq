@@ -73,6 +73,11 @@
     justify-content: flex-start;
 }
 
+/* Top-aligned text clears the icon and badge, which sit in the top corners. */
+.rawnaq-tilt-card.align-top:has(.rawnaq-tilt-icon, .rawnaq-tilt-badge) .rawnaq-tilt-content {
+    padding-top: 40px;
+}
+
 .rawnaq-tilt-card.align-center {
     justify-content: center;
 }
@@ -296,6 +301,21 @@ img.rawnaq-tilt-image,
 .rawnaq-tilt-card.flip-hover:focus-within .rawnaq-tilt-flip,
 .rawnaq-tilt-card.is-flipped .rawnaq-tilt-flip {
     transform: rotateY(180deg);
+}
+
+/* Browsers still hit-test the hidden face of a turned card: only the face
+   that is showing may take clicks, or it blocks the other side's links. */
+.rawnaq-tilt-card.is-flip .rawnaq-tilt-back,
+.rawnaq-tilt-card.is-flipped .rawnaq-tilt-front,
+.rawnaq-tilt-card.flip-hover:hover .rawnaq-tilt-front,
+.rawnaq-tilt-card.flip-hover:focus-within .rawnaq-tilt-front {
+    pointer-events: none;
+}
+
+.rawnaq-tilt-card.is-flipped .rawnaq-tilt-back,
+.rawnaq-tilt-card.flip-hover:hover .rawnaq-tilt-back,
+.rawnaq-tilt-card.flip-hover:focus-within .rawnaq-tilt-back {
+    pointer-events: auto;
 }
 
 .rawnaq-tilt-face,

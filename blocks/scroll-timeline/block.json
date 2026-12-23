@@ -1,0 +1,199 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/scroll-timeline",
+	"title": "Scroll Sync Timeline (Rawnaq)",
+	"category": "design",
+	"icon": "backup",
+	"description": "A timeline that fills in as the visitor scrolls.",
+	"keywords": [
+		"timeline",
+		"history",
+		"steps",
+		"process"
+	],
+	"textdomain": "rawnaq",
+	"attributes": {
+		"stepsJson": {
+			"type": "string",
+			"default": "[{\"meta\":\"Phase 1\",\"title\":\"Ideation & Sketching\",\"desc\":\"Gather initial ideas and draft blueprints.\",\"icon\":\"\",\"imageUrl\":\"\",\"imageId\":0,\"video\":\"\",\"ctaText\":\"\",\"ctaLink\":\"\"},{\"meta\":\"Phase 2\",\"title\":\"Prototype Review\",\"desc\":\"Interactive mockups and client reviews.\",\"icon\":\"\",\"imageUrl\":\"\",\"imageId\":0,\"video\":\"\",\"ctaText\":\"\",\"ctaLink\":\"\"},{\"meta\":\"Phase 3\",\"title\":\"Development & Coding\",\"desc\":\"Build, test, and deploy clean code.\",\"icon\":\"\",\"imageUrl\":\"\",\"imageId\":0,\"video\":\"\",\"ctaText\":\"\",\"ctaLink\":\"\"}]"
+		},
+		"layout": {
+			"type": "string",
+			"default": "alternating"
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"default": true
+		},
+		"timelineName": {
+			"type": "string",
+			"default": ""
+		},
+		"syncSpeed": {
+			"type": "string",
+			"default": "normal"
+		},
+		"mobileLayout": {
+			"type": "string",
+			"default": "vertical"
+		},
+		"source": {
+			"type": "string",
+			"default": "manual"
+		},
+		"postType": {
+			"type": "string",
+			"default": "post"
+		},
+		"postsPerPage": {
+			"type": "number",
+			"default": 6
+		},
+		"orderby": {
+			"type": "string",
+			"default": "date"
+		},
+		"order": {
+			"type": "string",
+			"default": "DESC"
+		},
+		"taxonomy": {
+			"type": "string",
+			"default": ""
+		},
+		"terms": {
+			"type": "string",
+			"default": ""
+		},
+		"includeIds": {
+			"type": "string",
+			"default": ""
+		},
+		"excludeIds": {
+			"type": "string",
+			"default": ""
+		},
+		"lineBg": {
+			"type": "string",
+			"default": "#e2e8f0"
+		},
+		"lineActive": {
+			"type": "string",
+			"default": "#6366f1"
+		},
+		"lineWidth": {
+			"type": "number",
+			"default": 4
+		},
+		"bulletBorder": {
+			"type": "string",
+			"default": "#cbd5e1"
+		},
+		"bulletActive": {
+			"type": "string",
+			"default": "#6366f1"
+		},
+		"cardBg": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"metaColor": {
+			"type": "string",
+			"default": "#6366f1"
+		},
+		"titleColor": {
+			"type": "string",
+			"default": "#1a1a1a"
+		},
+		"descColor": {
+			"type": "string",
+			"default": "#666666"
+		},
+		"ctaColor": {
+			"type": "string",
+			"default": "#6366f1"
+		},
+		"cardRadius": {
+			"type": "number",
+			"default": 16
+		},
+		"bulletSize": {
+			"type": "number",
+			"default": 28
+		},
+		"itemGap": {
+			"type": "number",
+			"default": 20
+		},
+		"initialVisible": {
+			"type": "number",
+			"default": 0
+		},
+		"loadChunk": {
+			"type": "number",
+			"default": 3
+		},
+		"loadMoreText": {
+			"type": "string",
+			"default": "Load more"
+		},
+		"skin": {
+			"type": "string",
+			"default": "classic"
+		},
+		"nodeStyle": {
+			"type": "string",
+			"default": "number"
+		},
+		"lineStyle": {
+			"type": "string",
+			"default": "solid"
+		},
+		"lineGradientTo": {
+			"type": "string",
+			"default": "#f59e0b"
+		},
+		"glowColor": {
+			"type": "string",
+			"default": "rgba(99, 102, 241, 0.45)"
+		},
+		"glassBlur": {
+			"type": "number",
+			"default": 16
+		},
+		"glassBorder": {
+			"type": "string",
+			"default": "rgba(255, 255, 255, 0.45)"
+		},
+		"activeNodeGlow": {
+			"type": "boolean",
+			"default": true
+		},
+		"cardHoverTilt": {
+			"type": "boolean",
+			"default": true
+		},
+		"agencyPreset": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rawnaq-gutenberg-editor",
+	"editorStyle": [
+		"rawnaq-scroll-timeline",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-scroll-timeline"
+}

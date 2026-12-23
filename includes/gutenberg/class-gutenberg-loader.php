@@ -12,32 +12,98 @@ class Rawnaq_Gutenberg_Loader {
 
         add_action( 'init', [ $this, 'register_blocks' ] );
         add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_editor_assets' ] );
+        add_action( 'enqueue_block_assets', [ $this, 'enqueue_canvas_assets' ] );
     }
 
+    /**
+     * Blocks: folder under blocks/ => module slug and render method.
+     * Attributes, supports and assets live in each folder's block.json.
+     *
+     * @var array<string, array{0: string, 1: string}>
+     */
+    private $blocks = [
+        'hub-diagram'         => [ 'hub-diagram', 'render_hub_diagram_block' ],
+        'tilt-card'           => [ 'tilt-card', 'render_tilt_card_block' ],
+        'scroll-timeline'     => [ 'scroll-timeline', 'render_scroll_timeline_block' ],
+        'floating-dock'       => [ 'floating-dock', 'render_floating_dock_block' ],
+        'flow-chart'          => [ 'flow-chart', 'render_flow_chart_block' ],
+        'material-calc'       => [ 'material-calc', 'render_material_calc_block' ],
+        'scroll-progress-toc' => [ 'scroll-progress-toc', 'render_scroll_progress_toc_block' ],
+        'bento-cell'          => [ 'bento-grid', '' ],
+        'bento-grid'          => [ 'bento-grid', 'render_bento_grid_block' ],
+        'scroll-story'        => [ 'scroll-story', 'render_scroll_story_block' ],
+        'smart-form'          => [ 'smart-form', 'render_smart_form_block' ],
+        'case-study-card'     => [ 'case-study-grid', '' ],
+        'case-study-grid'     => [ 'case-study-grid', 'render_case_study_grid_block' ],
+    ];
+
     public function register_blocks() {
-        // Register editor scripts bundle
-        // Register shared assets early so editor_script deps resolve.
+        // Register shared assets early so the block.json style handles resolve.
         if ( class_exists( 'Rawnaq_Elements' ) ) {
             Rawnaq_Elements::get_instance()->register_shared_assets();
         }
 
+        $this->register_editor_assets();
+
+        add_filter( 'block_type_metadata', [ $this, 'translate_metadata_defaults' ] );
+        foreach ( $this->blocks as $folder => $block ) {
+            if ( ! rawnaq_is_module_enabled( $block[0] ) ) {
+                continue;
+            }
+            $args = [];
+            if ( $block[1] ) {
+                $method = $block[1];
+                // These two already put the wrapper class on their own root.
+                $args['render_callback'] = in_array( $folder, [ 'material-calc', 'scroll-progress-toc' ], true )
+                    ? [ $this, $method ]
+                    : function ( $attributes, $content = '', $instance = null ) use ( $method ) {
+                        return $this->with_wrapper( $this->$method( $attributes, $content, $instance ) );
+                    };
+            }
+            register_block_type( RAWNAQ_PATH . 'blocks/' . $folder, $args );
+        }
+        remove_filter( 'block_type_metadata', [ $this, 'translate_metadata_defaults' ] );
+    }
+
+    /**
+     * Editor scripts and styles named in the block.json files.
+     */
+    private function register_editor_assets() {
+        $wp_deps = [ 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-data', 'wp-i18n' ];
+
+        wp_register_script( 'rawnaq-block-lib', rawnaq_asset_url( 'js/block-lib.js' ), $wp_deps, RAWNAQ_VERSION, true );
+        wp_register_style( 'rawnaq-block-lib', rawnaq_asset_url( 'css/block-lib.css' ), [ 'wp-components' ], RAWNAQ_VERSION );
+        wp_register_style( 'rawnaq-blocks-editor', rawnaq_asset_url( 'css/blocks-editor.css' ), [], RAWNAQ_VERSION );
+
         wp_register_script(
-            'rawnaq-gutenberg-editor',
-            rawnaq_asset_url( 'js/gutenberg-editor.js' ),
-            [
-                'wp-blocks',
-                'wp-element',
-                'wp-components',
-                'wp-block-editor',
-                'wp-data',
-                'rawnaq-hub-diagram',
-                'rawnaq-flow-chart',
-                'rawnaq-scroll-progress-toc',
-                'rawnaq-bento-grid',
-            ],
+            'rawnaq-block-tilt-card',
+            rawnaq_asset_url( 'js/block-tilt-card.js' ),
+            [ 'rawnaq-block-lib' ],
             RAWNAQ_VERSION,
             true
         );
+
+        // Blocks that still use the shared editor bundle until their own step.
+        wp_register_script(
+            'rawnaq-gutenberg-editor',
+            rawnaq_asset_url( 'js/gutenberg-editor.js' ),
+            array_merge(
+                $wp_deps,
+                [
+                    'rawnaq-block-lib',
+                    'rawnaq-hub-diagram',
+                    'rawnaq-flow-chart',
+                    'rawnaq-scroll-progress-toc',
+                    'rawnaq-bento-grid',
+                ]
+            ),
+            RAWNAQ_VERSION,
+            true
+        );
+
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card' ] as $handle ) {
+            wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
+        }
 
         if ( function_exists( 'rawnaq_bento_preset_for_gutenberg' ) ) {
             $bento_presets = [];
@@ -60,567 +126,111 @@ class Rawnaq_Gutenberg_Loader {
             }
             wp_localize_script( 'rawnaq-gutenberg-editor', 'rawnaqTimelinePresets', $tl_presets );
         }
+    }
 
-        // 1. Hub Diagram Block
-        if ( rawnaq_is_module_enabled( 'hub-diagram' ) ) {
-            register_block_type( 'rawnaq/hub-diagram', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-hub-diagram',
-                'style'           => 'rawnaq-hub-diagram',
-                'render_callback' => [ $this, 'render_hub_diagram_block' ],
-                'attributes'      => [
-                    'centerTitle'     => [ 'type' => 'string', 'default' => 'STUDY 2D & 3D' ],
-                    'centerSubtitle'  => [ 'type' => 'string', 'default' => "REVIEW WITH\nCLIENT" ],
-                    'centerIcon'      => [ 'type' => 'string', 'default' => '' ],
-                    'lineColor'       => [ 'type' => 'string', 'default' => '#c2c2c2' ],
-                    'seg1Color'       => [ 'type' => 'string', 'default' => '#E8793A' ],
-                    'seg2Color'       => [ 'type' => 'string', 'default' => '#D4A92A' ],
-                    'seg3Color'       => [ 'type' => 'string', 'default' => '#26B8B8' ],
-                    'cardShape'       => [ 'type' => 'string', 'default' => 'rect' ],
-                    'lineStyle'       => [ 'type' => 'string', 'default' => 'solid' ],
-                    'lineCurve'       => [ 'type' => 'string', 'default' => 'orthogonal' ],
-                    'glowLines'       => [ 'type' => 'string', 'default' => 'no' ],
-                    'pulseEffect'     => [ 'type' => 'string', 'default' => 'yes' ],
-                    'showStepNumbers' => [ 'type' => 'boolean', 'default' => false ],
-                    'centerStyle'     => [ 'type' => 'string', 'default' => 'conic' ],
-                    'layoutFlow'      => [ 'type' => 'string', 'default' => 'horizontal' ],
-                    'showExport'      => [ 'type' => 'boolean', 'default' => true ],
-                    'importJson'     => [ 'type' => 'string', 'default' => '' ],
-                    'height'         => [ 'type' => 'number', 'default' => 540 ],
-                    'topNodesJson'   => [ 'type' => 'string', 'default' => '[{"label":"Design","color":"#E8793A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-art","link":"","target":"_self"},{"label":"P&ID","color":"#D4A92A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-editor-justify","link":"","target":"_self"},{"label":"Sketch","color":"#26B8B8","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-welcome-write-blog","link":"","target":"_self"},{"label":"Specification","color":"#E8793A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-clipboard","link":"","target":"_self"}]' ],
-                    'botNodesJson'   => [ 'type' => 'string', 'default' => '[{"label":"MTO/BOQ","color":"#E8793A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-list-view","link":"","target":"_self"},{"label":"3D CAD Model","color":"#D4A92A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-format-image","link":"","target":"_self"},{"label":"Drawings","color":"#26B8B8","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-portfolio","link":"","target":"_self"},{"label":"Pipe Isometric","color":"#E8793A","cardBg":"#ffffff","cardColor":"#1a1a1a","icon":"dashicons-chart-area","link":"","target":"_self"}]' ],
-                ]
-            ] );
-        }
+    /**
+     * Defaults that block.json cannot hold: translated strings and the sample projects.
+     *
+     * @param array $metadata Block metadata read from block.json.
+     * @return array
+     */
+    public function translate_metadata_defaults( $metadata ) {
+        $name     = $metadata['name'] ?? '';
+        $defaults = [];
 
-        // 2. 3D Tilt Card Block
-        if ( rawnaq_is_module_enabled( 'tilt-card' ) ) {
-            register_block_type( 'rawnaq/tilt-card', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-tilt-card',
-                'style'           => 'rawnaq-tilt-card',
-                'render_callback' => [ $this, 'render_tilt_card_block' ],
-                'attributes'      => [
-                    'title'       => [ 'type' => 'string', 'default' => 'Creative Service' ],
-                    'desc'        => [ 'type' => 'string', 'default' => 'We design premium, high-speed interfaces tailored to stand out.' ],
-                    'icon'        => [ 'type' => 'string', 'default' => 'dashicons-star-filled' ],
-                    'imageUrl'    => [ 'type' => 'string', 'default' => '' ],
-                    'imageId'     => [ 'type' => 'number', 'default' => 0 ],
-                    'imageAlt'    => [ 'type' => 'string', 'default' => '' ],
-                    'badge'       => [ 'type' => 'string', 'default' => '' ],
-                    'ctaText'     => [ 'type' => 'string', 'default' => 'Learn more' ],
-                    'ctaLink'     => [ 'type' => 'string', 'default' => '' ],
-                    'link'        => [ 'type' => 'string', 'default' => '' ],
-                    'target'      => [ 'type' => 'string', 'default' => '_self' ],
-                    'maxTilt'     => [ 'type' => 'number', 'default' => 15 ],
-                    'contentAlign'=> [ 'type' => 'string', 'default' => 'bottom' ],
-                    'overlay'     => [ 'type' => 'number', 'default' => 0.7 ],
-                    'glare'       => [ 'type' => 'number', 'default' => 0.45 ],
-                    'hoverScale'  => [ 'type' => 'number', 'default' => 1.03 ],
-                    'radius'       => [ 'type' => 'number', 'default' => 20 ],
-                    'height'       => [ 'type' => 'number', 'default' => 380 ],
-                    'cardBg'       => [ 'type' => 'string', 'default' => '#ffffff' ],
-                    'badgeBg'      => [ 'type' => 'string', 'default' => '#6366f1' ],
-                    'badgeColor'   => [ 'type' => 'string', 'default' => '#ffffff' ],
-                    'titleColor'   => [ 'type' => 'string', 'default' => '' ],
-                    'descColor'    => [ 'type' => 'string', 'default' => '' ],
-                    'iconColor'    => [ 'type' => 'string', 'default' => '' ],
-                    'btnBg'        => [ 'type' => 'string', 'default' => '#6366f1' ],
-                    'btnColor'     => [ 'type' => 'string', 'default' => '#ffffff' ],
-                    'enableFlip'   => [ 'type' => 'boolean', 'default' => false ],
-                    'flipTrigger'  => [ 'type' => 'string', 'default' => 'hover' ],
-                    'enableSpotlight' => [ 'type' => 'boolean', 'default' => true ],
-                    'enableHolo'      => [ 'type' => 'boolean', 'default' => false ],
-                    'enableGyro'      => [ 'type' => 'boolean', 'default' => true ],
-                    'backTitle'    => [ 'type' => 'string', 'default' => 'Why choose us' ],
-                    'backDesc'     => [ 'type' => 'string', 'default' => 'Add the extra detail or a persuasive reason on the reverse side.' ],
-                    'backCtaText'  => [ 'type' => 'string', 'default' => 'Get started' ],
-                    'backCtaLink'  => [ 'type' => 'string', 'default' => '' ],
-                    'backBg'       => [ 'type' => 'string', 'default' => '#4338ca' ],
-                    'backColor'    => [ 'type' => 'string', 'default' => '#ffffff' ],
-                ]
-            ] );
-        }
-
-        // 3. Scroll Timeline Block
-        if ( rawnaq_is_module_enabled( 'scroll-timeline' ) ) {
-            register_block_type( 'rawnaq/scroll-timeline', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-scroll-timeline',
-                'style'           => 'rawnaq-scroll-timeline',
-                'render_callback' => [ $this, 'render_scroll_timeline_block' ],
-                'attributes'      => [
-                    'stepsJson'   => [
-                        'type'    => 'string',
-                        'default' => '[{"meta":"Phase 1","title":"Ideation & Sketching","desc":"Gather initial ideas and draft blueprints.","icon":"","imageUrl":"","imageId":0,"video":"","ctaText":"","ctaLink":""},{"meta":"Phase 2","title":"Prototype Review","desc":"Interactive mockups and client reviews.","icon":"","imageUrl":"","imageId":0,"video":"","ctaText":"","ctaLink":""},{"meta":"Phase 3","title":"Development & Coding","desc":"Build, test, and deploy clean code.","icon":"","imageUrl":"","imageId":0,"video":"","ctaText":"","ctaLink":""}]',
-                    ],
-                    'layout'          => [ 'type' => 'string', 'default' => 'alternating' ],
-                    'showNumbers'     => [ 'type' => 'boolean', 'default' => true ],
-                    'timelineName'    => [ 'type' => 'string', 'default' => '' ],
-                    'syncSpeed'       => [ 'type' => 'string', 'default' => 'normal' ],
-                    'mobileLayout'    => [ 'type' => 'string', 'default' => 'vertical' ],
-                    'source'          => [ 'type' => 'string', 'default' => 'manual' ],
-                    'postType'        => [ 'type' => 'string', 'default' => 'post' ],
-                    'postsPerPage'    => [ 'type' => 'number', 'default' => 6 ],
-                    'orderby'         => [ 'type' => 'string', 'default' => 'date' ],
-                    'order'           => [ 'type' => 'string', 'default' => 'DESC' ],
-                    'taxonomy'        => [ 'type' => 'string', 'default' => '' ],
-                    'terms'           => [ 'type' => 'string', 'default' => '' ],
-                    'includeIds'      => [ 'type' => 'string', 'default' => '' ],
-                    'excludeIds'      => [ 'type' => 'string', 'default' => '' ],
-                    'lineBg'          => [ 'type' => 'string', 'default' => '#e2e8f0' ],
-                    'lineActive'      => [ 'type' => 'string', 'default' => '#6366f1' ],
-                    'lineWidth'       => [ 'type' => 'number', 'default' => 4 ],
-                    'bulletBorder'    => [ 'type' => 'string', 'default' => '#cbd5e1' ],
-                    'bulletActive'    => [ 'type' => 'string', 'default' => '#6366f1' ],
-                    'cardBg'          => [ 'type' => 'string', 'default' => '#ffffff' ],
-                    'metaColor'       => [ 'type' => 'string', 'default' => '#6366f1' ],
-                    'titleColor'      => [ 'type' => 'string', 'default' => '#1a1a1a' ],
-                    'descColor'       => [ 'type' => 'string', 'default' => '#666666' ],
-                    'ctaColor'        => [ 'type' => 'string', 'default' => '#6366f1' ],
-                    'cardRadius'      => [ 'type' => 'number', 'default' => 16 ],
-                    'bulletSize'      => [ 'type' => 'number', 'default' => 28 ],
-                    'itemGap'         => [ 'type' => 'number', 'default' => 20 ],
-                    'initialVisible'  => [ 'type' => 'number', 'default' => 0 ],
-                    'loadChunk'       => [ 'type' => 'number', 'default' => 3 ],
-                    'loadMoreText'    => [ 'type' => 'string', 'default' => 'Load more' ],
-                    'skin'            => [ 'type' => 'string', 'default' => 'classic' ],
-                    'nodeStyle'       => [ 'type' => 'string', 'default' => 'number' ],
-                    'lineStyle'       => [ 'type' => 'string', 'default' => 'solid' ],
-                    'lineGradientTo'  => [ 'type' => 'string', 'default' => '#f59e0b' ],
-                    'glowColor'       => [ 'type' => 'string', 'default' => 'rgba(99, 102, 241, 0.45)' ],
-                    'glassBlur'       => [ 'type' => 'number', 'default' => 16 ],
-                    'glassBorder'     => [ 'type' => 'string', 'default' => 'rgba(255, 255, 255, 0.45)' ],
-                    'activeNodeGlow'  => [ 'type' => 'boolean', 'default' => true ],
-                    'cardHoverTilt'   => [ 'type' => 'boolean', 'default' => true ],
-                ]
-            ] );
-        }
-
-        // 4. Floating Dock Block
-        if ( rawnaq_is_module_enabled( 'floating-dock' ) ) {
-            register_block_type( 'rawnaq/floating-dock', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-floating-dock',
-                'style'           => 'rawnaq-floating-dock',
-                'render_callback' => [ $this, 'render_floating_dock_block' ],
-                'attributes'      => [
-                    'position'     => [ 'type' => 'string', 'default' => 'bottom' ],
-                    'itemsJson'    => [
-                        'type'    => 'string',
-                        'default' => '[{"label":"Home","icon":"dashicons-admin-home","link":"#","target":"_self","badge":"","color":"#6366f1"},{"label":"Messages","icon":"dashicons-email-alt","link":"#","target":"_self","badge":"3","color":"#6366f1"},{"label":"Settings","icon":"dashicons-admin-generic","link":"#","target":"_self","badge":"","color":"#6366f1"}]',
-                    ],
-                    'offset'       => [ 'type' => 'number', 'default' => 20 ],
-                    'hideMobile'   => [ 'type' => 'boolean', 'default' => false ],
-                    'mobileLabels' => [ 'type' => 'boolean', 'default' => false ],
-                    'dockBg'       => [ 'type' => 'string', 'default' => 'rgba(255,255,255,0.55)' ],
-                    'dockBorder'   => [ 'type' => 'string', 'default' => 'rgba(255,255,255,0.5)' ],
-                    'dockBlur'     => [ 'type' => 'number', 'default' => 16 ],
-                    'dockRadius'   => [ 'type' => 'number', 'default' => 24 ],
-                    'dockGap'      => [ 'type' => 'number', 'default' => 12 ],
-                    'dockPad'      => [ 'type' => 'number', 'default' => 10 ],
-                    'itemBg'       => [ 'type' => 'string', 'default' => '#ffffff' ],
-                    'iconColor'    => [ 'type' => 'string', 'default' => '#444444' ],
-                    'itemSize'     => [ 'type' => 'number', 'default' => 48 ],
-                    'itemRadius'   => [ 'type' => 'number', 'default' => 12 ],
-                    'badgeBg'      => [ 'type' => 'string', 'default' => '#ef4444' ],
-                    'badgeColor'   => [ 'type' => 'string', 'default' => '#ffffff' ],
-                    'magnify'      => [ 'type' => 'boolean', 'default' => true ],
-                    'maxScale'     => [ 'type' => 'number', 'default' => 1.6 ],
-                    // WhatsApp Contact Mode
-                    'whatsappMode'      => [ 'type' => 'boolean', 'default' => false ],
-                    'positionWa'        => [ 'type' => 'string', 'default' => 'right' ],
-                    'primaryChannel'    => [ 'type' => 'string', 'default' => 'whatsapp' ],
-                    'agentsJson'        => [
-                        'type'    => 'string',
-                        'default' => '[{"name":"Customer Support","role":"Live Support","number":"8801700000000","avatar":"","msg":"আসসালামু আলাইকুম, আমি {pageTitle} পেজ থেকে লিখছি ({url})।"}]',
-                    ],
-                    'defaultMsg'        => [
-                        'type'    => 'string',
-                        'default' => 'আসসালামু আলাইকুম, আমি {pageTitle} থেকে যোগাযোগ করছি।',
-                    ],
-                    'secCall'           => [ 'type' => 'string', 'default' => '' ],
-                    'secMessenger'      => [ 'type' => 'string', 'default' => '' ],
-                    'secEmail'          => [ 'type' => 'string', 'default' => '' ],
-                    'secTelegram'       => [ 'type' => 'string', 'default' => '' ],
-                    'timezone'          => [ 'type' => 'string', 'default' => '' ],
-                    'defaultCountry'    => [ 'type' => 'string', 'default' => '' ],
-                    'scheduleJson'      => [
-                        'type'    => 'string',
-                        'default' => '{"mon":{"enabled":true,"open":"09:00","close":"18:00"},"tue":{"enabled":true,"open":"09:00","close":"18:00"},"wed":{"enabled":true,"open":"09:00","close":"18:00"},"thu":{"enabled":true,"open":"09:00","close":"18:00"},"fri":{"enabled":true,"open":"09:00","close":"18:00"},"sat":{"enabled":false,"open":"09:00","close":"18:00"},"sun":{"enabled":false,"open":"09:00","close":"18:00"}}',
-                    ],
-                    'offHoursBehavior'  => [ 'type' => 'string', 'default' => 'offline_badge' ],
-                    'offHoursRedirect'  => [ 'type' => 'string', 'default' => '' ],
-                    'offHoursEmail'     => [ 'type' => 'string', 'default' => '' ],
-                    'offHoursFormNote'  => [ 'type' => 'string', 'default' => 'We are offline right now. Leave a message and we will reply by email.' ],
-                    'qrFallback'        => [ 'type' => 'boolean', 'default' => true ],
-                    'desktopAction'     => [ 'type' => 'string', 'default' => 'choice' ],
-                    'triggerDelay'      => [ 'type' => 'number', 'default' => 0 ],
-                    'triggerScroll'     => [ 'type' => 'number', 'default' => 0 ],
-                    'greetingText'      => [ 'type' => 'string', 'default' => 'আসসালামু আলাইকুম, সাহায্য লাগবে?' ],
-                    'hideDesktop'       => [ 'type' => 'boolean', 'default' => false ],
-                    'safeOffset'        => [ 'type' => 'number', 'default' => 0 ],
-                    'visMode'           => [ 'type' => 'string', 'default' => 'all' ],
-                    'visIds'            => [ 'type' => 'string', 'default' => '' ],
-                    'visIncludeFront'   => [ 'type' => 'boolean', 'default' => false ],
-                    'visIncludeProducts'=> [ 'type' => 'boolean', 'default' => false ],
-                    'trackClicks'       => [ 'type' => 'boolean', 'default' => true ],
-                    'autohide'          => [ 'type' => 'boolean', 'default' => false ],
-                ]
-            ] );
-        }
-
-        // 5. Flow Chart Block
-        if ( rawnaq_is_module_enabled( 'flow-chart' ) ) {
-            register_block_type( 'rawnaq/flow-chart', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-flow-chart',
-                'style'           => 'rawnaq-flow-chart',
-                'render_callback' => [ $this, 'render_flow_chart_block' ],
-                'attributes'      => [
-                    'mode'      => [ 'type' => 'string', 'default' => 'org' ],
-                    'connector' => [ 'type' => 'string', 'default' => 'curved' ],
-                    'direction' => [ 'type' => 'string', 'default' => 'tb' ],
-                    'shape'     => [ 'type' => 'string', 'default' => 'rect' ],
-                    'avatarShape' => [ 'type' => 'string', 'default' => 'rounded' ],
-                    'avatarSize' => [ 'type' => 'number', 'default' => 30 ],
-                    'avatarGap' => [ 'type' => 'number', 'default' => 8 ],
-                    'avatarBg' => [ 'type' => 'string', 'default' => '#FEF3C7' ],
-                    'avatarIconColor' => [ 'type' => 'string', 'default' => '#92400E' ],
-                    'avatarIconSize' => [ 'type' => 'number', 'default' => 14 ],
-                    'avatarBorderColor' => [ 'type' => 'string', 'default' => '' ],
-                    'avatarBorderWidth' => [ 'type' => 'number', 'default' => 0 ],
-                    'avatarObjectFit' => [ 'type' => 'string', 'default' => 'cover' ],
-                    'avatarShadow' => [ 'type' => 'boolean', 'default' => false ],
-                    'showExport' => [ 'type' => 'boolean', 'default' => true ],
-                    'enableZoom' => [ 'type' => 'boolean', 'default' => true ],
-                    'accentColor' => [ 'type' => 'string', 'default' => '#FBBF24' ],
-                    'rootColorFrom' => [ 'type' => 'string', 'default' => '#4338CA' ],
-                    'rootColorTo' => [ 'type' => 'string', 'default' => '#7C3AED' ],
-                    'lineColor' => [ 'type' => 'string', 'default' => '#E6E2F0' ],
-                    'nodeBg' => [ 'type' => 'string', 'default' => '#ffffff' ],
-                    'nodeRadius' => [ 'type' => 'number', 'default' => 14 ],
-                    'dataSource'=> [ 'type' => 'string', 'default' => 'manual' ],
-                    'usersRole' => [ 'type' => 'string', 'default' => '' ],
-                    'usersNumber'=> [ 'type' => 'number', 'default' => 20 ],
-                    'nodesJson' => [
-                        'type'    => 'string',
-                        'default' => '[{"id":"ceo","parent":"","title":"Founder / CEO","role":"Leadership","icon":"★","image":"","detail":"Leads the company.","link":"","decision":false,"x":40,"y":5},{"id":"eng","parent":"ceo","title":"Engineering","role":"Product","icon":"⚙","image":"","detail":"Engineering roadmap.","link":"","decision":false,"x":15,"y":40},{"id":"ops","parent":"ceo","title":"Operations","role":"Delivery","icon":"◆","image":"","detail":"Project delivery.","link":"","decision":false,"x":40,"y":40},{"id":"e1","parent":"eng","title":"Frontend","role":"Team","icon":"▪","image":"","detail":"UI work.","link":"","decision":false,"x":5,"y":75}]',
-                    ],
-                ],
-            ] );
-        }
-
-        // 11. Material Quantity Calculator Block
-        if ( rawnaq_is_module_enabled( 'material-calc' ) ) {
-            register_block_type( 'rawnaq/material-calc', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-material-calc',
-                'style'           => 'rawnaq-material-calc',
-                'render_callback' => [ $this, 'render_material_calc_block' ],
-                'supports'        => [
-                    'align'  => [ 'wide', 'full' ],
-                    'anchor' => true,
-                ],
-                'attributes'      => [
-                    'calculators' => [ 'type' => 'string', 'default' => 'concrete,bricks,tiles,paint,rebar' ],
-                    'unit'        => [ 'type' => 'string', 'default' => 'metric' ],
-                    'title'       => [ 'type' => 'string', 'default' => 'Material quantity calculator' ],
-                    'intro'       => [ 'type' => 'string', 'default' => 'Quick estimates for concrete, bricks, tiles, paint and steel.' ],
-                    'showCta'     => [ 'type' => 'boolean', 'default' => false ],
-                    'ctaText'     => [ 'type' => 'string', 'default' => 'Get a quote for this project' ],
-                    'ctaUrl'      => [ 'type' => 'string', 'default' => '' ],
-                    'accent'      => [ 'type' => 'string', 'default' => '' ],
-                ],
-            ] );
-        }
-
-        // 6. Scroll Progress + TOC Block
-        if ( rawnaq_is_module_enabled( 'scroll-progress-toc' ) ) {
-            register_block_type( 'rawnaq/scroll-progress-toc', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-scroll-progress-toc',
-                'style'           => 'rawnaq-scroll-progress-toc',
-                'render_callback' => [ $this, 'render_scroll_progress_toc_block' ],
-                'supports'        => [
-                    'align'  => [ 'wide', 'full' ],
-                    'anchor' => true,
-                ],
-                'attributes'      => [
-                    'progress'           => [ 'type' => 'string', 'default' => 'both' ],
-                    'barPosition'        => [ 'type' => 'string', 'default' => 'top' ],
-                    'progressTarget'     => [ 'type' => 'string', 'default' => 'page' ],
-                    'progressSelector'   => [ 'type' => 'string', 'default' => '' ],
-                    'clickToTop'         => [ 'type' => 'boolean', 'default' => true ],
-                    'tocPosition'        => [ 'type' => 'string', 'default' => 'sticky' ],
-                    'tocTitle'           => [ 'type' => 'string', 'default' => 'Contents' ],
-                    'tocCollapsible'     => [ 'type' => 'boolean', 'default' => true ],
-                    'source'             => [ 'type' => 'string', 'default' => 'auto' ],
-                    'levels'             => [ 'type' => 'string', 'default' => 'h2,h3' ],
-                    'contentSelector'    => [ 'type' => 'string', 'default' => '' ],
-                    'hideIfShort'        => [ 'type' => 'boolean', 'default' => true ],
-                    'scrollOffset'       => [ 'type' => 'number', 'default' => 80 ],
-                    'smooth'             => [ 'type' => 'boolean', 'default' => true ],
-                    'readingTime'        => [ 'type' => 'boolean', 'default' => true ],
-                    'showPercent'        => [ 'type' => 'boolean', 'default' => true ],
-                    'mobileCollapse'     => [ 'type' => 'boolean', 'default' => true ],
-                    'manualJson'         => [ 'type' => 'string', 'default' => '[]' ],
-                    'collapseSubs'       => [ 'type' => 'boolean', 'default' => false ],
-                    'showSearch'         => [ 'type' => 'boolean', 'default' => false ],
-                    'urlHashSync'        => [ 'type' => 'boolean', 'default' => false ],
-                    'sectionReadingTime' => [ 'type' => 'boolean', 'default' => false ],
-                    'dockAttach'         => [ 'type' => 'boolean', 'default' => false ],
-                    'syncTimeline'       => [ 'type' => 'string', 'default' => '' ],
-                    'ringSize'           => [ 'type' => 'number', 'default' => 56 ],
-                ],
-            ] );
-        }
-
-        // 7. Bento Grid Block (+ cell child for InnerBlocks)
-        if ( rawnaq_is_module_enabled( 'bento-grid' ) ) {
-            register_block_type( 'rawnaq/bento-cell', [
-                'editor_script' => 'rawnaq-gutenberg-editor',
-                'editor_style'  => 'rawnaq-bento-grid',
-                'style'         => 'rawnaq-bento-grid',
-                'attributes'    => [
-                    'cellType'   => [ 'type' => 'string', 'default' => 'text' ],
-                    'colSpan'    => [ 'type' => 'number', 'default' => 1 ],
-                    'rowSpan'    => [ 'type' => 'number', 'default' => 1 ],
-                    'colMd'      => [ 'type' => 'number', 'default' => 0 ],
-                    'rowMd'      => [ 'type' => 'number', 'default' => 0 ],
-                    'colSm'      => [ 'type' => 'number', 'default' => 0 ],
-                    'rowSm'      => [ 'type' => 'number', 'default' => 0 ],
-                    'orderDesk'  => [ 'type' => 'number', 'default' => 0 ],
-                    'orderMd'    => [ 'type' => 'number', 'default' => 0 ],
-                    'orderSm'    => [ 'type' => 'number', 'default' => 0 ],
-                    'align'      => [ 'type' => 'string', 'default' => '' ],
-                    'tag'        => [ 'type' => 'string', 'default' => '' ],
-                    'link'       => [ 'type' => 'string', 'default' => '' ],
-                    'mediaUrl'   => [ 'type' => 'string', 'default' => '' ],
-                    'tagBg'      => [ 'type' => 'string', 'default' => '' ],
-                    'tagColor'   => [ 'type' => 'string', 'default' => '' ],
-                    'postSource' => [ 'type' => 'string', 'default' => 'latest' ],
-                    'postId'     => [ 'type' => 'number', 'default' => 0 ],
-                    'postOffset' => [ 'type' => 'number', 'default' => 0 ],
-                    'postCategory' => [ 'type' => 'string', 'default' => '' ],
-                    'postDisplayMode' => [ 'type' => 'string', 'default' => 'cover' ],
-                    'postShowImage' => [ 'type' => 'boolean', 'default' => true ],
-                    'postShowBadge' => [ 'type' => 'boolean', 'default' => true ],
-                    'postShowDate' => [ 'type' => 'boolean', 'default' => true ],
-                    'postShowAuthor' => [ 'type' => 'boolean', 'default' => false ],
-                    'postExcerptLength' => [ 'type' => 'number', 'default' => 14 ],
-                    'postReadMore' => [ 'type' => 'string', 'default' => '' ],
-                ],
-            ] );
-
-            register_block_type( 'rawnaq/bento-grid', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-bento-grid',
-                'style'           => 'rawnaq-bento-grid',
-                'render_callback' => [ $this, 'render_bento_grid_block' ],
-                'attributes'      => [
-                    'theme'       => [ 'type' => 'string', 'default' => 'elevated' ],
-                    'cardStyle'   => [ 'type' => 'string', 'default' => 'elevated' ],
-                    'preset'      => [ 'type' => 'string', 'default' => 'featured' ],
-                    'columns'     => [ 'type' => 'number', 'default' => 4 ],
-                    'rowHeight'   => [ 'type' => 'number', 'default' => 140 ],
-                    'gap'         => [ 'type' => 'number', 'default' => 16 ],
-                    'columnGap'   => [ 'type' => 'number', 'default' => 16 ],
-                    'rowGap'      => [ 'type' => 'number', 'default' => 16 ],
-                    'radius'      => [ 'type' => 'number', 'default' => 18 ],
-                    'reveal'      => [ 'type' => 'boolean', 'default' => true ],
-                    'hoverEffect' => [ 'type' => 'string', 'default' => 'lift' ],
-                    'hairline'    => [ 'type' => 'boolean', 'default' => false ],
-                    'overlayOpacity' => [ 'type' => 'number', 'default' => 100 ],
-                    'tagBg'       => [ 'type' => 'string', 'default' => '#fef3c7' ],
-                    'tagColor'    => [ 'type' => 'string', 'default' => '#92400e' ],
-                    'titleColor'  => [ 'type' => 'string', 'default' => '#13231c' ],
-                    'subColor'    => [ 'type' => 'string', 'default' => '#5c6f66' ],
-                    'iconColor'   => [ 'type' => 'string', 'default' => '#0f766e' ],
-                    'statColor'   => [ 'type' => 'string', 'default' => '#0f766e' ],
-                    'cellBg'      => [ 'type' => 'string', 'default' => '#ffffff' ],
-                    'cellBorder'  => [ 'type' => 'string', 'default' => '#d7e2dc' ],
-                    'featuredFrom'=> [ 'type' => 'string', 'default' => '#0f766e' ],
-                    'featuredTo'  => [ 'type' => 'string', 'default' => '#134e4a' ],
-                    'ctaBg'       => [ 'type' => 'string', 'default' => '#fbbf24' ],
-                    'ctaColor'    => [ 'type' => 'string', 'default' => '#92400e' ],
-                    'titleTag'    => [ 'type' => 'string', 'default' => 'div' ],
-                    'cellsJson'   => [
-                        'type'    => 'string',
-                        'default' => '[{"type":"featured","col":2,"row":2,"tag":"Spatial Intelligence","title":"Autonomous Spatial Design & AI Architecture","subtitle":"End-to-end cognitive spatial modeling and real-time biometric telemetry delivering 99.8% operational precision.","icon":"dashicons-networking","image":"","video":"","stat":"","suffix":"","prefix":"","link":""},{"type":"image","col":2,"row":1,"tag":"Global Landmark","title":"Turnkey Penthouse & Commercial Flagships","subtitle":"Award-winning sustainable luxury landmarks delivered across 18 countries.","icon":"","image":"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900","video":"","stat":"","suffix":"","prefix":"","link":""},{"type":"stat","col":1,"row":1,"tag":"Growth Index","title":"","subtitle":"Average Client ROI","icon":"","image":"","video":"","stat":"240","suffix":"%","prefix":"+","link":""},{"type":"text","col":1,"row":1,"tag":"Core Tech","title":"Sub-50ms Telemetry","subtitle":"Streaming WebSocket events","icon":"dashicons-performance","image":"","video":"","stat":"","suffix":"","prefix":"","link":""}]',
-                    ],
-                ],
-            ] );
-        }
-
-        // 8. Scroll Story Chapters
-        if ( rawnaq_is_module_enabled( 'scroll-story' ) ) {
-            register_block_type( 'rawnaq/scroll-story', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-scroll-story',
-                'style'           => 'rawnaq-scroll-story',
-                'render_callback' => [ $this, 'render_scroll_story_block' ],
-                'attributes'      => [
-                    'mediaSide'    => [ 'type' => 'string', 'default' => 'left' ],
-                    'cardStyle'    => [ 'type' => 'string', 'default' => 'cards' ],
-                    'mediaRatio'   => [ 'type' => 'string', 'default' => '4-5' ],
-                    'accent'       => [ 'type' => 'string', 'default' => '#0f766e' ],
-                    'cardBg'       => [ 'type' => 'string', 'default' => '' ],
-                    'textColor'    => [ 'type' => 'string', 'default' => '' ],
-                    'pinTop'       => [ 'type' => 'number', 'default' => 96 ],
-                    'showCounter'  => [ 'type' => 'boolean', 'default' => true ],
-                    'showProgress' => [ 'type' => 'boolean', 'default' => true ],
-                    'chaptersJson' => [
-                        'type'    => 'string',
-                        'default' => '[{"kicker":"01 · Discovery & Vision","title":"Reimagining Enterprise Financial Intelligence","body":"Fragmented workflows and legacy analytics were slowing strategic decisions. We designed a cohesive operational canvas that synthesizes complex multi-currency data into actionable intelligence in real time.","image":"","caption":"Intelligent portfolio overview & predictive risk modelling.","ctaText":"View Discovery Notes","ctaUrl":"#"},{"kicker":"02 · System Architecture","title":"Sub-50ms Micro-Frontend & Event Sync","body":"Engineered with lightweight web components and streaming event-sinks. The modular dashboard dynamically coordinates multi-window widgets with zero state drift and effortless responsive adaptation.","image":"","caption":"Modular dashboard widget architecture running in real-time.","ctaText":"Explore Tech Stack","ctaUrl":"#"},{"kicker":"03 · Measurable Impact","title":"4.8x Efficiency Boost Across 120k Users","body":"Accelerated decision turnaround from 3 days to under 4 hours. Automated risk scoring and tactile interactive charts drove a 99.4% customer satisfaction score within the first quarter.","image":"","caption":"Performance analytics post-migration across 12 enterprise regions.","ctaText":"Read Full Case Study","ctaUrl":"#"}]',
-                    ],
-                ],
-            ] );
-        }
-
-        // 9. Smart Form
-        if ( rawnaq_is_module_enabled( 'smart-form' ) ) {
-            register_block_type( 'rawnaq/smart-form', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-smart-form',
-                'style'           => 'rawnaq-smart-form',
-                'render_callback' => [ $this, 'render_smart_form_block' ],
-                'attributes'      => [
-                    'fieldsJson'         => [
-                        'type'    => 'string',
-                        'default' => '[{"id":"name","type":"text","label":"Name","placeholder":"","required":true,"options":"","width":"50","step":1},{"id":"email","type":"email","label":"Email","placeholder":"","required":true,"options":"","width":"50","step":1},{"id":"phone","type":"phone","label":"Phone","placeholder":"","required":false,"options":"","width":"100","step":1},{"id":"message","type":"textarea","label":"Message","placeholder":"","required":true,"options":"","width":"100","step":1}]',
-                    ],
-                    'deliveryEmail'      => [ 'type' => 'boolean', 'default' => true ],
-                    'deliveryWhatsapp'   => [ 'type' => 'boolean', 'default' => true ],
-                    'emailTo'            => [ 'type' => 'string', 'default' => '' ],
-                    'emailSubject'       => [ 'type' => 'string', 'default' => __( 'New website inquiry', 'rawnaq' ) ],
-                    'waNumber'           => [ 'type' => 'string', 'default' => '' ],
-                    'waTemplate'         => [ 'type' => 'string', 'default' => "New inquiry:\nName: {name}\nPhone: {phone}\nEmail: {email}\nMessage: {message}\nPage: {pageTitle}\nURL: {url}" ],
-                    'afterSubmit'        => [ 'type' => 'string', 'default' => 'message' ],
-                    'redirectUrl'        => [ 'type' => 'string', 'default' => '' ],
-                    'submitLabel'        => [ 'type' => 'string', 'default' => __( 'Send message', 'rawnaq' ) ],
-                    'successMessage'     => [ 'type' => 'string', 'default' => __( 'Message sent successfully.', 'rawnaq' ) ],
-                    'errorMessage'       => [ 'type' => 'string', 'default' => __( 'Please fill in the required fields correctly.', 'rawnaq' ) ],
-                    'consentEnabled'     => [ 'type' => 'boolean', 'default' => false ],
-                    'consentText'        => [ 'type' => 'string', 'default' => __( 'I agree to the processing of my data.', 'rawnaq' ) ],
-                    'logSubmissions'     => [ 'type' => 'boolean', 'default' => true ],
-                    'recaptchaEnabled'   => [ 'type' => 'boolean', 'default' => false ],
-                    'webhookEnabled'     => [ 'type' => 'boolean', 'default' => false ],
-                    'webhookUrl'         => [ 'type' => 'string', 'default' => '' ],
-                    'emailHtml'          => [ 'type' => 'boolean', 'default' => true ],
-                    'crmProvider'        => [ 'type' => 'string', 'default' => 'none' ],
-                    'crmAudience'        => [ 'type' => 'string', 'default' => '' ],
-                    'mailchimpStatus'    => [ 'type' => 'string', 'default' => 'pending' ],
-                    'buttonFullWidth'    => [ 'type' => 'boolean', 'default' => false ],
-                    'celebrationEffect'  => [ 'type' => 'boolean', 'default' => false ],
-                    'urlPrefill'         => [ 'type' => 'boolean', 'default' => false ],
-                    'estimator'          => [ 'type' => 'boolean', 'default' => false ],
-                    'estimatorLabel'     => [ 'type' => 'string', 'default' => __( 'Estimated total', 'rawnaq' ) ],
-                    'estimatorCurrency'  => [ 'type' => 'string', 'default' => '$' ],
-                    'accent'             => [ 'type' => 'string', 'default' => '#fbbf24' ],
-                    'accentDeep'         => [ 'type' => 'string', 'default' => '#0f766e' ],
-                    'buttonText'         => [ 'type' => 'string', 'default' => '#92400e' ],
-                    'labelColor'         => [ 'type' => 'string', 'default' => '' ],
-                    'inputBg'            => [ 'type' => 'string', 'default' => '' ],
-                    'inputBorder'        => [ 'type' => 'string', 'default' => '' ],
-                    'inputText'          => [ 'type' => 'string', 'default' => '' ],
-                    'theme'              => [ 'type' => 'string', 'default' => 'elevated' ],
-                    'inputSize'          => [ 'type' => 'string', 'default' => 'md' ],
-                    'radius'             => [ 'type' => 'string', 'default' => '12px' ],
-                    'autoResponderEnabled'  => [ 'type' => 'boolean', 'default' => false ],
-                    'autoResponderSubject'  => [ 'type' => 'string', 'default' => __( 'We received your message', 'rawnaq' ) ],
-                    'autoResponderMessage'  => [ 'type' => 'string', 'default' => '' ],
-                    'autoResponderFromName' => [ 'type' => 'string', 'default' => '' ],
-                    'formLabel'          => [ 'type' => 'string', 'default' => '' ],
-                    'preset'             => [ 'type' => 'string', 'default' => '' ],
-                ],
-            ] );
-        }
-
-        // 10. Case-Study Grid (+ card child for InnerBlocks)
-        if ( rawnaq_is_module_enabled( 'case-study-grid' ) ) {
-            $cs_default = wp_json_encode(
-                array_map(
-                    static function ( $p ) {
-                        return [
-                            'title'    => $p['title'],
-                            'image'    => '',
-                            'gallery'  => [],
-                            'sector'   => $p['sector'],
-                            'size'     => $p['size'],
-                            'budget'   => $p['budget'],
-                            'year'     => $p['year'],
-                            'client'   => $p['client'],
-                            'services' => $p['services'],
-                            'excerpt'  => $p['excerpt'],
-                            'detail'   => $p['detail'],
-                            'link'     => '',
-                            'featured' => ! empty( $p['featured'] ),
-                            'col'      => $p['col'] ?? 1,
-                            'row'      => $p['row'] ?? 1,
-                        ];
-                    },
-                    function_exists( 'rawnaq_case_study_sample_projects' ) ? rawnaq_case_study_sample_projects() : []
-                )
+        if ( 'rawnaq/smart-form' === $name ) {
+            $defaults = [
+                'emailSubject'         => __( 'New website inquiry', 'rawnaq' ),
+                'submitLabel'          => __( 'Send message', 'rawnaq' ),
+                'successMessage'       => __( 'Message sent successfully.', 'rawnaq' ),
+                'errorMessage'         => __( 'Please fill in the required fields correctly.', 'rawnaq' ),
+                'consentText'          => __( 'I agree to the processing of my data.', 'rawnaq' ),
+                'estimatorLabel'       => __( 'Estimated total', 'rawnaq' ),
+                'autoResponderSubject' => __( 'We received your message', 'rawnaq' ),
+            ];
+        } elseif ( 'rawnaq/case-study-grid' === $name && function_exists( 'rawnaq_case_study_sample_projects' ) ) {
+            $projects = array_map(
+                static function ( $p ) {
+                    return [
+                        'title'    => $p['title'],
+                        'image'    => '',
+                        'gallery'  => [],
+                        'sector'   => $p['sector'],
+                        'size'     => $p['size'],
+                        'budget'   => $p['budget'],
+                        'year'     => $p['year'],
+                        'client'   => $p['client'],
+                        'services' => $p['services'],
+                        'excerpt'  => $p['excerpt'],
+                        'detail'   => $p['detail'],
+                        'link'     => '',
+                        'featured' => ! empty( $p['featured'] ),
+                        'col'      => $p['col'] ?? 1,
+                        'row'      => $p['row'] ?? 1,
+                    ];
+                },
+                rawnaq_case_study_sample_projects()
             );
-
-            register_block_type( 'rawnaq/case-study-card', [
-                'editor_script' => 'rawnaq-gutenberg-editor',
-                'editor_style'  => 'rawnaq-case-study-grid',
-                'attributes'    => [
-                    'title'       => [ 'type' => 'string', 'default' => 'Project' ],
-                    'image'       => [ 'type' => 'string', 'default' => '' ],
-                    'galleryJson' => [ 'type' => 'string', 'default' => '[]' ],
-                    'projectId'   => [ 'type' => 'string', 'default' => '' ],
-                    'projectSlug' => [ 'type' => 'string', 'default' => '' ],
-                    'sector'      => [ 'type' => 'string', 'default' => '' ],
-                    'size'        => [ 'type' => 'string', 'default' => '' ],
-                    'budget'      => [ 'type' => 'string', 'default' => '' ],
-                    'year'        => [ 'type' => 'string', 'default' => '' ],
-                    'client'      => [ 'type' => 'string', 'default' => '' ],
-                    'services'    => [ 'type' => 'string', 'default' => '' ],
-                    'excerpt'     => [ 'type' => 'string', 'default' => '' ],
-                    'detail'      => [ 'type' => 'string', 'default' => '' ],
-                    'link'        => [ 'type' => 'string', 'default' => '' ],
-                    'featured'    => [ 'type' => 'boolean', 'default' => false ],
-                    'col'         => [ 'type' => 'number', 'default' => 1 ],
-                    'row'         => [ 'type' => 'number', 'default' => 1 ],
-                ],
-            ] );
-
-            register_block_type( 'rawnaq/case-study-grid', [
-                'editor_script'   => 'rawnaq-gutenberg-editor',
-                'editor_style'    => 'rawnaq-case-study-grid',
-                'style'           => 'rawnaq-case-study-grid',
-                'render_callback' => [ $this, 'render_case_study_grid_block' ],
-                'attributes'      => [
-                    'source'         => [ 'type' => 'string', 'default' => 'manual' ],
-                    'projectsJson'   => [ 'type' => 'string', 'default' => $cs_default ?: '[]' ],
-                    'queryNumber'    => [ 'type' => 'number', 'default' => 12 ],
-                    'queryOrderby'   => [ 'type' => 'string', 'default' => 'date' ],
-                    'queryOrder'     => [ 'type' => 'string', 'default' => 'DESC' ],
-                    'querySector'    => [ 'type' => 'string', 'default' => '' ],
-                    'layout'         => [ 'type' => 'string', 'default' => 'bento' ],
-                    'columns'        => [ 'type' => 'number', 'default' => 3 ],
-                    'showFilter'     => [ 'type' => 'boolean', 'default' => true ],
-                    'filterYear'     => [ 'type' => 'boolean', 'default' => true ],
-                    'filterService'  => [ 'type' => 'boolean', 'default' => true ],
-                    'sort'           => [ 'type' => 'string', 'default' => 'custom' ],
-                    'hideBudget'     => [ 'type' => 'boolean', 'default' => false ],
-                    'hideClient'     => [ 'type' => 'boolean', 'default' => false ],
-                    'clickAction'    => [ 'type' => 'string', 'default' => 'modal' ],
-                    'discussTarget'  => [ 'type' => 'string', 'default' => 'auto' ],
-                    'initialVisible' => [ 'type' => 'number', 'default' => 0 ],
-                    'loadChunk'      => [ 'type' => 'number', 'default' => 6 ],
-                    'cardStyle'      => [ 'type' => 'string', 'default' => 'elevated' ],
-                    'accent'         => [ 'type' => 'string', 'default' => '#0f766e' ],
-                    'cardBg'         => [ 'type' => 'string', 'default' => '#ffffff' ],
-                    'cardBorder'     => [ 'type' => 'string', 'default' => 'rgba(0,0,0,0.08)' ],
-                    'textColor'      => [ 'type' => 'string', 'default' => '' ],
-                    'radius'         => [ 'type' => 'number', 'default' => 18 ],
-                ],
-            ] );
+            $defaults = [ 'projectsJson' => wp_json_encode( $projects ) ?: '[]' ];
         }
+
+        foreach ( $defaults as $key => $value ) {
+            if ( isset( $metadata['attributes'][ $key ] ) ) {
+                $metadata['attributes'][ $key ]['default'] = $value;
+            }
+        }
+        return $metadata;
+    }
+
+    /**
+     * Load Dashicons inside the editor canvas (an iframe), where blocks use them.
+     */
+    public function enqueue_canvas_assets() {
+        if ( is_admin() ) {
+            wp_enqueue_style( 'dashicons' );
+        }
+    }
+
+    /**
+     * Put the block wrapper attributes (alignment, anchor, margin, extra class)
+     * on the first element of the rendered markup, so no extra div is added.
+     *
+     * @param string $html Rendered block markup.
+     * @return string
+     */
+    private function with_wrapper( $html ) {
+        if ( '' === trim( (string) $html ) || ! function_exists( 'get_block_wrapper_attributes' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+            return $html;
+        }
+
+        $wrapper = new WP_HTML_Tag_Processor( '<div ' . get_block_wrapper_attributes() . '>' );
+        if ( ! $wrapper->next_tag() ) {
+            return $html;
+        }
+        $class = (string) $wrapper->get_attribute( 'class' );
+        $id    = $wrapper->get_attribute( 'id' );
+        $style = (string) $wrapper->get_attribute( 'style' );
+
+        $tags = new WP_HTML_Tag_Processor( $html );
+        while ( $tags->next_tag() ) {
+            if ( in_array( $tags->get_tag(), [ 'STYLE', 'SCRIPT', 'LINK', 'NOSCRIPT', 'TEMPLATE' ], true ) ) {
+                continue;
+            }
+            foreach ( preg_split( '/\s+/', trim( $class ) ) as $name ) {
+                if ( '' !== $name ) {
+                    $tags->add_class( $name );
+                }
+            }
+            if ( is_string( $id ) && '' !== $id && null === $tags->get_attribute( 'id' ) ) {
+                $tags->set_attribute( 'id', $id );
+            }
+            if ( '' !== $style ) {
+                $current = trim( (string) $tags->get_attribute( 'style' ) );
+                $tags->set_attribute( 'style', ( '' !== $current ? rtrim( $current, ';' ) . ';' : '' ) . $style );
+            }
+            return $tags->get_updated_html();
+        }
+        return $html;
     }
 
     public function enqueue_editor_assets() {
@@ -630,6 +240,7 @@ class Rawnaq_Gutenberg_Loader {
         }
 
         wp_enqueue_style( 'dashicons' );
+        wp_enqueue_style( 'rawnaq-block-lib' );
         wp_enqueue_style( 'rawnaq-hub-diagram' );
         wp_enqueue_style( 'rawnaq-tilt-card' );
         wp_enqueue_style( 'rawnaq-scroll-timeline' );
@@ -784,14 +395,14 @@ class Rawnaq_Gutenberg_Loader {
             '--hover-scale:' . esc_attr( (string) $a['hoverScale'] ),
             'border-radius:' . esc_attr( (string) intval( $a['radius'] ) ) . 'px',
             'height:' . esc_attr( (string) intval( $a['height'] ) ) . 'px',
-            '--tilt-card-bg:' . esc_attr( sanitize_hex_color( $a['cardBg'] ) ?: '#ffffff' ),
-            '--tilt-badge-bg:' . esc_attr( sanitize_hex_color( $a['badgeBg'] ) ?: '#6366f1' ),
-            '--tilt-badge-color:' . esc_attr( sanitize_hex_color( $a['badgeColor'] ) ?: '#ffffff' ),
-            '--tilt-btn-bg:' . esc_attr( sanitize_hex_color( $a['btnBg'] ) ?: '#6366f1' ),
-            '--tilt-btn-color:' . esc_attr( sanitize_hex_color( $a['btnColor'] ) ?: '#ffffff' ),
+            '--tilt-card-bg:' . esc_attr( rawnaq_sanitize_css_color( $a['cardBg'], '#ffffff' ) ),
+            '--tilt-badge-bg:' . esc_attr( rawnaq_sanitize_css_color( $a['badgeBg'], '#6366f1' ) ),
+            '--tilt-badge-color:' . esc_attr( rawnaq_sanitize_css_color( $a['badgeColor'], '#ffffff' ) ),
+            '--tilt-btn-bg:' . esc_attr( rawnaq_sanitize_css_color( $a['btnBg'], '#6366f1' ) ),
+            '--tilt-btn-color:' . esc_attr( rawnaq_sanitize_css_color( $a['btnColor'], '#ffffff' ) ),
         ];
         foreach ( [ 'titleColor' => '--tilt-title', 'descColor' => '--tilt-desc', 'iconColor' => '--tilt-icon' ] as $key => $var ) {
-            $hex = sanitize_hex_color( $a[ $key ] ?? '' );
+            $hex = rawnaq_sanitize_css_color( $a[ $key ] ?? '' );
             if ( $hex ) {
                 $style_parts[] = $var . ':' . esc_attr( $hex );
             }
@@ -822,7 +433,7 @@ class Rawnaq_Gutenberg_Loader {
                 <h3 class="rawnaq-tilt-title"><?php echo esc_html( $a['title'] ); ?></h3>
             <?php endif; ?>
             <?php if ( $a['desc'] ) : ?>
-                <p class="rawnaq-tilt-desc"><?php echo esc_html( $a['desc'] ); ?></p>
+                <p class="rawnaq-tilt-desc"><?php echo nl2br( esc_html( $a['desc'] ) ); ?></p>
             <?php endif; ?>
             <?php if ( $cta_text && $cta_url ) : ?>
                 <a class="rawnaq-tilt-btn" href="<?php echo esc_url( $cta_url ); ?>" target="<?php echo esc_attr( $target ); ?>"<?php if ( $rel_value ) : ?> rel="<?php echo esc_attr( $rel_value ); ?>"<?php endif; ?>><?php echo esc_html( $cta_text ); ?></a>
@@ -833,8 +444,8 @@ class Rawnaq_Gutenberg_Loader {
         <?php
         $front_html = ob_get_clean();
 
-        $back_bg    = sanitize_hex_color( $a['backBg'] ) ?: '#4338ca';
-        $back_color = sanitize_hex_color( $a['backColor'] ) ?: '#ffffff';
+        $back_bg    = rawnaq_sanitize_css_color( $a['backBg'], '#4338ca' );
+        $back_color = rawnaq_sanitize_css_color( $a['backColor'], '#ffffff' );
         $back_style = '--tilt-back-bg:' . $back_bg . ';--tilt-back-color:' . $back_color . ';';
         $back_cta   = trim( (string) $a['backCtaText'] );
 
@@ -865,7 +476,7 @@ class Rawnaq_Gutenberg_Loader {
                                     <h3 class="rawnaq-tilt-back-title"><?php echo esc_html( $a['backTitle'] ); ?></h3>
                                 <?php endif; ?>
                                 <?php if ( ! empty( $a['backDesc'] ) ) : ?>
-                                    <p class="rawnaq-tilt-back-desc"><?php echo esc_html( $a['backDesc'] ); ?></p>
+                                    <p class="rawnaq-tilt-back-desc"><?php echo nl2br( esc_html( $a['backDesc'] ) ); ?></p>
                                 <?php endif; ?>
                                 <?php if ( $back_cta && ! empty( $a['backCtaLink'] ) ) : ?>
                                     <a class="rawnaq-tilt-btn rawnaq-tilt-back-btn" href="<?php echo esc_url( $a['backCtaLink'] ); ?>"><?php echo esc_html( $back_cta ); ?></a>
