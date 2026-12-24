@@ -385,3 +385,41 @@
 	margin-top: 16px;
 	text-align: center;
 }
+
+/* ── Bento Grid ── */
+
+/* A post cell's server preview sits in a wrapper that must not break the cell layout. */
+.rawnaq-bento-editor .rawnaq-bento-raw {
+	display: contents;
+}
+
+/* While a cell is being edited it shows its empty fields too: let rows grow so nothing is cut off.
+   Unselected, the grid keeps the fixed rows of the site. */
+.rawnaq-bento-editor.is-selected .rawnaq-bento-grid,
+.rawnaq-bento-editor.has-child-selected .rawnaq-bento-grid {
+	grid-auto-rows: minmax(var(--bento-row), auto);
+}
+
+.rawnaq-bento-editor .rawnaq-bento-cell:hover {
+	transform: none;
+}
+
+.rawnaq-bento-editor .rawnaq-bento-cell [contenteditable="true"] {
+	cursor: text;
+}
+
+.rawnaq-bento-editor .rawnaq-bento-num {
+	display: flex;
+	align-items: baseline;
+	gap: 0;
+}
+
+.rawnaq-bento-editor .rawnaq-bento-tag:empty,
+.rawnaq-bento-editor .rawnaq-bento-cta:empty {
+	min-width: 3em;
+}
+
+.rawnaq-bento-appender {
+	margin-top: 16px;
+	text-align: center;
+}

@@ -188,6 +188,10 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Added: Case-Study Grid shows the projects from Rawnaq > Case Studies in query mode, marks which cards wait behind "Load more" and hides budgets and clients on the canvas when NDA mode is on.
 * Fixed: Case-Study Grid accent colours with transparency (rgba) were dropped, and the block's HTML anchor did not reach the site.
 * Fixed: Case-study texts keep typed "<" and ">" (all builders); they are escaped when shown.
+* Improved: Bento Grid is edited on the canvas, in the same layout as the site: every cell is a block with its tag, title, text, number, quote, name and button text typed in place. The cell toolbar adds a cell after it, changes its type, makes it wider, narrower, taller or shorter, picks the image and sets the cell link; the grid toolbar and the "Add cell" button add cells.
+* Added: Bento Grid cells of every type (number, video, testimonial, post) can be made in the block editor; post cells show the real post, testimonial cells add the review data, and cells take their own background and text colours. A ready-made layout fills the grid only after you confirm.
+* Changed: Bento cells made with the older editor keep their blocks and look the same on the site; the sidebar can turn such a cell into a cell with fields, and any cell back into blocks.
+* Fixed: Bento texts keep typed "<" and "&" (all builders); they are escaped when shown.
 * Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
 
 = 1.9.0 =

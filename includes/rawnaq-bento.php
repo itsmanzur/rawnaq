@@ -145,8 +145,9 @@ function rawnaq_bento_normalize_cell( array $raw, $source = 'elementor' ) {
 		}
 		return $default;
 	};
+	// Texts keep what was typed ("<" included); the renderer escapes them on output.
 	$text = static function ( $value ) {
-		return is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
+		return rawnaq_plain_text( $value );
 	};
 
 	$type = sanitize_key( (string) $g( [ 'cell_type', 'type' ], 'text' ) );
@@ -171,7 +172,7 @@ function rawnaq_bento_normalize_cell( array $raw, $source = 'elementor' ) {
 
 	$title    = $text( $g( [ 'title' ] ) );
 	$subtitle = $g( [ 'subtitle', 'desc' ] );
-	$subtitle = is_scalar( $subtitle ) ? sanitize_textarea_field( (string) $subtitle ) : '';
+	$subtitle = rawnaq_plain_text( $subtitle, true );
 	$tag      = $text( $g( [ 'tag', 'badge' ] ) );
 
 	// Image.

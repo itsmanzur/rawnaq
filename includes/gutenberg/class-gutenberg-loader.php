@@ -29,7 +29,7 @@ class Rawnaq_Gutenberg_Loader {
         'flow-chart'          => [ 'flow-chart', 'render_flow_chart_block' ],
         'material-calc'       => [ 'material-calc', 'render_material_calc_block' ],
         'scroll-progress-toc' => [ 'scroll-progress-toc', 'render_scroll_progress_toc_block' ],
-        'bento-cell'          => [ 'bento-grid', '' ],
+        'bento-cell'          => [ 'bento-grid', 'render_bento_cell_block' ],
         'bento-grid'          => [ 'bento-grid', 'render_bento_grid_block' ],
         'scroll-story'        => [ 'scroll-story', 'render_scroll_story_block' ],
         'smart-form'          => [ 'smart-form', 'render_smart_form_block' ],
@@ -123,6 +123,14 @@ class Rawnaq_Gutenberg_Loader {
         );
 
         wp_register_script(
+            'rawnaq-block-bento',
+            rawnaq_asset_url( 'js/block-bento.js' ),
+            [ 'rawnaq-block-lib', 'wp-api-fetch' ],
+            RAWNAQ_VERSION,
+            true
+        );
+
+        wp_register_script(
             'rawnaq-block-case-study',
             rawnaq_asset_url( 'js/block-case-study.js' ),
             [ 'rawnaq-block-lib', 'wp-server-side-render' ],
@@ -156,14 +164,13 @@ class Rawnaq_Gutenberg_Loader {
                 [
                     'rawnaq-block-lib',
                     'rawnaq-scroll-progress-toc',
-                    'rawnaq-bento-grid',
                 ]
             ),
             RAWNAQ_VERSION,
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study', 'rawnaq-block-bento' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 
@@ -175,7 +182,7 @@ class Rawnaq_Gutenberg_Loader {
                     $bento_presets[ $key ] = $pack;
                 }
             }
-            wp_localize_script( 'rawnaq-gutenberg-editor', 'rawnaqBentoPresets', $bento_presets );
+            wp_localize_script( 'rawnaq-block-bento', 'rawnaqBentoPresets', $bento_presets );
         }
 
         if ( function_exists( 'rawnaq_timeline_preset_for_gutenberg' ) ) {
@@ -1037,7 +1044,7 @@ class Rawnaq_Gutenberg_Loader {
         return '';
     }
 
-    public function render_bento_grid_block( $attributes, $content = '' ) {
+    public function render_bento_grid_block( $attributes, $content = '', $block = null ) {
         wp_enqueue_style( 'rawnaq-bento-grid' );
         wp_enqueue_style( 'dashicons' );
         wp_enqueue_script( 'rawnaq-bento-grid' );
@@ -1128,9 +1135,10 @@ class Rawnaq_Gutenberg_Loader {
             $color( 'ctaColor', '#92400e' )
         );
 
-        // InnerBlocks path (saved cell markup).
+        // InnerBlocks path: each Bento Cell block renders itself (render_bento_cell_block).
         if ( is_string( $content ) && '' !== trim( $content ) ) {
             $classes[] = 'is-innerblocks';
+            $content   = $this->number_bento_cells( $content );
             ob_start();
             ?>
             <div class="rawnaq-bento-stage">
@@ -1141,11 +1149,35 @@ class Rawnaq_Gutenberg_Loader {
                  data-reveal="<?php echo ! empty( $a['reveal'] ) ? '1' : '0'; ?>"
                  data-hover="<?php echo esc_attr( $hover ); ?>"
                  role="list">
-                <?php echo wp_kses_post( $content ); ?>
+                <?php
+                // Rendered block output: each cell escapes its own fields; free-content cells hold post content.
+                echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
             </div>
             </div>
             <?php
-            return ob_get_clean();
+            $html = (string) ob_get_clean();
+
+            // Review JSON-LD for testimonial cells, as the cell-list path prints it.
+            if ( $block instanceof WP_Block && ! rawnaq_bento_is_editor_context() && function_exists( 'rawnaq_schema_print' ) && function_exists( 'rawnaq_schema_reviews' ) ) {
+                $testimonials = [];
+                foreach ( $block->inner_blocks as $inner ) {
+                    $ia = $inner->attributes;
+                    if ( 'rawnaq/bento-cell' === $inner->name && 'testimonial' === ( $ia['cellType'] ?? '' ) && empty( $inner->inner_blocks ) && '' !== trim( (string) ( $ia['subtitle'] ?? '' ) ) ) {
+                        $testimonials[] = [
+                            'body'   => rawnaq_plain_text( $ia['subtitle'], true ),
+                            'author' => rawnaq_plain_text( $ia['title'] ?? '' ),
+                            'rating' => max( 0, min( 5, absint( $ia['rating'] ?? 0 ) ) ),
+                        ];
+                    }
+                }
+                if ( $testimonials ) {
+                    ob_start();
+                    rawnaq_schema_print( rawnaq_schema_reviews( $testimonials ), 'review' );
+                    $html .= (string) ob_get_clean();
+                }
+            }
+            return $html;
         }
 
         $cells_raw = json_decode( (string) $a['cellsJson'], true );
@@ -1166,6 +1198,165 @@ class Rawnaq_Gutenberg_Loader {
                 'title_tag' => $a['titleTag'],
             ],
             $cells_raw
+        );
+    }
+
+    /**
+     * Give the cells of a grid their position (data-bento-index), as the
+     * cell-list path does; each cell renders without knowing it.
+     *
+     * @param string $html Rendered cells.
+     * @return string
+     */
+    private function number_bento_cells( $html ) {
+        if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+            return $html;
+        }
+        $tags  = new WP_HTML_Tag_Processor( $html );
+        $index = 0;
+        while ( $tags->next_tag( [ 'class_name' => 'rawnaq-bento-cell' ] ) ) {
+            $tags->set_attribute( 'data-bento-index', (string) $index );
+            ++$index;
+        }
+        return $tags->get_updated_html();
+    }
+
+    /**
+     * One Bento Cell inside a Bento Grid.
+     *
+     * A cell with its own fields is drawn by rawnaq_bento_render_cell(), the
+     * same renderer as Elementor and Divi. A cell that holds blocks (free
+     * content, how every cell worked in the older editor) shows those blocks:
+     * saved markup from before is printed as it was saved.
+     *
+     * @param array         $attributes Cell attributes.
+     * @param string        $content    Rendered inner content.
+     * @param WP_Block|null $block      Block instance.
+     * @return string
+     */
+    public function render_bento_cell_block( $attributes, $content = '', $block = null ) {
+        $a       = is_array( $attributes ) ? $attributes : [];
+        $content = is_string( $content ) ? $content : '';
+        $type    = sanitize_key( $a['cellType'] ?? 'text' );
+
+        $has_blocks = ( $block instanceof WP_Block && ! empty( $block->inner_blocks ) ) || '' !== trim( $content );
+        if ( $has_blocks ) {
+            // Saved by the older editor: the wrapper is part of the saved markup.
+            if ( preg_match( '/^\s*<(div|a)\b[^>]*\bclass="[^"]*\brawnaq-bento-cell\b/', $content ) ) {
+                return $content;
+            }
+            $layout  = rawnaq_bento_cell_layout(
+                [
+                    'col'      => $a['colSpan'] ?? 1,
+                    'row'      => $a['rowSpan'] ?? 1,
+                    'order'    => $a['orderDesk'] ?? 0,
+                    'col_md'   => $a['colMd'] ?? 0,
+                    'row_md'   => $a['rowMd'] ?? 0,
+                    'order_md' => $a['orderMd'] ?? 0,
+                    'col_sm'   => $a['colSm'] ?? 0,
+                    'row_sm'   => $a['rowSm'] ?? 0,
+                    'order_sm' => $a['orderSm'] ?? 0,
+                ]
+            );
+            $classes = array_merge( [ 'rawnaq-bento-cell', 'is-free-content' ], $layout['classes'] );
+            $map     = [
+                'featured'    => 'is-featured',
+                'image'       => 'is-image',
+                'video'       => 'is-video',
+                'stat'        => 'is-stat',
+                'testimonial' => 'is-testimonial',
+            ];
+            if ( isset( $map[ $type ] ) ) {
+                $classes[] = $map[ $type ];
+            }
+            $align = rawnaq_bento_align_class( $a['align'] ?? '' );
+            if ( $align ) {
+                $classes[] = $align;
+            }
+            $style = $layout['style'];
+            $bg    = rawnaq_sanitize_css_color( $a['bg'] ?? '' );
+            $color = rawnaq_sanitize_css_color( $a['color'] ?? '' );
+            $style .= $bg ? 'background-color:' . $bg . ';' : '';
+            $style .= $color ? 'color:' . $color . ';' : '';
+
+            $link = rawnaq_bento_link(
+                [
+                    'url'         => (string) ( $a['link'] ?? '' ),
+                    'is_external' => ! empty( $a['linkNewTab'] ),
+                ]
+            );
+            $out  = '<div class="' . esc_attr( implode( ' ', $classes ) ) . '" style="' . esc_attr( $style ) . '" role="listitem">';
+            $out .= '<div class="rawnaq-bento-cell-inner rawnaq-bento-body">' . $content . '</div>';
+            if ( '' !== $link['url'] ) {
+                $label = rawnaq_plain_text( $a['title'] ?? '' );
+                $out  .= '<a class="rawnaq-bento-stretch-link"' . rawnaq_bento_link_attrs( $link ) . ' aria-label="' . esc_attr( '' !== $label ? $label : __( 'Open', 'rawnaq' ) ) . '"></a>';
+            }
+            return $out . '</div>';
+        }
+
+        // A cell with its own fields.
+        $media = (string) ( $a['mediaUrl'] ?? '' );
+        $raw   = [
+            'type'       => $type,
+            'col'        => $a['colSpan'] ?? 1,
+            'row'        => $a['rowSpan'] ?? 1,
+            'order'      => $a['orderDesk'] ?? 0,
+            'colMd'      => $a['colMd'] ?? 0,
+            'rowMd'      => $a['rowMd'] ?? 0,
+            'orderMd'    => $a['orderMd'] ?? 0,
+            'colSm'      => $a['colSm'] ?? 0,
+            'rowSm'      => $a['rowSm'] ?? 0,
+            'orderSm'    => $a['orderSm'] ?? 0,
+            'align'      => $a['align'] ?? '',
+            'tag'        => $a['tag'] ?? '',
+            'tagBg'      => $a['tagBg'] ?? '',
+            'tagColor'   => $a['tagColor'] ?? '',
+            'title'      => $a['title'] ?? '',
+            'subtitle'   => $a['subtitle'] ?? '',
+            'icon'       => $a['icon'] ?? '',
+            'image'      => '' !== (string) ( $a['image'] ?? '' ) ? $a['image'] : ( 'video' !== $type ? $media : '' ),
+            'imageId'    => $a['imageId'] ?? 0,
+            'imageAlt'   => $a['imageAlt'] ?? '',
+            'video'      => '' !== (string) ( $a['video'] ?? '' ) ? $a['video'] : ( 'video' === $type ? $media : '' ),
+            'stat'       => $a['stat'] ?? '',
+            'prefix'     => $a['prefix'] ?? '',
+            'suffix'     => $a['suffix'] ?? '',
+            'role'       => $a['role'] ?? '',
+            'rating'     => $a['rating'] ?? 0,
+            'avatar'     => $a['avatar'] ?? '',
+            'link'       => [
+                'url'         => (string) ( $a['link'] ?? '' ),
+                'is_external' => ! empty( $a['linkNewTab'] ),
+            ],
+            'ctaText'    => $a['ctaText'] ?? '',
+            'ctaLink'    => [
+                'url'         => (string) ( $a['ctaLink'] ?? '' ),
+                'is_external' => ! empty( $a['ctaNewTab'] ),
+            ],
+            'bg'         => $a['bg'] ?? '',
+            'color'      => $a['color'] ?? '',
+            'timelineSync' => $a['timelineSync'] ?? '',
+        ];
+        if ( 'post' === $type ) {
+            foreach ( [ 'postSource', 'postId', 'postOffset', 'postCategory', 'postDisplayMode', 'postShowImage', 'postShowBadge', 'postShowDate', 'postShowAuthor', 'postExcerptLength', 'postReadMore' ] as $key ) {
+                if ( isset( $a[ $key ] ) ) {
+                    $raw[ $key ] = $a[ $key ];
+                }
+            }
+        }
+
+        $title_tag = 'div';
+        if ( $block instanceof WP_Block && isset( $block->context['rawnaq/bentoTitleTag'] ) ) {
+            $title_tag = (string) $block->context['rawnaq/bentoTitleTag'];
+        }
+        $cell = rawnaq_bento_normalize_cell( $raw, 'gutenberg' );
+        return rawnaq_bento_render_cell(
+            $cell,
+            0,
+            [
+                'title_tag' => $title_tag,
+                'editor'    => rawnaq_bento_is_editor_context(),
+            ]
         );
     }
 

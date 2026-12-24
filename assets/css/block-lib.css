@@ -213,3 +213,14 @@
 	font-size: 12px;
 	color: #757575;
 }
+
+/* Bento: notes in the sidebar. */
+.rawnaq-bento-panel-note {
+	margin: 8px 0 12px;
+	font-size: 12px;
+	color: #757575;
+}
+
+.rawnaq-bento-apply.components-button {
+	margin-bottom: 12px;
+}
