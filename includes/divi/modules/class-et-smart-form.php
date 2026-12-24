@@ -438,13 +438,13 @@ class Rawnaq_ET_Smart_Form extends ET_Builder_Module {
 		$estimator_lbl = sanitize_text_field( $this->props['estimator_label'] ?? __( 'Estimated total', 'rawnaq' ) );
 		$estimator_cur = sanitize_text_field( $this->props['estimator_currency'] ?? '$' );
 
-		$accent        = sanitize_hex_color( $this->props['accent_color'] ?? '#fbbf24' ) ?: '#fbbf24';
-		$accent_deep   = sanitize_hex_color( $this->props['accent_deep'] ?? '#0f766e' ) ?: '#0f766e';
-		$btn_text_col  = sanitize_hex_color( $this->props['btn_text_color'] ?? '#92400e' ) ?: '#92400e';
-		$label_col     = sanitize_hex_color( $this->props['label_color'] ?? '' ) ?: '';
-		$input_bg      = sanitize_hex_color( $this->props['input_bg'] ?? '' ) ?: '';
-		$input_border  = sanitize_hex_color( $this->props['input_border'] ?? '' ) ?: '';
-		$input_text    = sanitize_hex_color( $this->props['input_text'] ?? '' ) ?: '';
+		$accent        = rawnaq_sanitize_css_color( $this->props['accent_color'] ?? '#fbbf24', '#fbbf24' );
+		$accent_deep   = rawnaq_sanitize_css_color( $this->props['accent_deep'] ?? '#0f766e', '#0f766e' );
+		$btn_text_col  = rawnaq_sanitize_css_color( $this->props['btn_text_color'] ?? '#92400e', '#92400e' );
+		$label_col     = rawnaq_sanitize_css_color( $this->props['label_color'] ?? '', '' );
+		$input_bg      = rawnaq_sanitize_css_color( $this->props['input_bg'] ?? '', '' );
+		$input_border  = rawnaq_sanitize_css_color( $this->props['input_border'] ?? '', '' );
+		$input_text    = rawnaq_sanitize_css_color( $this->props['input_text'] ?? '', '' );
 		$input_radius  = sanitize_text_field( $this->props['input_radius'] ?? '12px' );
 
 		$json_error_html = '';
@@ -511,6 +511,7 @@ class Rawnaq_ET_Smart_Form extends ET_Builder_Module {
 			'inputBorder'       => $input_border,
 			'inputText'         => $input_text,
 			'buttonBg'          => $accent,
+			'accentDeep'        => $accent_deep,
 			'buttonText'        => $btn_text_col,
 			'estimator'         => $estimator_on,
 			'estimatorLabel'    => $estimator_lbl,

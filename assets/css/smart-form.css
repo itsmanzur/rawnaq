@@ -343,6 +343,11 @@
     transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
 }
 
+/* The step script hides these with the hidden attribute; display rules above must not show them. */
+.rawnaq-sf-actions [hidden] {
+    display: none !important;
+}
+
 .rawnaq-sf-submit:focus-visible {
     outline: 2px solid var(--sf-ink);
     outline-offset: 3px;

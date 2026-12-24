@@ -192,6 +192,11 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Added: Bento Grid cells of every type (number, video, testimonial, post) can be made in the block editor; post cells show the real post, testimonial cells add the review data, and cells take their own background and text colours. A ready-made layout fills the grid only after you confirm.
 * Changed: Bento cells made with the older editor keep their blocks and look the same on the site; the sidebar can turn such a cell into a cell with fields, and any cell back into blocks.
 * Fixed: Bento texts keep typed "<" and "&" (all builders); they are escaped when shown.
+* Improved: Smart Form is edited on the canvas, in the same layout as the site: click a field to select it, then type its label, placeholder and help text in place. The block toolbar changes the field type, width and required state and adds a field after it; move, copy and remove buttons sit on the field. The submit button, consent and estimate texts are typed in place too.
+* Added: Smart Form multi-step forms show one step at a time in the block editor (the step dots and Next / Back switch steps), with "Add a step". All field types can be chosen, including choice cards, choice buttons, slider and signature, and "Show only when" picks the field and its answer from lists. The ready-made forms are the same as in Elementor and Divi, and replace the fields only after you confirm.
+* Fixed: Smart Form colours with transparency (rgba) were dropped, and the accent colour set in the block editor or Divi did not reach the form.
+* Fixed: On multi-step Smart Forms the submit button showed on every step instead of only the last one.
+* Fixed: Smart Form labels, placeholders, help texts, the button text and the consent text keep typed "<" (all builders); they are escaped when shown.
 * Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
 
 = 1.9.0 =

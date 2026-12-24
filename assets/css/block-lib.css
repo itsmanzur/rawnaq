@@ -224,3 +224,14 @@
 .rawnaq-bento-apply.components-button {
 	margin-bottom: 12px;
 }
+
+/* Smart Form: notes in the sidebar. */
+.rawnaq-sf-ed-panel-note {
+	margin: 0 0 8px;
+	font-size: 12px;
+	color: #757575;
+}
+
+.rawnaq-sf-ed-apply.components-button {
+	margin-bottom: 16px;
+}

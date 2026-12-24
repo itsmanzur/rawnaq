@@ -138,6 +138,46 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
+        wp_register_script(
+            'rawnaq-block-smart-form',
+            rawnaq_asset_url( 'js/block-smart-form.js' ),
+            [ 'rawnaq-block-lib' ],
+            RAWNAQ_VERSION,
+            true
+        );
+
+        if ( function_exists( 'rawnaq_smart_form_preset_options' ) ) {
+            $sf_presets = [];
+            foreach ( rawnaq_smart_form_preset_options() as $key => $label ) {
+                $pack = rawnaq_smart_form_preset_for_elementor( $key );
+                if ( empty( $pack['fields'] ) ) {
+                    continue;
+                }
+                $fields = array_map(
+                    static function ( $f ) {
+                        // The block stores options one per line.
+                        $f['options'] = implode( "\n", $f['options'] );
+                        return array_intersect_key( $f, array_flip( [ 'id', 'type', 'label', 'placeholder', 'helpText', 'required', 'options', 'width', 'step', 'accept', 'maxMb', 'ratingMax' ] ) );
+                    },
+                    rawnaq_smart_form_normalize_fields( $pack['fields'] )
+                );
+                $sf_presets[ $key ] = [
+                    'label'  => $label,
+                    'fields' => $fields,
+                ];
+            }
+            $rc_keys = function_exists( 'rawnaq_smart_form_recaptcha_keys' ) ? rawnaq_smart_form_recaptcha_keys() : [];
+            wp_localize_script(
+                'rawnaq-block-smart-form',
+                'rawnaqSmartFormBlock',
+                [
+                    'presets'        => $sf_presets,
+                    'hasDefaultWa'   => function_exists( 'rawnaq_get_default_wa_number' ) && '' !== (string) rawnaq_get_default_wa_number(),
+                    'recaptchaReady' => ! empty( $rc_keys['site'] ) && ! empty( $rc_keys['secret'] ),
+                ]
+            );
+        }
+
         if ( function_exists( 'rawnaq_mc_calculators' ) ) {
             wp_localize_script(
                 'rawnaq-block-material-calc',
@@ -170,7 +210,7 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study', 'rawnaq-block-bento' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study', 'rawnaq-block-bento', 'rawnaq-block-smart-form' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 
@@ -1451,11 +1491,11 @@ class Rawnaq_Gutenberg_Loader {
             'waTemplate'            => sanitize_textarea_field( $attributes['waTemplate'] ?? '' ),
             'afterSubmit'           => sanitize_key( $attributes['afterSubmit'] ?? 'message' ),
             'redirectUrl'           => esc_url_raw( $attributes['redirectUrl'] ?? '' ),
-            'submitLabel'           => sanitize_text_field( $attributes['submitLabel'] ?? '' ),
+            'submitLabel'           => rawnaq_plain_text( $attributes['submitLabel'] ?? '' ),
             'successMessage'        => sanitize_text_field( $attributes['successMessage'] ?? '' ),
             'errorMessage'          => sanitize_text_field( $attributes['errorMessage'] ?? '' ),
             'consentEnabled'        => ! empty( $attributes['consentEnabled'] ),
-            'consentText'           => sanitize_text_field( $attributes['consentText'] ?? '' ),
+            'consentText'           => rawnaq_plain_text( $attributes['consentText'] ?? '' ),
             'logSubmissions'        => ! isset( $attributes['logSubmissions'] ) || ! empty( $attributes['logSubmissions'] ),
             'celebrationEffect'     => isset( $attributes['celebrationEffect'] ) ? ! empty( $attributes['celebrationEffect'] ) : false,
             'urlPrefill'            => ! empty( $attributes['urlPrefill'] ),
@@ -1468,42 +1508,44 @@ class Rawnaq_Gutenberg_Loader {
             'mailchimpStatus'       => sanitize_key( $attributes['mailchimpStatus'] ?? 'pending' ),
             'buttonFullWidth'       => ! empty( $attributes['buttonFullWidth'] ),
             'inputSize'             => sanitize_key( $attributes['inputSize'] ?? 'md' ),
-            'labelColor'            => sanitize_hex_color( $attributes['labelColor'] ?? '' ) ?: '',
-            'inputBg'               => sanitize_hex_color( $attributes['inputBg'] ?? '' ) ?: '',
-            'inputBorder'           => sanitize_hex_color( $attributes['inputBorder'] ?? '' ) ?: '',
-            'inputText'             => sanitize_hex_color( $attributes['inputText'] ?? '' ) ?: '',
-            'buttonBg'              => sanitize_hex_color( $attributes['accent'] ?? ( $attributes['buttonBg'] ?? '' ) ) ?: '',
-            'buttonText'            => sanitize_hex_color( $attributes['buttonText'] ?? '' ) ?: '',
-            'radius'                => sanitize_text_field( $attributes['radius'] ?? '12px' ),
+            // Colours go on the form root (.rawnaq-smart-form), which sets its own defaults:
+            // on a parent element they never reached the form.
+            'labelColor'            => rawnaq_sanitize_css_color( $attributes['labelColor'] ?? '', '' ),
+            'inputBg'               => rawnaq_sanitize_css_color( $attributes['inputBg'] ?? '', '' ),
+            'inputBorder'           => rawnaq_sanitize_css_color( $attributes['inputBorder'] ?? '', '' ),
+            'inputText'             => rawnaq_sanitize_css_color( $attributes['inputText'] ?? '', '' ),
+            'buttonBg'              => rawnaq_sanitize_css_color( $attributes['accent'] ?? ( $attributes['buttonBg'] ?? '' ), '#fbbf24' ),
+            'accentDeep'            => rawnaq_sanitize_css_color( $attributes['accentDeep'] ?? '', '#0f766e' ),
+            'buttonText'            => rawnaq_sanitize_css_color( $attributes['buttonText'] ?? '', '#92400e' ),
+            'radius'                => $this->smart_form_radius( $attributes['radius'] ?? '12px' ),
             'formLabel'             => sanitize_text_field( $attributes['formLabel'] ?? '' ),
             'autoResponderEnabled'  => ! empty( $attributes['autoResponderEnabled'] ),
             'autoResponderSubject'  => sanitize_text_field( $attributes['autoResponderSubject'] ?? '' ),
             'autoResponderMessage'  => sanitize_textarea_field( $attributes['autoResponderMessage'] ?? '' ),
             'autoResponderFromName' => sanitize_text_field( $attributes['autoResponderFromName'] ?? '' ),
             'estimator'             => ! empty( $attributes['estimator'] ),
-            'estimatorLabel'        => sanitize_text_field( $attributes['estimatorLabel'] ?? __( 'Estimated total', 'rawnaq' ) ),
+            'estimatorLabel'        => rawnaq_plain_text( $attributes['estimatorLabel'] ?? __( 'Estimated total', 'rawnaq' ) ),
             'estimatorCurrency'     => sanitize_text_field( $attributes['estimatorCurrency'] ?? '$' ),
         ];
 
-        $accent     = sanitize_hex_color( $attributes['accent'] ?? ( $attributes['buttonBg'] ?? '' ) ) ?: '#fbbf24';
-        $deep       = sanitize_hex_color( $attributes['accentDeep'] ?? '' ) ?: '#0f766e';
-        $btn        = sanitize_hex_color( $attributes['buttonText'] ?? '' ) ?: '#92400e';
-        $radius     = sanitize_text_field( $attributes['radius'] ?? '12px' );
-        $input_size = sanitize_key( $attributes['inputSize'] ?? 'md' );
-        $pad_map    = [ 'sm' => '10px 12px', 'md' => '12px 14px', 'lg' => '14px 16px' ];
-        $pad        = $pad_map[ $input_size ] ?? '12px 14px';
-
-        $container_styles = '--sf-accent:' . esc_attr( $accent ) . ';--sf-accent-deep:' . esc_attr( $deep ) . ';--sf-btn-text:' . esc_attr( $btn ) . ';--sf-radius:' . esc_attr( $radius ) . ';--sf-input-pad:' . esc_attr( $pad ) . ';';
-        if ( ! empty( $cfg['inputText'] ) ) {
-            $container_styles .= '--sf-ink:' . esc_attr( $cfg['inputText'] ) . ';';
-        }
-
         ob_start();
-        echo '<div style="' . esc_attr( $container_styles ) . '">';
         $form_id = 'gb-' . absint( get_queried_object_id() ) . '-' . substr( md5( wp_json_encode( $attributes ) ), 0, 12 );
         rawnaq_smart_form_markup( $cfg, $form_id );
-        echo '</div>';
         return ob_get_clean();
+    }
+
+    /**
+     * A corner radius for the Smart Form: a number (pixels) or a CSS length.
+     *
+     * @param mixed $value Radius from the block.
+     * @return string
+     */
+    private function smart_form_radius( $value ) {
+        $value = trim( (string) $value );
+        if ( preg_match( '/^\d+(\.\d+)?$/', $value ) ) {
+            return $value . 'px';
+        }
+        return preg_match( '/^\d+(\.\d+)?(px|rem|em|%)$/', $value ) ? $value : '12px';
     }
 
     public function render_case_study_grid_block( $attributes, $content = '', $block = null ) {

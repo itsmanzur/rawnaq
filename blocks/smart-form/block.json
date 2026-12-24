@@ -202,7 +202,7 @@
 			"margin": true
 		}
 	},
-	"editorScript": "rawnaq-gutenberg-editor",
+	"editorScript": "rawnaq-block-smart-form",
 	"editorStyle": [
 		"rawnaq-smart-form",
 		"rawnaq-blocks-editor"

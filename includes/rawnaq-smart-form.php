@@ -903,9 +903,10 @@ function rawnaq_smart_form_normalize_fields( $fields ) {
 		$out[] = [
 			'id'            => $id,
 			'type'          => $type,
-			'label'         => sanitize_text_field( $f['label'] ?? '' ),
-			'helpText'      => sanitize_text_field( $f['helpText'] ?? ( $f['help_text'] ?? ( $f['help'] ?? '' ) ) ),
-			'placeholder'   => sanitize_text_field( $f['placeholder'] ?? '' ),
+			// Texts keep what was typed ("<" included); every place that shows them escapes them.
+			'label'         => rawnaq_plain_text( $f['label'] ?? '' ),
+			'helpText'      => rawnaq_plain_text( $f['helpText'] ?? ( $f['help_text'] ?? ( $f['help'] ?? '' ) ) ),
+			'placeholder'   => rawnaq_plain_text( $f['placeholder'] ?? '' ),
 			'required'      => ! empty( $f['required'] ) && 'no' !== $f['required'] && 'false' !== $f['required'],
 			'options'       => $options,
 			'width'         => $width,
@@ -3130,9 +3131,9 @@ function rawnaq_smart_form_markup( $cfg, $form_id = '' ) {
 		'redirectUrl'       => esc_url_raw( $cfg['redirectUrl'] ?? '' ),
 		'successMessage'    => sanitize_text_field( $cfg['successMessage'] ?? '' ),
 		'errorMessage'      => sanitize_text_field( $cfg['errorMessage'] ?? '' ),
-		'submitLabel'       => sanitize_text_field( $cfg['submitLabel'] ?? '' ),
+		'submitLabel'       => rawnaq_plain_text( $cfg['submitLabel'] ?? '' ),
 		'consentEnabled'    => ! empty( $cfg['consentEnabled'] ),
-		'consentText'       => sanitize_text_field( $cfg['consentText'] ?? '' ),
+		'consentText'       => rawnaq_plain_text( $cfg['consentText'] ?? '' ),
 		'logSubmissions'    => ! empty( $cfg['logSubmissions'] ),
 		'recaptchaEnabled'  => $recaptcha,
 		'webhookEnabled'    => ! empty( $cfg['webhookEnabled'] ),
@@ -3147,7 +3148,7 @@ function rawnaq_smart_form_markup( $cfg, $form_id = '' ) {
 		'fields'            => $fields,
 		'pageCtx'           => $page_ctx,
 		'estimator'         => ! empty( $cfg['estimator'] ),
-		'estimatorLabel'    => sanitize_text_field( $cfg['estimatorLabel'] ?? ( $cfg['estimator_label'] ?? __( 'Estimated total', 'rawnaq' ) ) ),
+		'estimatorLabel'    => rawnaq_plain_text( $cfg['estimatorLabel'] ?? ( $cfg['estimator_label'] ?? __( 'Estimated total', 'rawnaq' ) ) ),
 		'estimatorCurrency' => sanitize_text_field( $cfg['estimatorCurrency'] ?? ( $cfg['estimator_currency'] ?? '$' ) ),
 		'celebrationEffect'     => $celebration,
 		'urlPrefill'            => $url_prefill,
@@ -3190,6 +3191,9 @@ function rawnaq_smart_form_markup( $cfg, $form_id = '' ) {
 	}
 	if ( ! empty( $cfg['buttonBg'] ) ) {
 		$style_vars .= '--sf-accent:' . esc_attr( $cfg['buttonBg'] ) . ';';
+	}
+	if ( ! empty( $cfg['accentDeep'] ) ) {
+		$style_vars .= '--sf-accent-deep:' . esc_attr( $cfg['accentDeep'] ) . ';';
 	}
 	if ( ! empty( $cfg['buttonText'] ) ) {
 		$style_vars .= '--sf-btn-text:' . esc_attr( $cfg['buttonText'] ) . ';';

@@ -423,3 +423,135 @@
 	margin-top: 16px;
 	text-align: center;
 }
+
+/* ── Smart Form ── */
+
+.rawnaq-sf-editor .rawnaq-sf-ed-field {
+	position: relative;
+	cursor: pointer;
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-field.is-ed-selected {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-field .rawnaq-item-actions {
+	position: absolute;
+	top: -20px;
+	right: 0;
+	z-index: 5;
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-field.is-ed-conditional {
+	border-left: 2px dashed #a5b4fc;
+	padding-left: 8px;
+}
+
+.rawnaq-sf-editor [contenteditable="true"] {
+	cursor: text;
+}
+
+/* Stand-ins for the inputs: they look like the site's inputs but do not take the focus. */
+.rawnaq-sf-editor .rawnaq-sf-ed-box {
+	display: flex;
+	align-items: center;
+	min-height: calc(1.4em + 26px);
+}
+
+.rawnaq-sf-editor .rawnaq-sf-textarea.rawnaq-sf-ed-box {
+	align-items: flex-start;
+	min-height: 110px;
+}
+
+.rawnaq-sf-editor .rawnaq-sf-select.rawnaq-sf-ed-box {
+	justify-content: space-between;
+}
+
+.rawnaq-sf-editor .rawnaq-sf-select.rawnaq-sf-ed-box::after {
+	content: "\25BE";
+	margin-left: 8px;
+	color: var(--sf-muted);
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-ph {
+	flex: 1;
+	min-width: 2em;
+	color: var(--sf-muted);
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-checkbox {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin-top: 2px;
+	border: 1.5px solid var(--sf-line);
+	border-radius: 4px;
+	background: var(--sf-panel);
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-hidden {
+	padding: 6px 10px;
+	border: 1px dashed var(--sf-line);
+	border-radius: 6px;
+	font-size: 12px;
+	color: var(--sf-muted);
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-signature {
+	cursor: inherit;
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-upload {
+	width: 28px;
+	height: 28px;
+	font-size: 28px;
+	color: var(--sf-accent-deep);
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-note {
+	display: inline-block;
+	margin-bottom: 4px;
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: #eef2ff;
+	color: #3730a3;
+	font-size: 11px;
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-empty {
+	grid-column: 1 / -1;
+	margin: 0;
+	padding: 16px;
+	border: 1px dashed var(--sf-line);
+	border-radius: 8px;
+	text-align: center;
+	color: var(--sf-muted);
+}
+
+.rawnaq-sf-editor .rawnaq-sf-step-dot {
+	cursor: pointer;
+}
+
+.rawnaq-sf-editor .rawnaq-sf-step-panel[hidden] {
+	display: none !important;
+}
+
+.rawnaq-sf-editor .rawnaq-sf-ed-nav {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+}
+
+.rawnaq-sf-editor .rawnaq-sf-submit-label {
+	min-width: 4em;
+}
+
+.rawnaq-sf-ed-appender {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 16px;
+}
