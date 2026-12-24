@@ -389,11 +389,12 @@ function rawnaq_case_study_normalize_projects( $projects ) {
 			continue;
 		}
 		$services_raw = $p['services'] ?? '';
+		// Texts keep what was typed ("<" included); the markup escapes them on output.
 		if ( is_array( $services_raw ) ) {
-			$services = array_values( array_filter( array_map( 'sanitize_text_field', $services_raw ) ) );
+			$services = array_values( array_filter( array_map( 'rawnaq_plain_text', $services_raw ) ) );
 		} else {
-			$parts    = array_map( 'trim', explode( ',', (string) $services_raw ) );
-			$services = array_values( array_filter( array_map( 'sanitize_text_field', $parts ) ) );
+			$parts    = explode( ',', is_scalar( $services_raw ) ? (string) $services_raw : '' );
+			$services = array_values( array_filter( array_map( 'rawnaq_plain_text', $parts ) ) );
 		}
 		$featured = ! empty( $p['featured'] ) && 'no' !== $p['featured'] && 'false' !== $p['featured'];
 		$col      = absint( $p['col'] ?? 0 );
@@ -407,7 +408,7 @@ function rawnaq_case_study_normalize_projects( $projects ) {
 		$col = max( 1, min( 4, $col ) );
 		$row = max( 1, min( 3, $row ) );
 
-		$title = sanitize_text_field( $p['title'] ?? '' );
+		$title = rawnaq_plain_text( $p['title'] ?? '' );
 		if ( ! $title ) {
 			$title = sprintf( /* translators: %d: project index */ __( 'Project %d', 'rawnaq' ), $i + 1 );
 		}
@@ -430,15 +431,15 @@ function rawnaq_case_study_normalize_projects( $projects ) {
 			'image'    => $image,
 			'gallery'  => $gallery,
 			'link'     => esc_url_raw( $p['link'] ?? ( $p['url'] ?? '' ) ),
-			'sector'     => sanitize_text_field( $p['sector'] ?? '' ),
+			'sector'     => rawnaq_plain_text( $p['sector'] ?? '' ),
 			'sectorSlug' => sanitize_title( (string) ( $p['sectorSlug'] ?? '' ) ),
-			'size'     => sanitize_text_field( $p['size'] ?? '' ),
-			'budget'   => sanitize_text_field( $p['budget'] ?? '' ),
-			'year'     => sanitize_text_field( $p['year'] ?? '' ),
-			'client'   => sanitize_text_field( $p['client'] ?? '' ),
+			'size'     => rawnaq_plain_text( $p['size'] ?? '' ),
+			'budget'   => rawnaq_plain_text( $p['budget'] ?? '' ),
+			'year'     => rawnaq_plain_text( $p['year'] ?? '' ),
+			'client'   => rawnaq_plain_text( $p['client'] ?? '' ),
 			'services' => $services,
-			'excerpt'  => sanitize_textarea_field( $p['excerpt'] ?? '' ),
-			'detail'   => sanitize_textarea_field( $p['detail'] ?? '' ),
+			'excerpt'  => rawnaq_plain_text( $p['excerpt'] ?? '', true ),
+			'detail'   => rawnaq_plain_text( $p['detail'] ?? '', true ),
 			'featured' => $featured,
 			'col'      => $col,
 			'row'      => $row,
@@ -1271,7 +1272,8 @@ function rawnaq_case_study_render_card( $project, $layout, $hide_budget, $hide_c
 	$card_class = implode( ' ', $card_classes );
 
 	$card_sector   = ! empty( $project['sectorSlug'] ) ? $project['sectorSlug'] : ( $project['sector'] ?? '' );
-	$services_attr = implode( ',', array_map( 'sanitize_text_field', (array) ( $project['services'] ?? [] ) ) );
+	// Same values as the filter buttons (cleaned in rawnaq_case_study_normalize_projects()), so they match.
+	$services_attr = implode( ',', array_map( 'rawnaq_plain_text', (array) ( $project['services'] ?? [] ) ) );
 	// Prefer article when discuss CTA is needed so we can nest a button safely.
 	$use_link = ( 'link' === $click_action && $link && ! $show_discuss );
 	?>

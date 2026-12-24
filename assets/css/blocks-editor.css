@@ -339,3 +339,49 @@
 	margin-top: 12px;
 	text-align: center;
 }
+
+/* ── Case-Study Grid ── */
+
+.rawnaq-cs-editor .rawnaq-cs-card:hover {
+	transform: none;
+}
+
+.rawnaq-cs-editor .rawnaq-cs-card [contenteditable="true"] {
+	cursor: text;
+}
+
+.rawnaq-cs-editor .rawnaq-cs-chip,
+.rawnaq-cs-editor .rawnaq-cs-load-more {
+	cursor: default;
+}
+
+.rawnaq-cs-editor .rawnaq-cs-chip-meta.is-empty {
+	opacity: 0.6;
+}
+
+.rawnaq-cs-editor .rawnaq-cs-badge:empty,
+.rawnaq-cs-editor .rawnaq-cs-badge [data-rich-text-placeholder] {
+	min-width: 4em;
+}
+
+.rawnaq-cs-hint {
+	display: block;
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: #757575;
+}
+
+.rawnaq-cs-editor .rawnaq-cs-card .rawnaq-cs-hint {
+	color: #b45309;
+}
+
+.rawnaq-cs-editor .rawnaq-cs-load-more-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.rawnaq-cs-appender {
+	margin-top: 16px;
+	text-align: center;
+}

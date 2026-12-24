@@ -1107,6 +1107,32 @@ function rawnaq_bento_preset_for_gutenberg( $preset ) {
 }
 
 /**
+ * Clean a plain text value that is escaped when it is printed.
+ *
+ * Unlike sanitize_text_field() it keeps what was typed, "<" and ">" included,
+ * so "Build <fast>" stays whole; the markup must escape it on output.
+ *
+ * @param mixed $value     Input value.
+ * @param bool  $multiline Keep line breaks (runs of spaces still collapse).
+ * @return string
+ */
+function rawnaq_plain_text( $value, $multiline = false ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+	$value = wp_check_invalid_utf8( (string) $value );
+	$value = preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $value );
+	if ( $multiline ) {
+		$value = str_replace( [ "\r\n", "\r" ], "\n", $value );
+		$value = preg_replace( '/[ \t]+/u', ' ', $value );
+		$value = preg_replace( '/ *\n */', "\n", $value );
+	} else {
+		$value = preg_replace( '/\s+/u', ' ', $value );
+	}
+	return trim( (string) $value );
+}
+
+/**
  * Sanitize a CSS colour value that will be printed inside a style attribute.
  *
  * Accepts #hex (3/4/6/8 digits), rgb()/rgba(), hsl()/hsla(), transparent,

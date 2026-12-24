@@ -192,3 +192,24 @@
 .rawnaq-story-chapter-list > .components-button {
 	margin-top: 8px;
 }
+
+/* Case-Study Card: gallery thumbnails in the sidebar. */
+.rawnaq-cs-gallery-thumbs {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.rawnaq-cs-gallery-thumbs img {
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 2px;
+}
+
+.rawnaq-cs-panel-note {
+	margin: 0 0 12px;
+	font-size: 12px;
+	color: #757575;
+}

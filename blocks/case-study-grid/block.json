@@ -111,6 +111,13 @@
 			"default": 18
 		}
 	},
+	"providesContext": {
+		"rawnaq/csLayout": "layout",
+		"rawnaq/csHideBudget": "hideBudget",
+		"rawnaq/csHideClient": "hideClient",
+		"rawnaq/csClickAction": "clickAction",
+		"rawnaq/csDiscussTarget": "discussTarget"
+	},
 	"supports": {
 		"html": false,
 		"anchor": true,
@@ -122,7 +129,7 @@
 			"margin": true
 		}
 	},
-	"editorScript": "rawnaq-gutenberg-editor",
+	"editorScript": "rawnaq-block-case-study",
 	"editorStyle": [
 		"rawnaq-case-study-grid",
 		"rawnaq-blocks-editor"

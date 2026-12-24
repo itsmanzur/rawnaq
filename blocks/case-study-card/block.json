@@ -23,6 +23,10 @@
 			"type": "string",
 			"default": ""
 		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
 		"galleryJson": {
 			"type": "string",
 			"default": "[]"
@@ -84,11 +88,18 @@
 			"default": 1
 		}
 	},
+	"usesContext": [
+		"rawnaq/csLayout",
+		"rawnaq/csHideBudget",
+		"rawnaq/csHideClient",
+		"rawnaq/csClickAction",
+		"rawnaq/csDiscussTarget"
+	],
 	"supports": {
 		"html": false,
 		"reusable": false
 	},
-	"editorScript": "rawnaq-gutenberg-editor",
+	"editorScript": "rawnaq-block-case-study",
 	"editorStyle": [
 		"rawnaq-case-study-grid",
 		"rawnaq-blocks-editor"

@@ -122,6 +122,14 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
+        wp_register_script(
+            'rawnaq-block-case-study',
+            rawnaq_asset_url( 'js/block-case-study.js' ),
+            [ 'rawnaq-block-lib', 'wp-server-side-render' ],
+            RAWNAQ_VERSION,
+            true
+        );
+
         if ( function_exists( 'rawnaq_mc_calculators' ) ) {
             wp_localize_script(
                 'rawnaq-block-material-calc',
@@ -155,7 +163,7 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 
@@ -1171,9 +1179,7 @@ class Rawnaq_Gutenberg_Loader {
             $raw = [];
         }
         // Plain texts keep what was typed, "<" included: the markup escapes them on output.
-        $text = static function ( $value ) {
-            return is_scalar( $value ) ? trim( (string) preg_replace( '/\s+/u', ' ', wp_check_invalid_utf8( (string) $value ) ) ) : '';
-        };
+        $text     = 'rawnaq_plain_text';
         $chapters = [];
         foreach ( $raw as $row ) {
             if ( ! is_array( $row ) ) {
@@ -1373,16 +1379,27 @@ class Rawnaq_Gutenberg_Loader {
             'initialVisible' => isset( $attributes['initialVisible'] ) ? absint( $attributes['initialVisible'] ) : 0,
             'loadChunk'      => absint( $attributes['loadChunk'] ?? 6 ),
             'cardStyle'      => sanitize_key( $attributes['cardStyle'] ?? 'elevated' ),
-            'accent'         => sanitize_hex_color( $attributes['accent'] ?? '' ) ?: '#0f766e',
-            'cardBg'         => sanitize_text_field( $attributes['cardBg'] ?? '' ) ?: '#ffffff',
-            'cardBorder'     => sanitize_text_field( $attributes['cardBorder'] ?? '' ) ?: 'rgba(0,0,0,0.08)',
+            'accent'         => rawnaq_sanitize_css_color( $attributes['accent'] ?? '', '#0f766e' ),
+            'cardBg'         => rawnaq_sanitize_css_color( $attributes['cardBg'] ?? '', '#ffffff' ),
+            'cardBorder'     => rawnaq_sanitize_css_color( $attributes['cardBorder'] ?? '', 'rgba(0,0,0,0.08)' ),
             'textColor'      => $attributes['textColor'] ?? '',
             'radius'         => isset( $attributes['radius'] ) ? absint( $attributes['radius'] ) : 18,
         ];
 
         ob_start();
         rawnaq_case_study_markup( $cfg, 'rawnaq-cs-gb-' . wp_unique_id() );
-        return ob_get_clean();
+        $html = (string) ob_get_clean();
+
+        // The grid prints its own id; the block's HTML anchor replaces it.
+        $anchor = isset( $attributes['anchor'] ) ? sanitize_html_class( $attributes['anchor'] ) : '';
+        if ( '' !== $anchor && class_exists( 'WP_HTML_Tag_Processor' ) ) {
+            $tags = new WP_HTML_Tag_Processor( $html );
+            if ( $tags->next_tag( [ 'class_name' => 'rawnaq-case-study' ] ) ) {
+                $tags->set_attribute( 'id', $anchor );
+                $html = $tags->get_updated_html();
+            }
+        }
+        return $html;
     }
 }
 

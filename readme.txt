@@ -184,6 +184,10 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Fixed: Scroll Story Chapters accent colour, card background, text colour and pin offset set in the block editor or Divi did not reach the site; colours with transparency (rgba) are now kept.
 * Fixed: Scroll Story chapter text with links or bold text now gets the same paragraph styling as plain text, and typed "<" and "&" in titles and text show as typed.
 * Fixed: Some themes showed numbers in front of the Scroll Story navigation dots.
+* Improved: Case-Study Grid is edited on the canvas, in the same layout as the site: each project card shows its cover, sector badge, title, short text and the year, size, budget and client, all typed in place; the filter buttons follow the cards as you type. The card toolbar picks the cover image and the page link, marks a card as featured and adds a project after it; the sidebar holds the popup text, services, gallery and bento size.
+* Added: Case-Study Grid shows the projects from Rawnaq > Case Studies in query mode, marks which cards wait behind "Load more" and hides budgets and clients on the canvas when NDA mode is on.
+* Fixed: Case-Study Grid accent colours with transparency (rgba) were dropped, and the block's HTML anchor did not reach the site.
+* Fixed: Case-study texts keep typed "<" and ">" (all builders); they are escaped when shown.
 * Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
 
 = 1.9.0 =
