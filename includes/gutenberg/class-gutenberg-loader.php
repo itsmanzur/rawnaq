@@ -114,6 +114,14 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
+        wp_register_script(
+            'rawnaq-block-scroll-story',
+            rawnaq_asset_url( 'js/block-scroll-story.js' ),
+            [ 'rawnaq-block-lib' ],
+            RAWNAQ_VERSION,
+            true
+        );
+
         if ( function_exists( 'rawnaq_mc_calculators' ) ) {
             wp_localize_script(
                 'rawnaq-block-material-calc',
@@ -147,7 +155,7 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 
@@ -1162,20 +1170,27 @@ class Rawnaq_Gutenberg_Loader {
         if ( ! is_array( $raw ) ) {
             $raw = [];
         }
+        // Plain texts keep what was typed, "<" included: the markup escapes them on output.
+        $text = static function ( $value ) {
+            return is_scalar( $value ) ? trim( (string) preg_replace( '/\s+/u', ' ', wp_check_invalid_utf8( (string) $value ) ) ) : '';
+        };
         $chapters = [];
         foreach ( $raw as $row ) {
+            if ( ! is_array( $row ) ) {
+                continue;
+            }
             $chapters[] = [
-                'kicker'      => sanitize_text_field( $row['kicker'] ?? '' ),
-                'title'       => sanitize_text_field( $row['title'] ?? '' ),
+                'kicker'      => $text( $row['kicker'] ?? '' ),
+                'title'       => $text( $row['title'] ?? '' ),
                 'body'        => wp_kses_post( $row['body'] ?? '' ),
                 'image'       => esc_url_raw( $row['image'] ?? '' ),
-                'imageAlt'    => sanitize_text_field( $row['imageAlt'] ?? '' ),
+                'imageAlt'    => $text( $row['imageAlt'] ?? '' ),
                 'video'       => esc_url_raw( $row['video'] ?? '' ),
                 'anchor'      => sanitize_title( $row['anchor'] ?? '' ),
-                'caption'     => sanitize_text_field( $row['caption'] ?? '' ),
-                'ctaText'     => sanitize_text_field( $row['ctaText'] ?? '' ),
+                'caption'     => $text( $row['caption'] ?? '' ),
+                'ctaText'     => $text( $row['ctaText'] ?? '' ),
                 'ctaUrl'      => esc_url_raw( $row['ctaUrl'] ?? '' ),
-                'ctaExt'      => false,
+                'ctaExt'      => ! empty( $row['ctaNewTab'] ),
                 'ctaNof'      => false,
                 'projectId'   => sanitize_text_field( $row['projectId'] ?? '' ),
                 'projectSlug' => sanitize_title( $row['projectSlug'] ?? '' ),
@@ -1186,12 +1201,9 @@ class Rawnaq_Gutenberg_Loader {
         }
 
         $side   = ( ( $attributes['mediaSide'] ?? 'left' ) === 'right' ) ? 'right' : 'left';
-        $accent = sanitize_hex_color( $attributes['accent'] ?? '' );
-        if ( ! $accent ) {
-            $accent = '#0f766e';
-        }
-        $card_bg    = sanitize_text_field( $attributes['cardBg'] ?? '' );
-        $text_color = sanitize_text_field( $attributes['textColor'] ?? '' );
+        $accent     = rawnaq_sanitize_css_color( $attributes['accent'] ?? '', '#0f766e' );
+        $card_bg    = rawnaq_sanitize_css_color( $attributes['cardBg'] ?? '', '' );
+        $text_color = rawnaq_sanitize_css_color( $attributes['textColor'] ?? '', '' );
         $pin_top    = absint( $attributes['pinTop'] ?? 96 );
         $pin_top    = max( 40, min( 180, $pin_top ) );
 
@@ -1202,18 +1214,17 @@ class Rawnaq_Gutenberg_Loader {
             'show_progress' => ! empty( $attributes['showProgress'] ),
         ];
 
-        $style_vars = sprintf( '--story-accent: %1$s; --story-pin-top: %2$dpx;', esc_attr( $accent ), (int) $pin_top );
+        $style_vars = sprintf( '--story-accent: %1$s; --story-pin-top: %2$dpx;', $accent, (int) $pin_top );
         if ( $card_bg ) {
-            $style_vars .= sprintf( ' --story-card-bg: %s;', esc_attr( $card_bg ) );
+            $style_vars .= sprintf( ' --story-card-bg: %s;', $card_bg );
         }
         if ( $text_color ) {
-            $style_vars .= sprintf( ' --story-ink: %s;', esc_attr( $text_color ) );
+            $style_vars .= sprintf( ' --story-ink: %s;', $text_color );
         }
+        $options['style_vars'] = $style_vars;
 
         ob_start();
-        printf( '<div style="%s">', esc_attr( $style_vars ) );
         rawnaq_scroll_story_markup( $chapters, $side, $options );
-        echo '</div>';
         return ob_get_clean();
     }
 

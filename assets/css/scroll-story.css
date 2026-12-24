@@ -268,6 +268,13 @@
     padding: 0;
 }
 
+/* Themes style list items inside content (numbers, padding). */
+.rawnaq-story-dots > li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
 .rawnaq-story-dot {
     display: inline-flex;
     align-items: center;

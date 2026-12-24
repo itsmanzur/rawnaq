@@ -181,18 +181,13 @@ class Rawnaq_ET_Scroll_Story extends ET_Builder_Module {
 			'media_ratio'   => $media_ratio,
 			'show_counter'  => $show_counter,
 			'show_progress' => $show_progress,
+			'style_vars'    => sprintf( '--story-accent: %1$s; --story-pin-top: %2$dpx;', $accent_color, (int) $pin_top ),
 		];
 
 		ob_start();
-		printf(
-			'<div style="--story-accent: %1$s; --story-pin-top: %2$dpx;">',
-			esc_attr( $accent_color ),
-			(int) $pin_top
-		);
 		if ( function_exists( 'rawnaq_scroll_story_markup' ) ) {
 			rawnaq_scroll_story_markup( $chapters, $side, $options );
 		}
-		echo '</div>';
 		return ob_get_clean();
 	}
 }

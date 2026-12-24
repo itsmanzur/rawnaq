@@ -179,6 +179,11 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Added: Scroll Sync Timeline shows posts from the server in query mode, marks where "Load more" starts, offers the dotted line, the step icon picker and image alt text, and asks before a ready-made set replaces the steps.
 * Fixed: Line breaks in a Scroll Sync Timeline step description now show on the site (all builders).
 * Fixed: A Scroll Sync Timeline block in query mode printed its schema outside the block, which also broke its preview in the block editor.
+* Improved: Scroll Story Chapters is edited on the canvas, in the same layout as the site: type the chapter tag, title, text (with bold, italic and links), caption and button text in place; click a chapter or its dot to show its picture in the pinned column; move, copy, remove and add chapters, and pick the image and button link from the block toolbar.
+* Added: Scroll Story Chapters button links can open in a new tab; the editor shows the chapter video, image alt text, anchor and Case Study link in the sidebar.
+* Fixed: Scroll Story Chapters accent colour, card background, text colour and pin offset set in the block editor or Divi did not reach the site; colours with transparency (rgba) are now kept.
+* Fixed: Scroll Story chapter text with links or bold text now gets the same paragraph styling as plain text, and typed "<" and "&" in titles and text show as typed.
+* Fixed: Some themes showed numbers in front of the Scroll Story navigation dots.
 * Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
 
 = 1.9.0 =

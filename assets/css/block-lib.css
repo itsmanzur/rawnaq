@@ -166,3 +166,29 @@
 .rawnaq-tl-presets .components-button {
 	margin-top: 8px;
 }
+
+/* Scroll Story: chapter list in the sidebar. */
+.rawnaq-story-chapter-list__row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 4px;
+}
+
+.rawnaq-story-chapter-list__label.components-button {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	justify-content: flex-start;
+}
+
+.rawnaq-story-chapter-list__row .rawnaq-item-actions {
+	border-color: #ddd;
+	box-shadow: none;
+}
+
+.rawnaq-story-chapter-list > .components-button {
+	margin-top: 8px;
+}

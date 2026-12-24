@@ -61,7 +61,8 @@ function rawnaq_default_modules() {
  *
  * @param array  $chapters List of chapter arrays (title, body, kicker, image, caption, ctaText, ctaUrl, ctaExt, ctaNof).
  * @param string $side     left|right for pinned media.
- * @param array  $options  Optional display settings (style, media_ratio, show_counter, show_progress).
+ * @param array  $options  Optional display settings (card_style, media_ratio, show_counter, show_progress,
+ *                         style_vars: CSS custom properties for the root, such as --story-accent).
  */
 function rawnaq_scroll_story_markup( $chapters, $side = 'left', $options = [] ) {
 	if ( ! is_array( $chapters ) || ! $chapters ) {
@@ -87,7 +88,12 @@ function rawnaq_scroll_story_markup( $chapters, $side = 'left', $options = [] ) 
 	];
 	$layout_class = 'rawnaq-story-layout' . ( 'right' === $side ? ' is-media-right' : '' );
 	?>
-	<div class="<?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>" data-theme="<?php echo esc_attr( $theme_style ); ?>">
+	<?php
+	// The variables go on the root itself: .rawnaq-story declares its own
+	// defaults, which would hide values set on a parent element.
+	$style_vars = isset( $options['style_vars'] ) ? trim( (string) $options['style_vars'] ) : '';
+	?>
+	<div class="<?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>" data-theme="<?php echo esc_attr( $theme_style ); ?>"<?php echo '' !== $style_vars ? ' style="' . esc_attr( $style_vars ) . '"' : ''; ?>>
 		<div class="<?php echo esc_attr( $layout_class ); ?>">
 			<aside class="rawnaq-story-pin">
 				<?php if ( $show_counter || $show_progress ) : ?>
@@ -189,10 +195,13 @@ function rawnaq_scroll_story_markup( $chapters, $side = 'left', $options = [] ) 
 								<?php
 								// Allow safe rich HTML (links, emphasis, lists) in chapter body.
 								$body_html = $ch['body'];
-								if ( false === strpos( $body_html, '<' ) ) {
+								if ( false === strpos( $body_html, '<' ) && false === strpos( $body_html, '&' ) ) {
 									$body_html = wpautop( esc_html( $body_html ) );
-								} else {
+								} elseif ( preg_match( '/<\/?(p|div|ul|ol|li|h[1-6]|blockquote|table|figure|pre|hr)\b/i', $body_html ) ) {
 									$body_html = wp_kses_post( $body_html );
+								} else {
+									// Inline HTML only (bold, links, line breaks): wrap it in paragraphs like plain text.
+									$body_html = wpautop( wp_kses_post( $body_html ) );
 								}
 								echo '<div class="rawnaq-story-body">' . $body_html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized via wp_kses_post / esc_html above.
 								?>
