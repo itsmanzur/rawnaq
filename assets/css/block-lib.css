@@ -70,3 +70,42 @@
 	font-size: 16px;
 	line-height: 1;
 }
+
+/* ── Hub Diagram: card list in the sidebar ── */
+.rawnaq-hub-card-list {
+	margin-bottom: 16px;
+}
+
+.rawnaq-hub-card-list__title {
+	margin: 0 0 6px;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.rawnaq-hub-card-list__row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 4px;
+}
+
+.rawnaq-hub-card-list__swatch {
+	flex: 0 0 4px;
+	align-self: stretch;
+	border-radius: 2px;
+}
+
+.rawnaq-hub-card-list__label.components-button {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	justify-content: flex-start;
+}
+
+.rawnaq-hub-card-list__row .rawnaq-item-actions {
+	border-color: #ddd;
+	box-shadow: none;
+}

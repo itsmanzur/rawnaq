@@ -90,6 +90,14 @@ class Rawnaq_Gutenberg_Loader {
             RAWNAQ_VERSION,
             true
         );
+        wp_register_script(
+            'rawnaq-block-hub-diagram',
+            rawnaq_asset_url( 'js/block-hub-diagram.js' ),
+            [ 'rawnaq-block-lib', 'rawnaq-hub-diagram' ],
+            RAWNAQ_VERSION,
+            true
+        );
+
         if ( function_exists( 'rawnaq_mc_calculators' ) ) {
             wp_localize_script(
                 'rawnaq-block-material-calc',
@@ -115,7 +123,6 @@ class Rawnaq_Gutenberg_Loader {
                 $wp_deps,
                 [
                     'rawnaq-block-lib',
-                    'rawnaq-hub-diagram',
                     'rawnaq-flow-chart',
                     'rawnaq-scroll-progress-toc',
                     'rawnaq-bento-grid',
@@ -125,7 +132,7 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 
@@ -295,33 +302,45 @@ class Rawnaq_Gutenberg_Loader {
         $top = json_decode( $attributes['topNodesJson'], true ) ?: [];
         $bot = json_decode( $attributes['botNodesJson'], true ) ?: [];
 
-        $map = function( $nodes ) {
+        // Each row gets its own id prefix, so hovering a top card does not
+        // also light up the bottom card with the same number.
+        $map = function( $nodes, $prefix ) {
             $out = [];
             foreach( $nodes as $i => $n ) {
+                if ( ! is_array( $n ) ) {
+                    continue;
+                }
                 $out[] = [
-                    'id'        => 'n' . $i,
+                    'id'        => $prefix . $i,
                     'label'     => $n['label'] ?? '',
                     'desc'      => $n['desc'] ?? '',
                     'badge'     => $n['badge'] ?? '',
-                    'color'     => $n['color'] ?? '#E8793A',
-                    'cardBg'    => $n['cardBg'] ?? '#ffffff',
-                    'cardColor' => $n['cardColor'] ?? '#1a1a1a',
+                    'color'     => rawnaq_sanitize_css_color( $n['color'] ?? '', '#E8793A' ),
+                    'cardBg'    => rawnaq_sanitize_css_color( $n['cardBg'] ?? '', '#ffffff' ),
+                    'cardColor' => rawnaq_sanitize_css_color( $n['cardColor'] ?? '', '#1a1a1a' ),
                     'icon'      => $n['icon'] ?? '',
-                    'link'      => $n['link'] ?? '',
-                    'target'    => $n['target'] ?? '_self',
+                    'link'      => esc_url_raw( $n['link'] ?? '' ),
+                    'target'    => ( $n['target'] ?? '' ) === '_blank' ? '_blank' : '_self',
                 ];
             }
             return $out;
         };
 
+        // The site script puts a dashicons-* value into a class attribute with
+        // innerHTML, so keep only class characters there.
+        $center_icon = (string) ( $attributes['centerIcon'] ?? '' );
+        if ( 0 === strpos( $center_icon, 'dashicons-' ) ) {
+            $center_icon = preg_replace( '/[^A-Za-z0-9_\- ]/', '', $center_icon );
+        }
+
         $cfg = [
             'centerTitle'     => $attributes['centerTitle'] ?? 'STUDY 2D & 3D',
             'centerSubtitle'  => $attributes['centerSubtitle'] ?? '',
-            'centerIcon'      => $attributes['centerIcon'] ?? '',
-            'lineColor'       => $attributes['lineColor'] ?? '#c2c2c2',
-            'seg1Color'       => $attributes['seg1Color'] ?? '#E8793A',
-            'seg2Color'       => $attributes['seg2Color'] ?? '#D4A92A',
-            'seg3Color'       => $attributes['seg3Color'] ?? '#26B8B8',
+            'centerIcon'      => $center_icon,
+            'lineColor'       => rawnaq_sanitize_css_color( $attributes['lineColor'] ?? '', '#c2c2c2' ),
+            'seg1Color'       => rawnaq_sanitize_css_color( $attributes['seg1Color'] ?? '', '#E8793A' ),
+            'seg2Color'       => rawnaq_sanitize_css_color( $attributes['seg2Color'] ?? '', '#D4A92A' ),
+            'seg3Color'       => rawnaq_sanitize_css_color( $attributes['seg3Color'] ?? '', '#26B8B8' ),
             'cardShape'       => $attributes['cardShape'] ?? 'rect',
             'lineStyle'       => $attributes['lineStyle'] ?? 'solid',
             'lineCurve'       => $attributes['lineCurve'] ?? 'orthogonal',
@@ -332,16 +351,18 @@ class Rawnaq_Gutenberg_Loader {
             'layoutFlow'      => $attributes['layoutFlow'] ?? 'horizontal',
             'importJson'      => $attributes['importJson'] ?? '',
             'export'          => ! isset( $attributes['showExport'] ) || ! empty( $attributes['showExport'] ),
-            'top'             => $map( $top ),
-            'bottom'          => $map( $bot ),
+            'top'             => $map( $top, 't' ),
+            'bottom'          => $map( $bot, 'b' ),
         ];
+        $height = max( 300, min( 1200, absint( $attributes['height'] ?? 540 ) ) );
 
-        $unique_id = 'gb-hub-' . wp_generate_uuid4();
+        // The block's HTML anchor, when set, wins over the generated id.
+        $unique_id = ! empty( $attributes['anchor'] ) ? $attributes['anchor'] : 'gb-hub-' . wp_generate_uuid4();
         ob_start();
         ?>
         <div class="hub-diagram-host"
              id="<?php echo esc_attr( $unique_id ); ?>"
-             style="height: <?php echo esc_attr( $attributes['height'] ); ?>px;"
+             style="height: <?php echo esc_attr( $height ); ?>px;"
              data-hub="<?php echo esc_attr( wp_json_encode( $cfg ) ); ?>">
         </div>
         <?php

@@ -166,6 +166,11 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Fixed: With the content at the top, the 3D Tilt Card title no longer runs under the icon and badge.
 * Improved: Material Quantity Calculator works in the block editor exactly as on the site (tabs, unit switch, live results); the title, intro and quote button text are typed in place, and the quote button and its link are in the block toolbar.
 * Fixed: Material Quantity Calculator accent colours with transparency (rgba) were dropped; the block's anchor and margin now reach the site.
+* Improved: Hub Diagram is edited on the live diagram: click a card or the centre circle to select it, then click its text to type. The block toolbar moves a card, sends it to the other row, copies, removes and links it, and adds new cards.
+* Added: Hub Diagram card description, badge and icon picker, step numbers, line path, pulse ring and per-card colours with transparency in the block editor.
+* Fixed: Hub Diagram cards in the top and bottom rows shared ids, so hovering one card also lit up its twin in the other row.
+* Fixed: Hub Diagram colours with transparency (rgba) are kept on the site, and the block's anchor and margin now reach it.
+* Security: Hub Diagram card links, colours and the centre icon are cleaned before they reach the page.
 * Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
 
 = 1.9.0 =

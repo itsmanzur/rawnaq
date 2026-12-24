@@ -106,7 +106,7 @@
 			"margin": true
 		}
 	},
-	"editorScript": "rawnaq-gutenberg-editor",
+	"editorScript": "rawnaq-block-hub-diagram",
 	"editorStyle": [
 		"rawnaq-hub-diagram",
 		"rawnaq-blocks-editor"
