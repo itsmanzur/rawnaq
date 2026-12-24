@@ -98,6 +98,14 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
+        wp_register_script(
+            'rawnaq-block-flow-chart',
+            rawnaq_asset_url( 'js/block-flow-chart.js' ),
+            [ 'rawnaq-block-lib', 'rawnaq-flow-chart', 'wp-api-fetch' ],
+            RAWNAQ_VERSION,
+            true
+        );
+
         if ( function_exists( 'rawnaq_mc_calculators' ) ) {
             wp_localize_script(
                 'rawnaq-block-material-calc',
@@ -123,7 +131,6 @@ class Rawnaq_Gutenberg_Loader {
                 $wp_deps,
                 [
                     'rawnaq-block-lib',
-                    'rawnaq-flow-chart',
                     'rawnaq-scroll-progress-toc',
                     'rawnaq-bento-grid',
                 ]
@@ -132,7 +139,7 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 
@@ -921,16 +928,16 @@ class Rawnaq_Gutenberg_Loader {
         if ( ! in_array( $avatar_fit, [ 'cover', 'contain', 'fill' ], true ) ) {
             $avatar_fit = 'cover';
         }
-        $avatar_bg     = sanitize_hex_color( $attributes['avatarBg'] ?? '' ) ?: '#FEF3C7';
-        $avatar_icon_c = sanitize_hex_color( $attributes['avatarIconColor'] ?? '' ) ?: '#92400E';
-        $avatar_border = sanitize_hex_color( $attributes['avatarBorderColor'] ?? '' ) ?: 'transparent';
+        $avatar_bg     = rawnaq_sanitize_css_color( $attributes['avatarBg'] ?? '', '#FEF3C7' );
+        $avatar_icon_c = rawnaq_sanitize_css_color( $attributes['avatarIconColor'] ?? '', '#92400E' );
+        $avatar_border = rawnaq_sanitize_css_color( $attributes['avatarBorderColor'] ?? '', 'transparent' );
         $has_shadow    = ! empty( $attributes['avatarShadow'] );
 
-        $accent     = sanitize_hex_color( $attributes['accentColor'] ?? '' ) ?: '#FBBF24';
-        $root_from  = sanitize_hex_color( $attributes['rootColorFrom'] ?? '' ) ?: '#4338CA';
-        $root_to    = sanitize_hex_color( $attributes['rootColorTo'] ?? '' ) ?: '#7C3AED';
-        $line_color = sanitize_hex_color( $attributes['lineColor'] ?? '' ) ?: '#E6E2F0';
-        $node_bg    = sanitize_hex_color( $attributes['nodeBg'] ?? '' ) ?: '#ffffff';
+        $accent     = rawnaq_sanitize_css_color( $attributes['accentColor'] ?? '', '#FBBF24' );
+        $root_from  = rawnaq_sanitize_css_color( $attributes['rootColorFrom'] ?? '', '#4338CA' );
+        $root_to    = rawnaq_sanitize_css_color( $attributes['rootColorTo'] ?? '', '#7C3AED' );
+        $line_color = rawnaq_sanitize_css_color( $attributes['lineColor'] ?? '', '#E6E2F0' );
+        $node_bg    = rawnaq_sanitize_css_color( $attributes['nodeBg'] ?? '', '#ffffff' );
         $node_radius = max( 0, min( 40, absint( $attributes['nodeRadius'] ?? 14 ) ) );
 
         $style = sprintf(

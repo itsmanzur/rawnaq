@@ -118,3 +118,61 @@
 	font-size: 12px;
 	color: #757575;
 }
+
+/* ── Flow Chart ── */
+
+.rawnaq-flow-editor .rawnaq-flow-node {
+	cursor: pointer;
+}
+
+/* After the first draw, redraws show at once instead of fading in again. */
+.rawnaq-flow-chart.rawnaq-flow-settled .rawnaq-flow-node {
+	opacity: 1;
+	transform: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rawnaq-flow-chart.rawnaq-flow-settled .rawnaq-flow-connectors path {
+	stroke-dashoffset: 0 !important;
+	transition: none;
+}
+
+.rawnaq-flow-chart.rawnaq-flow-settled .rawnaq-flow-connectors:not(.path-dashed) path {
+	stroke-dasharray: none;
+}
+
+.rawnaq-flow-editor .rawnaq-flow-node.rawnaq-flow-selected {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 3px;
+}
+
+.rawnaq-flow-editor .rawnaq-flow-selected .rawnaq-flow-title,
+.rawnaq-flow-editor .rawnaq-flow-selected .rawnaq-flow-role {
+	cursor: text;
+}
+
+.rawnaq-flow-editor .rawnaq-flow-typing {
+	min-width: 2ch;
+	outline: 1px dashed currentColor;
+	outline-offset: 2px;
+	cursor: text;
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+.rawnaq-flow-chart.is-freeform-editing .rawnaq-flow-node {
+	cursor: move;
+	touch-action: none;
+}
+
+.rawnaq-flow-editor .rawnaq-flow-node.rawnaq-flow-dragging {
+	z-index: 20;
+	box-shadow: 0 12px 28px rgba(30, 27, 46, 0.22);
+	transition: none;
+}
+
+.rawnaq-flow-hint {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: #757575;
+}

@@ -171,6 +171,10 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Fixed: Hub Diagram cards in the top and bottom rows shared ids, so hovering one card also lit up its twin in the other row.
 * Fixed: Hub Diagram colours with transparency (rgba) are kept on the site, and the block's anchor and margin now reach it.
 * Security: Hub Diagram card links, colours and the centre icon are cleaned before they reach the page.
+* Improved: Flow Chart is edited on the live chart: click a node to select it, then click its title or role to type. The block toolbar adds child and sibling nodes, reorders, copies, removes, links, adds an image and marks decision nodes; removing a node keeps its children under its parent.
+* Added: In freeform Flow Charts, drag a node to place it. Renaming a node ID keeps the nodes under it attached. In WordPress users mode the editor shows the real users.
+* Fixed: Flow Chart colours with transparency, rgb or hsl were dropped on the site.
+* Changed: Flow Chart zoom and pan are off in the block editor (they stay on for visitors), so scrolling the editor no longer zooms the chart.
 * Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
 
 = 1.9.0 =

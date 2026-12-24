@@ -130,7 +130,7 @@
 			"margin": true
 		}
 	},
-	"editorScript": "rawnaq-gutenberg-editor",
+	"editorScript": "rawnaq-block-flow-chart",
 	"editorStyle": [
 		"rawnaq-flow-chart",
 		"rawnaq-blocks-editor"

@@ -109,3 +109,29 @@
 	border-color: #ddd;
 	box-shadow: none;
 }
+
+/* ── Flow Chart: node list in the sidebar ── */
+.rawnaq-flow-node-list__row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 4px;
+}
+
+.rawnaq-flow-node-list__label.components-button {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	justify-content: flex-start;
+}
+
+.rawnaq-flow-node-list__row .rawnaq-item-actions {
+	border-color: #ddd;
+	box-shadow: none;
+}
+
+.rawnaq-flow-node-list > .components-button {
+	margin-top: 8px;
+}
