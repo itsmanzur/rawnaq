@@ -410,8 +410,8 @@ function rawnaq_dock_wa_config( array $a ): array {
 		$number = sanitize_text_field( $field( 'number' ) );
 
 		$agents[] = [
-			'name'   => sanitize_text_field( $field( 'name' ) ),
-			'role'   => sanitize_text_field( $field( 'role' ) ),
+			'name'   => rawnaq_plain_text( $field( 'name' ) ),
+			'role'   => rawnaq_plain_text( $field( 'role' ) ),
 			'number' => $number ? $number : $default_number,
 			'avatar' => $field( 'avatar' ) ? esc_url_raw( $field( 'avatar' ) ) : '',
 			'msg'    => $area( $field( 'msg' ) ),
@@ -441,7 +441,7 @@ function rawnaq_dock_wa_config( array $a ): array {
 		'desktopAction'    => $desktop,
 		'triggerDelay'     => absint( $a['triggerDelay'] ?? 0 ),
 		'triggerScroll'    => min( 100, absint( $a['triggerScroll'] ?? 0 ) ),
-		'greetingText'     => $text( 'greetingText' ),
+		'greetingText'     => rawnaq_plain_text( $a['greetingText'] ?? '' ),
 		'trackClicks'      => ! isset( $a['trackClicks'] ) || ! empty( $a['trackClicks'] ),
 		'statusOverride'   => function_exists( 'rawnaq_dock_get_status_override' ) ? rawnaq_dock_get_status_override() : 'auto',
 	];

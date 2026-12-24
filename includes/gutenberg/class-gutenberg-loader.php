@@ -178,6 +178,33 @@ class Rawnaq_Gutenberg_Loader {
             );
         }
 
+        wp_register_script(
+            'rawnaq-block-floating-dock',
+            rawnaq_asset_url( 'js/block-floating-dock.js' ),
+            [ 'rawnaq-block-lib' ],
+            RAWNAQ_VERSION,
+            true
+        );
+
+        if ( function_exists( 'rawnaq_dock_timezone_options' ) ) {
+            $dock_zones = [];
+            foreach ( rawnaq_dock_timezone_options() as $value => $label ) {
+                $dock_zones[] = [
+                    'value' => (string) $value,
+                    'label' => $label,
+                ];
+            }
+            wp_localize_script(
+                'rawnaq-block-floating-dock',
+                'rawnaqDockBlock',
+                [
+                    'timezones'     => $dock_zones,
+                    'defaultAvatar' => rawnaq_asset_url( 'img/default-avatar.svg' ),
+                    'hasDefaultWa'  => function_exists( 'rawnaq_get_default_wa_number' ) && '' !== (string) rawnaq_get_default_wa_number(),
+                ]
+            );
+        }
+
         if ( function_exists( 'rawnaq_mc_calculators' ) ) {
             wp_localize_script(
                 'rawnaq-block-material-calc',
@@ -210,7 +237,7 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study', 'rawnaq-block-bento', 'rawnaq-block-smart-form' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study', 'rawnaq-block-bento', 'rawnaq-block-smart-form', 'rawnaq-block-floating-dock' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 

@@ -211,7 +211,7 @@
 		"html": false,
 		"anchor": true
 	},
-	"editorScript": "rawnaq-gutenberg-editor",
+	"editorScript": "rawnaq-block-floating-dock",
 	"editorStyle": [
 		"rawnaq-floating-dock",
 		"rawnaq-blocks-editor"

@@ -197,6 +197,10 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Fixed: Smart Form colours with transparency (rgba) were dropped, and the accent colour set in the block editor or Divi did not reach the form.
 * Fixed: On multi-step Smart Forms the submit button showed on every step instead of only the last one.
 * Fixed: Smart Form labels, placeholders, help texts, the button text and the consent text keep typed "<" (all builders); they are escaped when shown.
+* Improved: Floating Dock is edited on the canvas: the dock is shown in a frame that stands for the page, at the position and with the colours it has on the site. Click an item to select it and type its label in the tooltip; the block toolbar picks its icon and link and adds an item after it, and move, copy and remove buttons sit above the dock.
+* Improved: In WhatsApp mode the canvas shows the agent list, the other channel buttons, the main button and the greeting as visitors see them; agent names, roles and the greeting are typed in place, and the toolbar adds agents and picks their pictures. Business hours use time fields, and the timezone list is the same as in Elementor and Divi.
+* Added: Floating Dock items can ask search engines not to follow their link (nofollow) in the block editor.
+* Fixed: WhatsApp agent names, roles and the greeting keep typed "<" (all builders); before, part of the text was cut or shown as "&lt;".
 * Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
 
 = 1.9.0 =

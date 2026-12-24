@@ -235,3 +235,30 @@
 .rawnaq-sf-ed-apply.components-button {
 	margin-bottom: 16px;
 }
+
+/* ── Floating Dock: sidebar ── */
+.rawnaq-dock-ed-panel-note {
+	margin: 0 0 12px;
+	font-size: 12px;
+	color: #757575;
+}
+
+.rawnaq-dock-ed-day {
+	margin-bottom: 8px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.rawnaq-dock-ed-day__hours {
+	display: flex;
+	gap: 8px;
+}
+
+.rawnaq-dock-ed-day__hours > * {
+	flex: 1;
+}
+
+.rawnaq-dock-ed-icon-popover {
+	width: 280px;
+	padding: 12px;
+}
