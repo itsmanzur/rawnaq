@@ -106,6 +106,14 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
+        wp_register_script(
+            'rawnaq-block-scroll-timeline',
+            rawnaq_asset_url( 'js/block-scroll-timeline.js' ),
+            [ 'rawnaq-block-lib', 'wp-server-side-render' ],
+            RAWNAQ_VERSION,
+            true
+        );
+
         if ( function_exists( 'rawnaq_mc_calculators' ) ) {
             wp_localize_script(
                 'rawnaq-block-material-calc',
@@ -139,7 +147,7 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 
@@ -162,7 +170,7 @@ class Rawnaq_Gutenberg_Loader {
                     $tl_presets[ $key ] = $pack;
                 }
             }
-            wp_localize_script( 'rawnaq-gutenberg-editor', 'rawnaqTimelinePresets', $tl_presets );
+            wp_localize_script( 'rawnaq-block-scroll-timeline', 'rawnaqTimelinePresets', $tl_presets );
         }
     }
 
@@ -636,11 +644,16 @@ class Rawnaq_Gutenberg_Loader {
             '--tl-bullet-size'      => max( 16, min( 48, absint( $attributes['bulletSize'] ?? 28 ) ) ) . 'px',
             '--tl-item-pad-y'       => max( 8, min( 80, absint( $attributes['itemGap'] ?? 20 ) ) ) . 'px',
         ];
+        // A render callback must return its output: echoed JSON-LD would land
+        // outside the block and break the editor's server preview.
+        $schema = '';
         if ( 'query' === $source && function_exists( 'rawnaq_schema_print' ) && function_exists( 'rawnaq_schema_timeline' ) ) {
+            ob_start();
             rawnaq_schema_print( rawnaq_schema_timeline( $steps ), 'timeline' );
+            $schema = (string) ob_get_clean();
         }
 
-        return rawnaq_timeline_markup( $steps, [
+        return $schema . rawnaq_timeline_markup( $steps, [
             'layout'          => $attributes['layout'] ?? 'alternating',
             'skin'            => $attributes['skin'] ?? 'classic',
             'node_style'      => $node_style,

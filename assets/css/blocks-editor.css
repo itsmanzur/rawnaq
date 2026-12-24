@@ -176,3 +176,92 @@
 	font-size: 12px;
 	color: #757575;
 }
+
+/* ── Scroll Sync Timeline ── */
+
+/* The editor shows every step at once, with the line half filled. */
+.rawnaq-tl-editor.rawnaq-timeline-wrapper:not(.layout-horizontal) .rawnaq-timeline-line-active {
+	height: 30%;
+}
+
+.rawnaq-tl-editor.rawnaq-timeline-wrapper.layout-horizontal .rawnaq-timeline-line-active {
+	width: 30%;
+}
+
+.rawnaq-tl-editor .rawnaq-timeline-card {
+	position: relative;
+}
+
+.rawnaq-tl-editor .rawnaq-timeline-item {
+	cursor: pointer;
+}
+
+.rawnaq-tl-editor .rawnaq-timeline-item.rawnaq-tl-selected .rawnaq-timeline-card {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 2px;
+}
+
+.rawnaq-tl-editor .rawnaq-timeline-card .rawnaq-item-actions {
+	position: absolute;
+	top: -16px;
+	right: 12px;
+}
+
+.rawnaq-tl-editor .rawnaq-timeline-item.right-item .rawnaq-timeline-card .rawnaq-item-actions,
+.rawnaq-tl-editor .rawnaq-timeline-item.h-item .rawnaq-timeline-card .rawnaq-item-actions {
+	right: auto;
+	left: 12px;
+}
+
+.rawnaq-tl-editor [contenteditable="true"] {
+	cursor: text;
+}
+
+.rawnaq-tl-editor .rawnaq-timeline-cta.is-unlinked {
+	outline: 1px dashed #d97706;
+	outline-offset: 3px;
+}
+
+.rawnaq-tl-cta-hint {
+	display: block;
+	margin-top: 6px;
+	font-size: 12px;
+	color: #b45309;
+}
+
+.rawnaq-tl-fold {
+	position: relative;
+	z-index: 3;
+	width: 100%;
+	margin: 6px 0;
+	padding: 6px 0;
+	border-top: 1px dashed #94a3b8;
+	text-align: center;
+	font-size: 12px;
+	color: #64748b;
+}
+
+.rawnaq-tl-editor.layout-horizontal .rawnaq-tl-fold {
+	width: auto;
+	border-top: 0;
+	border-left: 1px dashed #94a3b8;
+	padding: 0 8px;
+	align-self: stretch;
+}
+
+.rawnaq-tl-load-more-button {
+	display: inline-block;
+}
+
+.rawnaq-tl-appender {
+	position: relative;
+	z-index: 3;
+	margin-top: 12px;
+	text-align: center;
+}
+
+.rawnaq-tl-hint {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: #757575;
+}

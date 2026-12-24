@@ -135,3 +135,34 @@
 .rawnaq-flow-node-list > .components-button {
 	margin-top: 8px;
 }
+
+/* ── Scroll Sync Timeline: step list in the sidebar ── */
+.rawnaq-tl-step-list {
+	margin-bottom: 16px;
+}
+
+.rawnaq-tl-step-list__row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 4px;
+}
+
+.rawnaq-tl-step-list__label.components-button {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	justify-content: flex-start;
+}
+
+.rawnaq-tl-step-list__row .rawnaq-item-actions {
+	border-color: #ddd;
+	box-shadow: none;
+}
+
+.rawnaq-tl-step-list > .components-button,
+.rawnaq-tl-presets .components-button {
+	margin-top: 8px;
+}

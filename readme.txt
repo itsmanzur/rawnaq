@@ -175,6 +175,10 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Added: In freeform Flow Charts, drag a node to place it. Renaming a node ID keeps the nodes under it attached. In WordPress users mode the editor shows the real users.
 * Fixed: Flow Chart colours with transparency, rgb or hsl were dropped on the site.
 * Changed: Flow Chart zoom and pan are off in the block editor (they stay on for visitors), so scrolling the editor no longer zooms the chart.
+* Improved: Scroll Sync Timeline is edited on the canvas, in the same layout as the site: type the status, date or label, title, description and button text in place; click a step to move, copy or remove it; add steps, an image and the button link from the block toolbar.
+* Added: Scroll Sync Timeline shows posts from the server in query mode, marks where "Load more" starts, offers the dotted line, the step icon picker and image alt text, and asks before a ready-made set replaces the steps.
+* Fixed: Line breaks in a Scroll Sync Timeline step description now show on the site (all builders).
+* Fixed: A Scroll Sync Timeline block in query mode printed its schema outside the block, which also broke its preview in the block editor.
 * Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
 
 = 1.9.0 =

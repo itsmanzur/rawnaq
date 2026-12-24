@@ -190,7 +190,7 @@
 			"margin": true
 		}
 	},
-	"editorScript": "rawnaq-gutenberg-editor",
+	"editorScript": "rawnaq-block-scroll-timeline",
 	"editorStyle": [
 		"rawnaq-scroll-timeline",
 		"rawnaq-blocks-editor"

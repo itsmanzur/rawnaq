@@ -250,7 +250,7 @@ function rawnaq_timeline_render_items_html( $steps, $layout = 'alternating', $sh
 					<h4><?php echo esc_html( $step['title'] ); ?></h4>
 				<?php endif; ?>
 				<?php if ( $step['desc'] ) : ?>
-					<p><?php echo esc_html( $step['desc'] ); ?></p>
+					<p><?php echo nl2br( esc_html( $step['desc'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped first, then line breaks. ?></p>
 				<?php endif; ?>
 				<?php if ( $step['cta_text'] && $step['cta_url'] ) : ?>
 					<?php
