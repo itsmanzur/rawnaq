@@ -337,6 +337,20 @@
         return items;
     }
 
+    /**
+     * The bar and ring live on <body>, outside the block, so the block's own
+     * CSS variables (colours, sizes) are copied onto them.
+     */
+    function copyVars(from, to, names) {
+        var style = getComputedStyle(from);
+        names.forEach(function (name) {
+            var value = (style.getPropertyValue(name) || '').trim();
+            if (value) {
+                to.style.setProperty(name, value);
+            }
+        });
+    }
+
     function manualItems(cfg) {
         var currentParent = null;
         var offset = (parseInt(cfg.scrollOffset, 10) || 80) + getAdminBarHeight();
@@ -356,7 +370,8 @@
                 level: lvl,
                 el: targetEl,
                 parentH2: lvl > 2 ? currentParent : null,
-                secMins: 1
+                // No section text to measure in a hand-made list: no time badge.
+                secMins: 0
             };
         }).filter(function (m) { return m.text; });
     }
@@ -887,6 +902,7 @@
                     var bar = document.createElement('div');
                     bar.className = 'rawnaq-spt-bar' + (cfg.barPosition === 'bottom' ? ' is-bottom' : '');
                     bar.innerHTML = '<span class="rawnaq-spt-bar-fill"></span>';
+                    copyVars(root, bar, ['--spt-accent', '--spt-accent-deep', '--spt-bar-h']);
                     document.body.appendChild(bar);
                     inst.bar = bar;
                     inst.barFill = bar.querySelector('.rawnaq-spt-bar-fill');
@@ -914,10 +930,7 @@
                         + '</svg>'
                         + (cfg.showPercent !== false ? '<span class="rawnaq-spt-ring-label">0%</span>' : '');
 
-                    var ringSize = (getComputedStyle(root).getPropertyValue('--spt-ring-size') || '').trim();
-                    if (ringSize) {
-                        ring.style.setProperty('--spt-ring-size', ringSize);
-                    }
+                    copyVars(root, ring, ['--spt-ring-size', '--spt-accent', '--spt-accent-deep', '--spt-ink', '--spt-line', '--spt-panel']);
                     document.body.appendChild(ring);
                     inst.ring = ring;
                     inst.ringFg = ring.querySelector('.rawnaq-spt-ring-fg');

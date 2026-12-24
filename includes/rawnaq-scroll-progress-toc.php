@@ -112,7 +112,7 @@ function rawnaq_spt_cfg_sanitize( array $raw ): array {
 	}
 
 	// TOC title
-	$toc_title = sanitize_text_field( $raw['tocTitle'] ?? $raw['toc_title'] ?? __( 'Contents', 'rawnaq' ) );
+	$toc_title = rawnaq_plain_text( $raw['tocTitle'] ?? $raw['toc_title'] ?? __( 'Contents', 'rawnaq' ) );
 	if ( '' === $toc_title ) {
 		$toc_title = __( 'Contents', 'rawnaq' );
 	}
@@ -183,13 +183,21 @@ function rawnaq_spt_cfg_sanitize( array $raw ): array {
 			if ( ! is_array( $it ) ) {
 				continue;
 			}
-			$m_title = sanitize_text_field( $it['title'] ?? '' );
+			$m_title = rawnaq_plain_text( $it['title'] ?? '' );
 			if ( '' === $m_title ) {
 				continue;
 			}
 			$raw_anchor = trim( (string) ( $it['anchor'] ?? $it['id'] ?? '' ) );
 			if ( '' !== $raw_anchor ) {
-				$m_id = rawnaq_spt_slugify( $raw_anchor, $manual_used );
+				// A typed anchor names a part of the page: keep it, even when two entries share it.
+				$raw_anchor = ltrim( $raw_anchor, '#' );
+				if ( preg_match( '/^[\p{L}\p{N}\p{M}_-]+$/u', $raw_anchor ) ) {
+					$m_id = $raw_anchor;
+				} else {
+					$fresh = [];
+					$m_id  = rawnaq_spt_slugify( $raw_anchor, $fresh );
+				}
+				$manual_used[ $m_id ] = true;
 			} else {
 				$m_id = rawnaq_spt_slugify( $m_title, $manual_used );
 			}
@@ -391,8 +399,16 @@ function rawnaq_spt_markup( array $cfg, array $style_vars = [], array $extra_att
 		'--spt-ring-size: ' . esc_attr( (string) $ring_size ) . 'px',
 	];
 	foreach ( $style_vars as $k => $v ) {
-		if ( $v ) {
-			$styles[] = esc_attr( $k ) . ': ' . esc_attr( $v );
+		if ( ! preg_match( '/^--spt-[a-z-]+$/', (string) $k ) || ! is_scalar( $v ) ) {
+			continue;
+		}
+		// Values end up in a style attribute: colours or plain lengths only.
+		$v = trim( (string) $v );
+		if ( ! preg_match( '/^\d+(\.\d+)?(px|em|rem)$/', $v ) ) {
+			$v = rawnaq_sanitize_css_color( $v, '' );
+		}
+		if ( '' !== $v ) {
+			$styles[] = $k . ': ' . $v;
 		}
 	}
 	$style_str = implode( '; ', $styles ) . ';';

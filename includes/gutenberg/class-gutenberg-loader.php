@@ -53,12 +53,9 @@ class Rawnaq_Gutenberg_Loader {
             $args = [];
             if ( $block[1] ) {
                 $method = $block[1];
-                // This one already puts the wrapper class on its own root.
-                $args['render_callback'] = 'scroll-progress-toc' === $folder
-                    ? [ $this, $method ]
-                    : function ( $attributes, $content = '', $instance = null ) use ( $method ) {
-                        return $this->with_wrapper( $this->$method( $attributes, $content, $instance ) );
-                    };
+                $args['render_callback'] = function ( $attributes, $content = '', $instance = null ) use ( $method ) {
+                    return $this->with_wrapper( $this->$method( $attributes, $content, $instance ) );
+                };
             }
             register_block_type( RAWNAQ_PATH . 'blocks/' . $folder, $args );
         }
@@ -222,22 +219,15 @@ class Rawnaq_Gutenberg_Loader {
             );
         }
 
-        // Blocks that still use the shared editor bundle until their own step.
         wp_register_script(
-            'rawnaq-gutenberg-editor',
-            rawnaq_asset_url( 'js/gutenberg-editor.js' ),
-            array_merge(
-                $wp_deps,
-                [
-                    'rawnaq-block-lib',
-                    'rawnaq-scroll-progress-toc',
-                ]
-            ),
+            'rawnaq-block-scroll-progress-toc',
+            rawnaq_asset_url( 'js/block-scroll-progress-toc.js' ),
+            [ 'rawnaq-block-lib' ],
             RAWNAQ_VERSION,
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study', 'rawnaq-block-bento', 'rawnaq-block-smart-form', 'rawnaq-block-floating-dock' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study', 'rawnaq-block-bento', 'rawnaq-block-smart-form', 'rawnaq-block-floating-dock', 'rawnaq-block-scroll-progress-toc' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 
@@ -1096,16 +1086,17 @@ class Rawnaq_Gutenberg_Loader {
 
         $cfg = function_exists( 'rawnaq_spt_cfg_sanitize' ) ? rawnaq_spt_cfg_sanitize( $raw ) : $raw;
 
-        $wrapper_attrs = [];
-        if ( function_exists( 'get_block_wrapper_attributes' ) ) {
-            $w_str = get_block_wrapper_attributes();
-            if ( preg_match( '/\bclass=[\'"]([^\'"]+)[\'"]/', $w_str, $cm ) ) {
-                $wrapper_attrs['class'] = $cm[1];
-            }
+        // Wrapper attributes (class, anchor) are added by with_wrapper().
+        $style_vars = [
+            '--spt-accent'      => rawnaq_sanitize_css_color( $attributes['accent'] ?? '', '' ),
+            '--spt-accent-deep' => rawnaq_sanitize_css_color( $attributes['accentDeep'] ?? '', '' ),
+        ];
+        if ( isset( $attributes['barHeight'] ) ) {
+            $style_vars['--spt-bar-h'] = max( 2, min( 10, absint( $attributes['barHeight'] ) ) ) . 'px';
         }
 
         if ( function_exists( 'rawnaq_spt_markup' ) ) {
-            return rawnaq_spt_markup( $cfg, [], $wrapper_attrs );
+            return rawnaq_spt_markup( $cfg, $style_vars );
         }
 
         return '';

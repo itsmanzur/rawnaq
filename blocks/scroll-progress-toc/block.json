@@ -113,6 +113,18 @@
 		"ringSize": {
 			"type": "number",
 			"default": 56
+		},
+		"accent": {
+			"type": "string",
+			"default": ""
+		},
+		"accentDeep": {
+			"type": "string",
+			"default": ""
+		},
+		"barHeight": {
+			"type": "number",
+			"default": 4
 		}
 	},
 	"supports": {
@@ -123,7 +135,7 @@
 			"full"
 		]
 	},
-	"editorScript": "rawnaq-gutenberg-editor",
+	"editorScript": "rawnaq-block-scroll-progress-toc",
 	"editorStyle": [
 		"rawnaq-scroll-progress-toc",
 		"rawnaq-blocks-editor"

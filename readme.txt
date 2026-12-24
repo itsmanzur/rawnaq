@@ -201,6 +201,14 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Improved: In WhatsApp mode the canvas shows the agent list, the other channel buttons, the main button and the greeting as visitors see them; agent names, roles and the greeting are typed in place, and the toolbar adds agents and picks their pictures. Business hours use time fields, and the timezone list is the same as in Elementor and Divi.
 * Added: Floating Dock items can ask search engines not to follow their link (nofollow) in the block editor.
 * Fixed: WhatsApp agent names, roles and the greeting keep typed "<" (all builders); before, part of the text was cut or shown as "&lt;".
+* Improved: Scroll Progress + TOC shows the real contents list in the block editor, built from the headings of the post as you type them; click an entry to go to its heading. The title is typed in place, and samples of the progress bar and ring show their colours and size.
+* Added: Scroll Progress + TOC hand-made lists are edited on the canvas: type an entry in place, set its level and link it to a heading of the post from the block toolbar, move, copy and remove it, or fill the list from the headings. Heading levels are checkboxes.
+* Added: Scroll Progress + TOC colours and bar thickness in the block editor.
+* Fixed: The reading progress bar did not show and the progress ring had no coloured line (all builders); colours set in Elementor or Divi now reach them too.
+* Fixed: The Scroll Progress + TOC block's HTML anchor did not reach the site.
+* Fixed: Two entries of a hand-made contents list can go to the same part of the page; before, the second link led nowhere. Hand-made entries no longer show a made-up "~1m" reading time.
+* Fixed: Contents titles and hand-made entries keep typed "<" (all builders); colours given to the contents list are checked before they reach the page.
+* Changed: The old shared block editor script is gone: every block now has its own.
 * Fixed: With the Divi theme active, wp-admin stopped with a critical error (the Floating Dock Divi module clashed with Divi's own prop() method).
 
 = 1.9.0 =

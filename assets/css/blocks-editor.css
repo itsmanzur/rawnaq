@@ -710,3 +710,132 @@
 	opacity: 0.6;
 	border-style: dashed;
 }
+
+/* ── Scroll Progress + TOC ── */
+.rawnaq-spt-ed-caption {
+	margin: 0 0 10px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #64748b;
+}
+
+/* On the site the list sticks or floats; here it stays in the flow. */
+.rawnaq-spt-editor .rawnaq-spt-toc.is-sticky,
+.rawnaq-spt-editor .rawnaq-spt-toc.is-floating {
+	position: relative;
+	top: auto;
+	right: auto;
+	transform: none;
+	max-height: none;
+	z-index: auto;
+}
+
+.rawnaq-spt-editor .rawnaq-spt-toc.is-floating {
+	width: min(280px, 100%);
+	margin-left: auto;
+}
+
+.rawnaq-spt-ed-progress {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 24px;
+	margin-bottom: 14px;
+}
+
+.rawnaq-spt-ed-sample {
+	display: flex;
+	flex: 1 1 240px;
+	align-items: center;
+	gap: 10px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #64748b;
+}
+
+.rawnaq-spt-ed-sample.is-ring {
+	flex: 1 1 260px;
+}
+
+.rawnaq-spt-editor .rawnaq-spt-bar {
+	position: relative;
+	top: auto !important;
+	right: auto;
+	bottom: auto;
+	left: auto;
+	flex: 0 0 120px;
+	overflow: hidden;
+	border-radius: 999px;
+	z-index: auto;
+}
+
+.rawnaq-spt-editor .rawnaq-spt-ring {
+	position: relative;
+	right: auto;
+	bottom: auto;
+	flex: none;
+	z-index: auto;
+	transition: none;
+}
+
+/* Entries are divs here (links would leave the editor): same look as the site's links. */
+.rawnaq-spt-ed-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 7px 10px;
+	border-left: 3px solid transparent;
+	border-radius: 0 8px 8px 0;
+	color: var(--spt-muted);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+.rawnaq-spt-ed-link:hover,
+.rawnaq-spt-ed-link:focus-visible {
+	color: var(--spt-ink);
+	background: #f5f3ff;
+	outline: none;
+}
+
+.rawnaq-spt-ed-link.is-active {
+	color: var(--spt-accent-deep);
+	background: #f5f3ff;
+	font-weight: 700;
+}
+
+.rawnaq-spt-list li.is-ed-selected > .rawnaq-spt-ed-link {
+	box-shadow: inset 0 0 0 2px var(--wp-admin-theme-color, #3858e9);
+	cursor: text;
+}
+
+.rawnaq-spt-ed-missing {
+	font-size: 10px;
+	font-weight: 600;
+	color: #b91c1c;
+	white-space: nowrap;
+}
+
+.rawnaq-spt-ed-empty {
+	margin: 0;
+	padding: 6px 10px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: var(--spt-muted);
+}
+
+.rawnaq-spt-ed-search {
+	color: #94a3b8;
+}
+
+.rawnaq-spt-ed-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 8px;
+	font-size: 12px;
+	color: #1e293b;
+}

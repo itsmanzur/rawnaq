@@ -262,3 +262,18 @@
 	width: 280px;
 	padding: 12px;
 }
+
+/* ── Scroll Progress + TOC: sidebar ── */
+.rawnaq-spt-ed-levels {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+}
+
+.rawnaq-spt-ed-levels .components-base-control__field {
+	margin-bottom: 0;
+}
+
+.rawnaq-spt-ed-fill.components-button {
+	margin-bottom: 16px;
+}

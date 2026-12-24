@@ -13,6 +13,18 @@
     color: var(--spt-ink);
 }
 
+/* The bar and ring are added to <body>, outside .rawnaq-spt: give them the
+   same defaults (the script copies the block's own values onto them). */
+.rawnaq-spt-bar,
+.rawnaq-spt-ring {
+    --spt-accent: #fbbf24;
+    --spt-accent-deep: #4338ca;
+    --spt-ink: #1e1b2e;
+    --spt-line: #e6e2f0;
+    --spt-panel: #ffffff;
+    --spt-bar-h: 4px;
+}
+
 /* Top / Bottom Progress Bar */
 .rawnaq-spt-bar {
     position: fixed;
