@@ -107,7 +107,8 @@
 	cursor: pointer;
 }
 
-.is-page .rawnaq-library__picture {
+.is-page .rawnaq-library__picture,
+.is-site .rawnaq-library__picture {
 	aspect-ratio: 3 / 4;
 }
 
@@ -148,6 +149,33 @@
 .rawnaq-library__missing {
 	margin-top: 8px;
 	color: #8a2424;
+}
+
+/* ── A whole site ── */
+.rawnaq-library__site {
+	max-width: 560px;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.rawnaq-library__heading {
+	margin: 0 0 16px;
+	font-size: 20px;
+	line-height: 1.3;
+	outline: none;
+}
+
+.rawnaq-library .rawnaq-library__facts {
+	margin: 0 0 20px;
+	padding-inline-start: 20px;
+	list-style: disc;
+}
+
+.rawnaq-library__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 24px;
 }
 
 /* ── Preview ── */

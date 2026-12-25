@@ -148,6 +148,20 @@
 	}
 
 	function InsertButton(props) {
+		if (props.item.type === 'site') {
+			return el(c.Button, {
+				variant: props.item.installed ? 'secondary' : 'primary',
+				disabled: !!props.busy || !data.canAddSite || (props.item.missing.length > 0 && !props.item.installed),
+				'aria-label': sprintf(props.item.installed
+					/* translators: %s: name of a site. */
+					? __('Remove the site “%s”', 'rawnaq')
+					/* translators: %s: name of a site. */
+					: __('Add the site “%s”', 'rawnaq'), props.item.title),
+				onClick: function () {
+					props.onSite(props.item);
+				}
+			}, props.item.installed ? __('Remove…', 'rawnaq') : __('Add site…', 'rawnaq'));
+		}
 		return el(c.Button, {
 			variant: 'primary',
 			disabled: !!props.busy || props.item.missing.length > 0,
@@ -221,6 +235,77 @@
 					}))));
 	}
 
+	/**
+	 * Before a whole site is added or removed: what will happen. After it was
+	 * added: where to find it.
+	 */
+	function Site(props) {
+		var item = props.item;
+		var front = useState(!data.frontPage);
+		var heading = wp.element.useRef();
+		var step = props.added ? 'added' : item.installed ? 'remove' : 'add';
+
+		useEffect(function () {
+			heading.current.focus();
+		}, [step]);
+
+		function title(text) {
+			return el('h2', { className: 'rawnaq-library__heading', tabIndex: -1, ref: heading }, text);
+		}
+		var back = el(c.Button, { variant: 'tertiary', disabled: !!props.busy, onClick: props.onBack }, __('Back to the library', 'rawnaq'));
+
+		if (step === 'added') {
+			return el('div', { className: 'rawnaq-library__site' },
+				title(/* translators: %s: name of a site. */ sprintf(__('“%s” is on your site', 'rawnaq'), item.title)),
+				el('p', {}, __('Next, put your own words and pictures in it. The email address, phone number and names are samples.', 'rawnaq')),
+				el('div', { className: 'rawnaq-library__actions' },
+					el(c.Button, { variant: 'primary', href: props.added.view, target: '_blank' }, __('View the site', 'rawnaq')),
+					el(c.Button, { variant: 'secondary', href: props.added.edit, target: '_blank' }, __('Edit the home page', 'rawnaq')),
+					back));
+		}
+		if (step === 'remove') {
+			return el('div', { className: 'rawnaq-library__site' },
+				title(/* translators: %s: name of a site. */ sprintf(__('Remove “%s”?', 'rawnaq'), item.title)),
+				el('p', {}, __('Its pages, menu, header and footer go to the trash, also what you changed in them. If its home page is your front page, the earlier front page comes back.', 'rawnaq')),
+				el('p', {}, __('The pictures stay in your Media Library. Your other pages stay as they are.', 'rawnaq')),
+				el('div', { className: 'rawnaq-library__actions' },
+					el(c.Button, { variant: 'primary', isDestructive: true, isBusy: !!props.busy, disabled: !!props.busy, onClick: props.onRemove }, __('Move to trash', 'rawnaq')),
+					back));
+		}
+		return el('div', { className: 'rawnaq-library__site' },
+			title(/* translators: %s: name of a site. */ sprintf(__('Add “%s” to your site', 'rawnaq'), item.title)),
+			el('p', {}, __('This will be published at once:', 'rawnaq')),
+			el('ul', { className: 'rawnaq-library__facts' },
+				el('li', {},
+					/* translators: %d: number of pages. */
+					sprintf(_n('%d page:', '%d pages:', item.pages.length, 'rawnaq'), item.pages.length) + ' ' + item.pages.map(function (page) {
+						return page.title;
+					}).join(', ')),
+				data.blockTheme ? el('li', {}, __('A menu, a header and a footer, used only on these pages', 'rawnaq')) : null,
+				el('li', {}, __('The pictures, copied to your Media Library', 'rawnaq'))),
+			data.blockTheme ? null : el('p', {}, __('Your theme has its own header, footer and menu, so add the pages to your menu yourself.', 'rawnaq')),
+			el(c.CheckboxControl, {
+				__nextHasNoMarginBottom: true,
+				label: __('Use its home page as my front page', 'rawnaq'),
+				/* translators: %s: title of a page. */
+				help: data.frontPage ? sprintf(__('Your front page is “%s” now. It stays, at its own address.', 'rawnaq'), data.frontPage) : __('Your front page shows your latest posts now.', 'rawnaq'),
+				checked: front[0],
+				disabled: !!props.busy,
+				onChange: front[1]
+			}),
+			el('p', {}, __('Your other pages are not changed. You can remove the site here again.', 'rawnaq')),
+			el('div', { className: 'rawnaq-library__actions' },
+				el(c.Button, {
+					variant: 'primary',
+					isBusy: !!props.busy,
+					disabled: !!props.busy,
+					onClick: function () {
+						props.onAdd(front[0]);
+					}
+				}, __('Add site', 'rawnaq')),
+				back));
+	}
+
 	function Library(props) {
 		var items = useState(null);
 		var error = useState('');
@@ -228,6 +313,8 @@
 		var type = useState('section');
 		var category = useState('');
 		var preview = useState(null);
+		var site = useState(null);
+		var added = useState(null);
 		var busy = useState('');
 		var progress = useState('');
 
@@ -241,10 +328,7 @@
 
 		function onInsert(item) {
 			busy[1](item.id);
-			copyImages(item.content, function (done, all) {
-				/* translators: 1: number of the picture, 2: number of pictures. */
-				progress[1](sprintf(__('Copying picture %1$d of %2$d to your Media Library…', 'rawnaq'), done, all));
-			}).then(function (copies) {
+			copyImages(item.content, showProgress).then(function (copies) {
 				insert(makeBlocks(item.content, copies));
 				if (item.type === 'page') {
 					hideTitle();
@@ -258,6 +342,62 @@
 				busy[1]('');
 				progress[1]('');
 				error[1](problem.message);
+			});
+		}
+
+		function showProgress(done, all) {
+			/* translators: 1: number of the picture, 2: number of pictures. */
+			progress[1](sprintf(__('Copying picture %1$d of %2$d to your Media Library…', 'rawnaq'), done, all));
+		}
+
+		function openSite(item) {
+			preview[1](null);
+			error[1]('');
+			site[1](item);
+		}
+
+		/** Do something with the whole site; the list is read again after it. */
+		function changeSite(promise, onDone) {
+			busy[1](site[0].id);
+			error[1]('');
+			promise.then(function (result) {
+				loading = null;
+				return load().then(function (list) {
+					items[1](list);
+					onDone(result);
+				});
+			}).catch(function (problem) {
+				error[1](problem.message);
+			}).then(function () {
+				busy[1]('');
+				progress[1]('');
+			});
+		}
+
+		function addSite(front) {
+			var item = site[0];
+			var templates = {};
+			items[0].forEach(function (other) {
+				templates[other.id] = other.content;
+			});
+			var all = item.pages.map(function (page) {
+				return templates[page.template];
+			}).join('\n');
+			changeSite(copyImages(all, showProgress).then(function (copies) {
+				var contents = {};
+				item.pages.forEach(function (page) {
+					contents[page.key] = wp.blocks.serialize(makeBlocks(templates[page.template], copies));
+				});
+				progress[1](__('Adding the pages…', 'rawnaq'));
+				return wp.apiFetch({ path: '/rawnaq/v1/library/site', method: 'POST', data: { id: item.id, front: front, contents: contents } });
+			}), added[1]);
+		}
+
+		function removeSite() {
+			changeSite(wp.apiFetch({ path: '/rawnaq/v1/library/site?id=' + site[0].id, method: 'DELETE' }), function () {
+				site[1](null);
+				progress[1]('');
+				wp.data.dispatch('core/notices').createSuccessNotice(__('The site is in the trash.', 'rawnaq'), { type: 'snackbar' });
 			});
 		}
 
@@ -287,11 +427,25 @@
 		var body;
 		if (!items[0]) {
 			body = error[0] ? el(c.Button, { variant: 'secondary', onClick: fetchItems }, __('Try again', 'rawnaq')) : el(c.Spinner);
+		} else if (site[0]) {
+			body = el(Site, {
+				item: site[0],
+				added: added[0],
+				busy: busy[0],
+				onAdd: addSite,
+				onRemove: removeSite,
+				onBack: function () {
+					site[1](null);
+					added[1](null);
+					error[1]('');
+				}
+			});
 		} else if (preview[0]) {
 			body = el(Preview, {
 				item: preview[0],
 				busy: busy[0],
 				onInsert: onInsert,
+				onSite: openSite,
 				onBack: function () {
 					preview[1](null);
 				}
@@ -301,7 +455,7 @@
 				el('div', { className: 'rawnaq-library__side' },
 					el(c.SearchControl, { label: __('Search templates', 'rawnaq'), placeholder: __('Search', 'rawnaq'), value: search[0], onChange: search[1], __nextHasNoMarginBottom: true }),
 					el('ul', { className: 'rawnaq-library__types' },
-						[['section', __('Sections', 'rawnaq')], ['page', __('Pages', 'rawnaq')]].map(function (option) {
+						[['section', __('Sections', 'rawnaq')], ['page', __('Pages', 'rawnaq')], ['site', __('Full sites', 'rawnaq')]].map(function (option) {
 							var count = items[0].filter(function (item) {
 								return item.type === option[0];
 							}).length;
@@ -320,7 +474,7 @@
 				el('div', { className: 'rawnaq-library__list' },
 					shown.length
 						? el('ul', { className: 'rawnaq-library__grid is-' + type[0] }, shown.map(function (item) {
-							return el(Card, { key: item.id, item: item, busy: busy[0], onInsert: onInsert, onPreview: preview[1] });
+							return el(Card, { key: item.id, item: item, busy: busy[0], onInsert: onInsert, onSite: openSite, onPreview: preview[1] });
 						}))
 						: el('p', {}, __('No template has these words. Try another word or category.', 'rawnaq'))));
 		}

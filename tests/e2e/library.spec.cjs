@@ -49,7 +49,8 @@ test( 'every template is valid and fits phones, tablets and desktops', async ( {
 	await openEditor( page );
 	const items = await getItems( page );
 	expect( items.filter( ( item ) => item.type === 'section' ) ).toHaveLength( 16 );
-	expect( items.filter( ( item ) => item.type === 'page' ) ).toHaveLength( 1 );
+	expect( items.filter( ( item ) => item.type === 'page' ) ).toHaveLength( 7 );
+	expect( items.filter( ( item ) => item.type === 'site' ) ).toHaveLength( 1 );
 
 	const invalid = await page.evaluate( ( list ) => {
 		const bad = [];
@@ -89,7 +90,7 @@ test( 'search, preview and insert a page with its pictures', async ( { page } ) 
 	await expect( library.locator( '.rawnaq-library__card' ) ).toHaveCount( 2 );
 
 	await library.getByRole( 'button', { name: /^Pages/ } ).click();
-	await library.getByRole( 'button', { name: /^Preview/ } ).click();
+	await library.getByRole( 'button', { name: 'Preview “Architecture studio: home”' } ).click();
 	const frame = library.frameLocator( 'iframe' );
 	await expect( frame.getByRole( 'heading', { level: 1 } ) ).toHaveText( 'Houses that belong to their ground' );
 	await library.getByRole( 'button', { name: 'Mobile' } ).click();
@@ -112,7 +113,7 @@ test( 'search, preview and insert a page with its pictures', async ( { page } ) 
 	// Inserted again, it uses the same copies. One undo takes it all away.
 	const again = await openLibrary( page );
 	await again.getByRole( 'button', { name: /^Pages/ } ).click();
-	await again.getByRole( 'button', { name: /^Insert/ } ).click();
+	await again.getByRole( 'button', { name: 'Insert “Architecture studio: home”' } ).click();
 	await expect( again ).toBeHidden( { timeout: 60000 } );
 	expect( await copies() ).toBe( count );
 	expect( await names( page ) ).toHaveLength( 18 );
@@ -146,6 +147,86 @@ test( 'a section goes under the selected one, and undo takes it away', async ( {
 	expect( await names( page ) ).toEqual( [ 'First', 'Questions', 'core/heading' ] );
 	await page.evaluate( () => wp.data.dispatch( 'core/editor' ).undo() );
 	await expect.poll( () => names( page ) ).toEqual( [ 'First', 'core/heading' ] );
+} );
+
+test( 'a whole site is added, linked and removed again', async ( { page } ) => {
+	test.setTimeout( 240000 );
+	const errors = collectErrors( page );
+	await openEditor( page );
+	const settings = () => page.evaluate( () => wp.apiFetch( { path: '/wp/v2/settings' } ).then( ( all ) => [ all.show_on_front, all.page_on_front ] ) );
+	const count = () => page.evaluate( () => Promise.all( [ 'pages', 'navigation', 'templates', 'template-parts' ].map( async ( path ) => {
+		const response = await wp.apiFetch( { path: '/wp/v2/' + path, parse: false } );
+		return Number( response.headers.get( 'X-WP-Total' ) ) || ( await response.json() ).length;
+	} ) ) );
+	const before = [ await settings(), await count() ];
+
+	let library = await openLibrary( page );
+	await library.getByRole( 'button', { name: /^Full sites/ } ).click();
+
+	// The preview is a site to walk through.
+	await library.getByRole( 'button', { name: 'Preview “Architecture studio”' } ).click();
+	const frame = library.frameLocator( 'iframe' );
+	await frame.locator( 'header' ).getByRole( 'link', { name: 'Services' } ).click();
+	await expect( frame.getByRole( 'heading', { level: 1 } ) ).toHaveText( 'From the first walk to the last handle' );
+
+	await library.getByRole( 'button', { name: 'Add the site “Architecture studio”' } ).click();
+	await library.getByRole( 'checkbox' ).check();
+	await library.getByRole( 'button', { name: 'Add site', exact: true } ).click();
+	const view = library.getByRole( 'link', { name: 'View the site' } );
+	await expect( view ).toBeVisible( { timeout: 120000 } );
+	const [ pages, menus, templates, parts ] = before[ 1 ];
+	expect( await count() ).toEqual( [ pages + 7, menus + 1, templates + 1, parts + 2 ] );
+
+	// Every page, reached through the site's own links.
+	const site = await page.context().newPage();
+	const siteErrors = collectErrors( site );
+	await site.goto( await view.getAttribute( 'href' ) );
+	await expect( site.getByRole( 'heading', { level: 1 } ) ).toHaveText( 'Houses that belong to their ground' );
+	expect( new URL( site.url() ).pathname ).toBe( '/' );
+	const menu = await site.locator( 'header nav a' ).evaluateAll( ( links ) => links.map( ( link ) => link.href ) );
+	expect( menu ).toHaveLength( 5 );
+	const todo = [ ...menu ];
+	const seen = new Set( [ site.url() ] );
+	while ( todo.length ) {
+		const url = todo.shift();
+		if ( seen.has( url ) ) {
+			continue;
+		}
+		seen.add( url );
+		expect( ( await site.goto( url ) ).status(), url ).toBe( 200 );
+		await expect( site.getByRole( 'heading', { level: 1 } ), url ).toHaveCount( 1 );
+		await expect( site.locator( 'footer' ).last(), url ).toContainText( 'hello@example.com' );
+		const found = await site.locator( 'main a[href]' ).evaluateAll( ( links ) => links.map( ( link ) => link.getAttribute( 'href' ) ) );
+		todo.push( ...found.filter( ( href ) => href.startsWith( 'http' ) && ! href.includes( '/wp-content/' ) ) );
+		const html = await site.content();
+		expect( html, url ).not.toContain( 'plugins/rawnaq/assets/img/library' );
+		expect( html, url ).not.toMatch( /["';]#(projects?|services|process|studio|contact)\b/ );
+	}
+	expect( seen.size ).toBe( 7 );
+	expect( siteErrors ).toEqual( [] );
+
+	// The editor finds nothing wrong with what was saved.
+	const bad = await page.evaluate( async () => {
+		const list = await wp.apiFetch( { path: '/wp/v2/pages?per_page=7&context=edit' } );
+		const out = [];
+		const look = ( block ) => {
+			if ( ! block.isValid ) {
+				out.push( block.name );
+			}
+			block.innerBlocks.forEach( look );
+		};
+		list.forEach( ( item ) => wp.blocks.parse( item.content.raw ).forEach( look ) );
+		return out;
+	} );
+	expect( bad ).toEqual( [] );
+
+	// Away again, as if it had never been there.
+	await library.getByRole( 'button', { name: 'Back to the library' } ).click();
+	await library.getByRole( 'button', { name: 'Remove the site “Architecture studio”' } ).click();
+	await library.getByRole( 'button', { name: 'Move to trash' } ).click();
+	await expect( library.getByRole( 'button', { name: 'Add the site “Architecture studio”' } ) ).toBeVisible( { timeout: 60000 } );
+	expect( [ await settings(), await count() ] ).toEqual( before );
+	expect( errors ).toEqual( [] );
 } );
 
 test( 'the preview needs a signed-in author and a fresh link', async ( { page, browser } ) => {

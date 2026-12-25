@@ -44,6 +44,8 @@ function rawnaq_library_image( $name ) {
 	return esc_url( RAWNAQ_URL . 'assets/img/library/' . $name . '.webp' );
 }
 
+require_once __DIR__ . '/class-rawnaq-library-site.php';
+
 class Rawnaq_Library {
 
 	const PREVIEW = 'rawnaq_library_preview';
@@ -53,6 +55,7 @@ class Rawnaq_Library {
 		if ( ! is_wp_version_compatible( '6.5' ) ) {
 			return;
 		}
+		new Rawnaq_Library_Site();
 		add_action( 'init', [ $this, 'register_patterns' ], 20 );
 		add_action( 'rest_api_init', [ $this, 'register_routes' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue' ] );
@@ -89,7 +92,8 @@ class Rawnaq_Library {
 					'type'    => 'section',
 					'modules' => [],
 				];
-				$item['file'] = RAWNAQ_PATH . 'templates/' . $item['type'] . 's/' . $id . '.php';
+				// A site is shown and searched by its home page.
+				$item['file'] = RAWNAQ_PATH . 'templates/' . ( 'site' === $item['type'] ? 'pages/' . reset( $item['pages'] )['template'] : $item['type'] . 's/' . $id ) . '.php';
 				$items[ $id ] = $item;
 			}
 		}
@@ -100,7 +104,7 @@ class Rawnaq_Library {
 	 * @param array $item Template.
 	 * @return string[] Names of the modules it needs that are switched off.
 	 */
-	private static function get_missing_modules( $item ) {
+	public static function get_missing_modules( $item ) {
 		$off   = [];
 		foreach ( $item['modules'] as $slug ) {
 			if ( ! rawnaq_is_module_enabled( $slug ) ) {
@@ -108,6 +112,24 @@ class Rawnaq_Library {
 			}
 		}
 		return $off;
+	}
+
+	/**
+	 * @param string $id   Template.
+	 * @param string $page For a site: key of the page, or nothing for its home page.
+	 * @return string
+	 */
+	private static function get_preview_url( $id, $page = '' ) {
+		return add_query_arg(
+			array_filter(
+				[
+					self::PREVIEW         => $id,
+					'rawnaq_library_page' => $page,
+					'_wpnonce'            => wp_create_nonce( self::PREVIEW ),
+				]
+			),
+			home_url( '/' )
+		);
 	}
 
 	private static function get_content( $item ) {
@@ -124,6 +146,10 @@ class Rawnaq_Library {
 		register_block_pattern_category( 'rawnaq-pages', [ 'label' => __( 'Rawnaq pages', 'rawnaq' ) ] );
 
 		foreach ( self::get_items() as $id => $item ) {
+			// Pages one by one are patterns, a whole site is not.
+			if ( 'site' === $item['type'] ) {
+				continue;
+			}
 			// The block of a module that is off is not registered.
 			if ( self::get_missing_modules( $item ) ) {
 				continue;
@@ -189,17 +215,25 @@ class Rawnaq_Library {
 				'keywords'    => $item['keywords'],
 				'missing'     => self::get_missing_modules( $item ),
 				'thumbnail'   => file_exists( RAWNAQ_PATH . $thumb ) ? RAWNAQ_URL . $thumb : '',
-				'preview'     => add_query_arg(
-					[
-						self::PREVIEW => $id,
-						'_wpnonce'    => wp_create_nonce( self::PREVIEW ),
-					],
-					home_url( '/' )
-				),
-				'content'     => self::get_content( $item ),
+				'preview'     => self::get_preview_url( $id ),
+				'content'     => 'site' === $item['type'] ? '' : self::get_content( $item ),
+				'pages'       => self::get_page_list( $item ),
+				'installed'   => 'site' === $item['type'] && Rawnaq_Library_Site::is_installed( $id ),
 			];
 		}
 		return rest_ensure_response( $list );
+	}
+
+	/**
+	 * @param array $item Template.
+	 * @return array[] Pages of a site, in order: key, template and title.
+	 */
+	private static function get_page_list( $item ) {
+		$list = [];
+		foreach ( $item['pages'] ?? [] as $key => $page ) {
+			$list[] = [ 'key' => $key ] + $page;
+		}
+		return $list;
 	}
 
 	/**
@@ -279,6 +313,9 @@ class Rawnaq_Library {
 				'categories' => self::get_categories(),
 				'images'     => RAWNAQ_URL . 'assets/img/library/',
 				'canUpload'  => current_user_can( 'upload_files' ),
+				'canAddSite' => current_user_can( 'manage_options' ),
+				'blockTheme' => wp_is_block_theme(),
+				'frontPage'  => 'page' === get_option( 'show_on_front' ) ? get_the_title( (int) get_option( 'page_on_front' ) ) : '',
 				'modulesUrl' => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=rawnaq' ) : '',
 			]
 		);
@@ -303,8 +340,29 @@ class Rawnaq_Library {
 		add_filter( 'show_admin_bar', '__return_false' );
 		add_filter( 'wp_robots', 'wp_robots_no_robots' );
 
+		$item    = $items[ $id ];
+		$content = '';
+		$header  = '';
+		$footer  = '';
+		if ( 'site' === $item['type'] ) {
+			// All its pages, with links between their previews.
+			$page = isset( $_GET['rawnaq_library_page'] ) ? sanitize_key( wp_unslash( $_GET['rawnaq_library_page'] ) ) : '';
+			$page = isset( $item['pages'][ $page ] ) ? $page : key( $item['pages'] );
+			$urls = [];
+			foreach ( array_keys( $item['pages'] ) as $key ) {
+				$urls[ $key ] = self::get_preview_url( $id, $key );
+			}
+			$content = Rawnaq_Library_Site::link_pages( self::get_content( $items[ $item['pages'][ $page ]['template'] ] ), $urls );
+			if ( wp_is_block_theme() ) {
+				$header = Rawnaq_Library_Site::get_part_preview( $item, 'header', $urls );
+				$footer = Rawnaq_Library_Site::get_part_preview( $item, 'footer', $urls );
+			}
+		} else {
+			$content = self::get_content( $item );
+		}
+
 		// Before wp_head(), so the styles of the blocks reach the head.
-		$html = do_blocks( self::get_content( $items[ $id ] ) );
+		$html = do_blocks( $content );
 		?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -316,7 +374,15 @@ class Rawnaq_Library {
 </head>
 <body <?php body_class(); ?>>
 	<div class="wp-site-blocks">
-		<main class="entry-content wp-block-post-content has-global-padding is-layout-constrained"><?php echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- blocks from the plugin's own files. ?></main>
+		<?php
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- blocks from the plugin's own files.
+		echo $header;
+		?>
+		<main style="margin-block-start:0" class="entry-content wp-block-post-content has-global-padding is-layout-constrained"><?php echo $html; ?></main>
+		<?php
+		echo $footer;
+		// phpcs:enable
+		?>
 	</div>
 		<?php wp_footer(); ?>
 </body>

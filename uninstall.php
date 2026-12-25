@@ -12,6 +12,7 @@ global $wpdb;
 delete_option( 'rawnaq_settings' );
 delete_option( 'rawnaq_dock_clicks' );
 delete_option( 'rawnaq_sf_configs' );
+delete_option( 'rawnaq_library_sites' );
 delete_option( 'manzur_elements_settings' ); // legacy
 
 wp_clear_scheduled_hook( 'rawnaq_smart_form_prune_configs' );
