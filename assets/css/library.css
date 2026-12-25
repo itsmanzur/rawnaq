@@ -138,6 +138,16 @@
 	line-height: 1.4;
 }
 
+.rawnaq-library__label {
+	margin-inline-start: 8px;
+	padding: 1px 6px;
+	border-radius: 2px;
+	background: #1e1e1e;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 500;
+}
+
 .rawnaq-library__text,
 .rawnaq-library__missing {
 	margin: 0;

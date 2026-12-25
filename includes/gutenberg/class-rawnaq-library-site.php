@@ -131,7 +131,7 @@ class Rawnaq_Library_Site {
 	 */
 	private static function get_part( $item, $area, $menu ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 		ob_start();
-		include RAWNAQ_PATH . 'templates/parts/' . $item['parts'][ $area ] . '.php';
+		include $item['folder'] . 'parts/' . $item['parts'][ $area ] . '.php';
 		return trim( (string) ob_get_clean() );
 	}
 

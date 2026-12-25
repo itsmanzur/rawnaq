@@ -35,13 +35,14 @@ function rawnaq_library_json( $text, $depth = 1 ) {
 }
 
 /**
- * Address of a library picture in the plugin.
+ * Address of a library picture in the plugin it belongs to.
  *
- * @param string $name File name without the extension.
+ * @param string $name   File name without the extension.
+ * @param string $source Key from Rawnaq_Library::get_sources().
  * @return string
  */
-function rawnaq_library_image( $name ) {
-	return esc_url( RAWNAQ_URL . 'assets/img/library/' . $name . '.webp' );
+function rawnaq_library_image( $name, $source = 'free' ) {
+	return esc_url( Rawnaq_Library::get_sources()[ $source ]['url'] . 'assets/img/library/' . $name . '.webp' );
 }
 
 require_once __DIR__ . '/class-rawnaq-library-site.php';
@@ -63,10 +64,32 @@ class Rawnaq_Library {
 	}
 
 	/**
+	 * Where templates come from. Each source is a folder with templates/ and
+	 * assets/img/library/ laid out as in this plugin. Rawnaq Pro adds its own.
+	 *
+	 * @return array<string, array> path, url, label (shown on its templates) and
+	 *                              categories by key.
+	 */
+	public static function get_sources() {
+		$sources = [
+			'free' => [
+				'path' => RAWNAQ_PATH,
+				'url'  => RAWNAQ_URL,
+			],
+		];
+		foreach ( (array) apply_filters( 'rawnaq_library_sources', [] ) as $key => $source ) {
+			if ( ! isset( $sources[ $key ] ) && ! empty( $source['path'] ) && ! empty( $source['url'] ) ) {
+				$sources[ $key ] = $source;
+			}
+		}
+		return $sources;
+	}
+
+	/**
 	 * @return array<string, string>
 	 */
 	public static function get_categories() {
-		return [
+		$categories = [
 			'architecture' => __( 'Architecture', 'rawnaq' ),
 			'hero'         => __( 'Hero', 'rawnaq' ),
 			'about'        => __( 'Studio and team', 'rawnaq' ),
@@ -78,6 +101,10 @@ class Rawnaq_Library {
 			'faq'          => __( 'Questions', 'rawnaq' ),
 			'contact'      => __( 'Contact', 'rawnaq' ),
 		];
+		foreach ( self::get_sources() as $source ) {
+			$categories += $source['categories'] ?? [];
+		}
+		return $categories;
 	}
 
 	/**
@@ -87,14 +114,19 @@ class Rawnaq_Library {
 		static $items = null;
 		if ( null === $items ) {
 			$items = [];
-			foreach ( require RAWNAQ_PATH . 'templates/library.php' as $id => $item ) {
-				$item        += [
-					'type'    => 'section',
-					'modules' => [],
-				];
-				// A site is shown and searched by its home page.
-				$item['file'] = RAWNAQ_PATH . 'templates/' . ( 'site' === $item['type'] ? 'pages/' . reset( $item['pages'] )['template'] : $item['type'] . 's/' . $id ) . '.php';
-				$items[ $id ] = $item;
+			foreach ( self::get_sources() as $key => $source ) {
+				$folder = $source['path'] . 'templates/';
+				foreach ( require $folder . 'library.php' as $id => $item ) {
+					$item          += [
+						'type'    => 'section',
+						'modules' => [],
+					];
+					$item['source'] = $key;
+					$item['folder'] = $folder;
+					// A site is shown and searched by its home page.
+					$item['file'] = $folder . ( 'site' === $item['type'] ? 'pages/' . reset( $item['pages'] )['template'] : $item['type'] . 's/' . $id ) . '.php';
+					$items       += [ $id => $item ];
+				}
 			}
 		}
 		return $items;
@@ -192,10 +224,15 @@ class Rawnaq_Library {
 				},
 				'callback'            => [ $this, 'rest_import_image' ],
 				'args'                => [
-					'name' => [
+					'name'   => [
 						'type'     => 'string',
 						'required' => true,
 						'pattern'  => '^[a-z0-9-]+$',
+					],
+					'source' => [
+						'type'    => 'string',
+						'default' => 'free',
+						'enum'    => array_keys( self::get_sources() ),
 					],
 				],
 			]
@@ -205,16 +242,19 @@ class Rawnaq_Library {
 	public function rest_items() {
 		$list = [];
 		foreach ( self::get_items() as $id => $item ) {
+			$source = self::get_sources()[ $item['source'] ];
 			$thumb  = 'assets/img/library/thumbs/' . $id . '.webp';
 			$list[] = [
 				'id'          => $id,
 				'type'        => $item['type'],
+				'source'      => $item['source'],
+				'label'       => $source['label'] ?? '',
 				'category'    => $item['category'],
 				'title'       => $item['title'],
 				'description' => $item['description'],
 				'keywords'    => $item['keywords'],
 				'missing'     => self::get_missing_modules( $item ),
-				'thumbnail'   => file_exists( RAWNAQ_PATH . $thumb ) ? RAWNAQ_URL . $thumb : '',
+				'thumbnail'   => file_exists( $source['path'] . $thumb ) ? $source['url'] . $thumb : '',
 				'preview'     => self::get_preview_url( $id ),
 				'content'     => 'site' === $item['type'] ? '' : self::get_content( $item ),
 				'pages'       => self::get_page_list( $item ),
@@ -244,7 +284,9 @@ class Rawnaq_Library {
 	 */
 	public function rest_import_image( $request ) {
 		$name = $request['name'];
-		$file = RAWNAQ_PATH . 'assets/img/library/' . $name . '.webp';
+		$file = self::get_sources()[ $request['source'] ]['path'] . 'assets/img/library/' . $name . '.webp';
+		// Two plugins can have a picture with the same name.
+		$key = 'free' === $request['source'] ? $name : $request['source'] . '/' . $name;
 		if ( ! file_exists( $file ) ) {
 			return new WP_Error( 'rawnaq_library_image', __( 'This picture is not in the library.', 'rawnaq' ), [ 'status' => 404 ] );
 		}
@@ -256,7 +298,7 @@ class Rawnaq_Library {
 				'posts_per_page' => 1,
 				'fields'         => 'ids',
 				'meta_key'       => '_rawnaq_library_image', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'meta_value'     => $name, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 			]
 		);
 		$id    = $found ? $found[0] : 0;
@@ -281,7 +323,7 @@ class Rawnaq_Library {
 				wp_delete_file( $copy );
 				return $id;
 			}
-			update_post_meta( $id, '_rawnaq_library_image', $name );
+			update_post_meta( $id, '_rawnaq_library_image', $key );
 		}
 
 		return rest_ensure_response(
@@ -306,12 +348,16 @@ class Rawnaq_Library {
 			true
 		);
 		wp_set_script_translations( 'rawnaq-library', 'rawnaq', RAWNAQ_PATH . 'languages' );
+		$images = [];
+		foreach ( self::get_sources() as $key => $source ) {
+			$images[ $key ] = $source['url'] . 'assets/img/library/';
+		}
 		wp_localize_script(
 			'rawnaq-library',
 			'rawnaqLibrary',
 			[
 				'categories' => self::get_categories(),
-				'images'     => RAWNAQ_URL . 'assets/img/library/',
+				'images'     => $images,
 				'canUpload'  => current_user_can( 'upload_files' ),
 				'canAddSite' => current_user_can( 'manage_options' ),
 				'blockTheme' => wp_is_block_theme(),

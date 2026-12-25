@@ -48,22 +48,25 @@
 	 *                           could not be copied is left out and stays as it is.
 	 */
 	function copyImages(content, onProgress) {
-		var names = [];
-		content.split(data.images).slice(1).forEach(function (rest) {
-			var name = rest.match(/^([a-z0-9-]+)\.webp/);
-			if (name && names.indexOf(name[1]) < 0) {
-				names.push(name[1]);
-			}
+		var found = {};
+		Object.keys(data.images).forEach(function (source) {
+			content.split(data.images[source]).slice(1).forEach(function (rest) {
+				var name = rest.match(/^([a-z0-9-]+)\.webp/);
+				if (name) {
+					found[data.images[source] + name[0]] = { source: source, name: name[1] };
+				}
+			});
 		});
+		var urls = Object.keys(found);
 		var copies = {};
 		if (!data.canUpload) {
 			return Promise.resolve(copies);
 		}
-		return names.reduce(function (before, name, i) {
+		return urls.reduce(function (before, url, i) {
 			return before.then(function () {
-				onProgress(i + 1, names.length);
-				return wp.apiFetch({ path: '/rawnaq/v1/library/image', method: 'POST', data: { name: name } }).then(function (image) {
-					copies[data.images + name + '.webp'] = image;
+				onProgress(i + 1, urls.length);
+				return wp.apiFetch({ path: '/rawnaq/v1/library/image', method: 'POST', data: found[url] }).then(function (image) {
+					copies[url] = image;
 				}, function () {});
 			});
 		}, Promise.resolve()).then(function () {
@@ -186,7 +189,7 @@
 			}, item.thumbnail ? el('img', { src: item.thumbnail, alt: '', loading: 'lazy' }) : null),
 			el('div', { className: 'rawnaq-library__about' },
 				el('div', {},
-					el('h2', { className: 'rawnaq-library__name' }, item.title),
+					el('h2', { className: 'rawnaq-library__name' }, item.title, item.label ? el('span', { className: 'rawnaq-library__label' }, item.label) : null),
 					el('p', { className: 'rawnaq-library__text' }, item.description)),
 				el(InsertButton, props)),
 			item.missing.length ? el(Missing, props) : null);

@@ -33,7 +33,7 @@ function collectErrors( page ) {
 	return errors;
 }
 
-const getItems = ( page ) => page.evaluate( () => wp.apiFetch( { path: '/rawnaq/v1/library' } ) );
+const getItems = ( page ) => page.evaluate( () => wp.apiFetch( { path: '/rawnaq/v1/library' } ).then( ( list ) => list.filter( ( item ) => item.source === 'free' ) ) );
 const names = ( page ) => page.evaluate( () => wp.data.select( 'core/block-editor' ).getBlocks().map( ( b ) => b.attributes.metadata?.name || b.name ) );
 
 async function openLibrary( page ) {
