@@ -402,6 +402,9 @@
                 this.centerEl.style.animation = 'none';
                 void this.centerEl.offsetWidth;
                 this.centerEl.style.animation = 'hd-mobileIn .5s ease both';
+            } else if (this.centerEl.style.animation.indexOf('hd-scaleIn') !== -1) {
+                // The finished animation still holds the wide layout's transform.
+                this.centerEl.style.animation = 'none';
             }
 
             // Vertical timeline rail
@@ -496,6 +499,9 @@
                 ce.style.animation = 'none';
                 void ce.offsetWidth;
                 ce.style.animation = 'hd-scaleIn .65s cubic-bezier(.34,1.56,.64,1) .3s both';
+            } else if (ce.style.animation.indexOf('hd-mobileIn') !== -1) {
+                // The finished animation still holds the phone layout's transform.
+                ce.style.animation = 'none';
             }
 
             var cardShape  = cfg.cardShape || 'rect';

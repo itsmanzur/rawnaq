@@ -75,10 +75,6 @@
     opacity: 0.45;
 }
 
-.rawnaq-story-counter-total {
-    opacity: 0.75;
-}
-
 .rawnaq-story-tracker {
     flex: 1;
     height: 5px;
@@ -285,7 +281,7 @@
     border-radius: 999px;
     border: 1px solid transparent;
     background: color-mix(in srgb, var(--story-accent) 12%, rgba(0, 0, 0, 0.04));
-    color: var(--story-muted);
+    color: var(--story-ink);
     cursor: pointer;
     font-size: 0.75rem;
     font-weight: 700;

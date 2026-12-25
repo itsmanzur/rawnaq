@@ -1,0 +1,250 @@
+/*
+ * Template library window in the block editor.
+ */
+.rawnaq-library-place {
+	display: flex;
+	align-items: center;
+	margin-inline-start: 8px;
+}
+
+.rawnaq-library-button.components-button {
+	white-space: nowrap;
+}
+
+@media (max-width: 782px) {
+	/* The options menu has the library on small screens. */
+	.rawnaq-library-place {
+		display: none;
+	}
+}
+
+.rawnaq-library ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rawnaq-library li {
+	margin: 0;
+}
+
+.rawnaq-library__progress {
+	margin: 0;
+}
+
+.rawnaq-library__progress:not(:empty) {
+	margin-bottom: 16px;
+}
+
+/* ── List ── */
+.rawnaq-library__columns {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: 32px;
+	align-items: start;
+}
+
+.rawnaq-library__side {
+	position: sticky;
+	top: 0;
+	display: grid;
+	gap: 20px;
+}
+
+.rawnaq-library__types {
+	padding-bottom: 16px !important;
+	border-bottom: 1px solid #ddd;
+}
+
+.rawnaq-library__choice {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	padding: 8px 12px;
+	border: 0;
+	border-radius: 2px;
+	background: none;
+	color: #1e1e1e;
+	font-size: 13px;
+	text-align: start;
+	cursor: pointer;
+}
+
+.rawnaq-library__choice:hover {
+	background: #f0f0f0;
+}
+
+.rawnaq-library__choice[aria-pressed="true"] {
+	background: #1e1e1e;
+	color: #fff;
+}
+
+.rawnaq-library__count {
+	opacity: 0.7;
+}
+
+.rawnaq-library__choice:focus-visible,
+.rawnaq-library__picture:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 2px;
+}
+
+.rawnaq-library__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 32px 24px;
+}
+
+.rawnaq-library__picture {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	padding: 0;
+	border: 1px solid #ddd;
+	border-radius: 2px;
+	background: #f6f6f6;
+	overflow: hidden;
+	cursor: pointer;
+}
+
+.is-page .rawnaq-library__picture,
+.is-site .rawnaq-library__picture {
+	aspect-ratio: 3 / 4;
+}
+
+.rawnaq-library__picture:hover {
+	border-color: #1e1e1e;
+}
+
+.rawnaq-library__picture img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
+}
+
+.rawnaq-library__about {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+	margin-top: 12px;
+}
+
+.rawnaq-library__name {
+	margin: 0 0 4px;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.rawnaq-library__label {
+	margin-inline-start: 8px;
+	padding: 1px 6px;
+	border-radius: 2px;
+	background: #1e1e1e;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 500;
+}
+
+.rawnaq-library__text,
+.rawnaq-library__missing {
+	margin: 0;
+	color: #757575;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.rawnaq-library__missing {
+	margin-top: 8px;
+	color: #8a2424;
+}
+
+/* ── A whole site ── */
+.rawnaq-library__site {
+	max-width: 560px;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.rawnaq-library__heading {
+	margin: 0 0 16px;
+	font-size: 20px;
+	line-height: 1.3;
+	outline: none;
+}
+
+.rawnaq-library .rawnaq-library__facts {
+	margin: 0 0 20px;
+	padding-inline-start: 20px;
+	list-style: disc;
+}
+
+.rawnaq-library__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 24px;
+}
+
+/* ── Preview ── */
+.rawnaq-library__preview {
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 200px);
+	min-height: 320px;
+}
+
+.rawnaq-library__bar {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	padding-bottom: 16px;
+}
+
+.rawnaq-library__bar > :first-child {
+	justify-self: start;
+}
+
+.rawnaq-library__bar > :last-child {
+	justify-self: end;
+}
+
+.rawnaq-library__widths {
+	display: flex;
+	gap: 4px;
+}
+
+.rawnaq-library__stage {
+	flex: 1;
+	min-height: 0;
+	background: #f0f0f0;
+}
+
+.rawnaq-library__page {
+	height: 100%;
+	margin: 0 auto;
+	background: #fff;
+	overflow: hidden;
+}
+
+.rawnaq-library__page iframe {
+	display: block;
+	border: 0;
+	transform-origin: 0 0;
+}
+
+@media (max-width: 782px) {
+	.rawnaq-library__columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.rawnaq-library__side {
+		position: static;
+	}
+
+	.rawnaq-library__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
