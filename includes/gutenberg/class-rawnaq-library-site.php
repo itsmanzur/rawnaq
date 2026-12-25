@@ -110,7 +110,7 @@ class Rawnaq_Library_Site {
 	 */
 	public static function link_pages( $content, $urls ) {
 		return preg_replace_callback(
-			'~(href="|"[a-z]*(?:link|url)":"|\\\\u0022link\\\\u0022:\\\\u0022)#([a-z]+)(?="|\\\\u0022)~i',
+			'~(href="|"[a-z_]*(?:link|url)":"|\\\\u0022link\\\\u0022:\\\\u0022)#([a-z]+)(?="|\\\\u0022)~i',
 			static function ( $found ) use ( $urls ) {
 				if ( ! isset( $urls[ $found[2] ] ) ) {
 					return $found[0];
