@@ -157,6 +157,9 @@ Source code: https://github.com/itsmanzur/rawnaq
 == Changelog ==
 
 = Unreleased =
+* Added: Template library in the block editor (WordPress 6.5 or newer). "Rawnaq Library" in the top bar has 16 sections and a home page for an architecture studio, with search, a live preview in three widths and one-click insert. The pictures are copied to your Media Library, and colours and fonts come from your theme. The templates are also in WordPress's own pattern list.
+* Fixed: A page with a Scroll Story further down opened scrolled to the story instead of at its top.
+* Fixed: In the bento layout of Case-Study Grid, the picture of a tall card now fills the space above the text.
 * Improved: Every block is registered from its own block.json (block API version 3), so the block editor and the site use the same settings and defaults.
 * Added: Margin, HTML anchor, extra CSS class and wide or full alignment on the blocks, applied on the site as well.
 * Improved: 3D Tilt Card is edited on the canvas: type the badge, title, description and button text in place, pick the image, links, content position and back side from the block toolbar.

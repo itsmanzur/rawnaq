@@ -1,12 +1,16 @@
 {
   "name": "rawnaq",
   "private": true,
-  "description": "Build tooling only; not shipped in the plugin zip.",
+  "description": "Build and test tooling only; not shipped in the plugin zip.",
   "scripts": {
     "build": "node bin/minify-assets.cjs",
-    "build:js": "node bin/minify-assets.cjs --js-only"
+    "build:js": "node bin/minify-assets.cjs --js-only",
+    "wp": "wp-playground-cli server --port=9400 --wp=${WP_VERSION:-7.2} --php=8.3 --mount=.:/wordpress/wp-content/plugins/rawnaq --mount=./tests/e2e/mu-plugin.php:/wordpress/wp-content/mu-plugins/rawnaq-test.php --blueprint=tests/e2e/blueprint.json",
+    "test": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@wp-playground/cli": "^3.1.72",
     "clean-css": "5.3.3",
     "terser": "5.51.4"
   }

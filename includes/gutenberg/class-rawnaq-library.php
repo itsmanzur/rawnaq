@@ -1,0 +1,327 @@
+<?php
+/**
+ * Template library for the block editor: sections and pages made of blocks.
+ *
+ * @package Rawnaq
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * A text for use inside the JSON of a block comment.
+ *
+ * @param string $text  Text.
+ * @param int    $depth 1 for a block attribute, 2 for a text in an attribute
+ *                      that holds JSON itself.
+ * @return string Escaped, without the quotes around it.
+ */
+function rawnaq_library_json( $text, $depth = 1 ) {
+	for ( $i = 0; $i < $depth; $i++ ) {
+		$text = substr( (string) wp_json_encode( $text, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ), 1, -1 );
+	}
+	// As serialize_block_attributes() does, so the text cannot end the comment.
+	return strtr(
+		$text,
+		[
+			'--'  => '\\u002d\\u002d',
+			'<'   => '\\u003c',
+			'>'   => '\\u003e',
+			'&'   => '\\u0026',
+			'\\"' => '\\u0022',
+		]
+	);
+}
+
+/**
+ * Address of a library picture in the plugin.
+ *
+ * @param string $name File name without the extension.
+ * @return string
+ */
+function rawnaq_library_image( $name ) {
+	return esc_url( RAWNAQ_URL . 'assets/img/library/' . $name . '.webp' );
+}
+
+class Rawnaq_Library {
+
+	const PREVIEW = 'rawnaq_library_preview';
+
+	public function __construct() {
+		// The sections use grid layouts and lazily loaded patterns.
+		if ( ! is_wp_version_compatible( '6.5' ) ) {
+			return;
+		}
+		add_action( 'init', [ $this, 'register_patterns' ], 20 );
+		add_action( 'rest_api_init', [ $this, 'register_routes' ] );
+		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue' ] );
+		add_action( 'template_redirect', [ $this, 'maybe_preview' ], -1 );
+	}
+
+	/**
+	 * @return array<string, string>
+	 */
+	public static function get_categories() {
+		return [
+			'architecture' => __( 'Architecture', 'rawnaq' ),
+			'hero'         => __( 'Hero', 'rawnaq' ),
+			'about'        => __( 'Studio and team', 'rawnaq' ),
+			'services'     => __( 'Services', 'rawnaq' ),
+			'projects'     => __( 'Projects', 'rawnaq' ),
+			'process'      => __( 'Process', 'rawnaq' ),
+			'trust'        => __( 'Figures and clients', 'rawnaq' ),
+			'tools'        => __( 'Calculators', 'rawnaq' ),
+			'faq'          => __( 'Questions', 'rawnaq' ),
+			'contact'      => __( 'Contact', 'rawnaq' ),
+		];
+	}
+
+	/**
+	 * @return array<string, array> Templates by id.
+	 */
+	public static function get_items() {
+		static $items = null;
+		if ( null === $items ) {
+			$items = [];
+			foreach ( require RAWNAQ_PATH . 'templates/library.php' as $id => $item ) {
+				$item        += [
+					'type'    => 'section',
+					'modules' => [],
+				];
+				$item['file'] = RAWNAQ_PATH . 'templates/' . $item['type'] . 's/' . $id . '.php';
+				$items[ $id ] = $item;
+			}
+		}
+		return $items;
+	}
+
+	/**
+	 * @param array $item Template.
+	 * @return string[] Names of the modules it needs that are switched off.
+	 */
+	private static function get_missing_modules( $item ) {
+		$off   = [];
+		foreach ( $item['modules'] as $slug ) {
+			if ( ! rawnaq_is_module_enabled( $slug ) ) {
+				$off[] = ucwords( str_replace( '-', ' ', $slug ) );
+			}
+		}
+		return $off;
+	}
+
+	private static function get_content( $item ) {
+		ob_start();
+		include $item['file'];
+		return trim( (string) ob_get_clean() );
+	}
+
+	/**
+	 * The templates are block patterns too, so WordPress's own inserter has them.
+	 */
+	public function register_patterns() {
+		register_block_pattern_category( 'rawnaq-sections', [ 'label' => __( 'Rawnaq sections', 'rawnaq' ) ] );
+		register_block_pattern_category( 'rawnaq-pages', [ 'label' => __( 'Rawnaq pages', 'rawnaq' ) ] );
+
+		foreach ( self::get_items() as $id => $item ) {
+			// The block of a module that is off is not registered.
+			if ( self::get_missing_modules( $item ) ) {
+				continue;
+			}
+			// Without the "post-content" block type: WordPress would open its pattern
+			// window on every new page because of it.
+			register_block_pattern(
+				'rawnaq/library-' . $id,
+				[
+					'title'         => $item['title'],
+					'description'   => $item['description'],
+					'categories'    => [ 'page' === $item['type'] ? 'rawnaq-pages' : 'rawnaq-sections' ],
+					'keywords'      => explode( ' ', $item['keywords'] ),
+					'viewportWidth' => 1280,
+					'filePath'      => $item['file'],
+				]
+			);
+		}
+	}
+
+	public function register_routes() {
+		register_rest_route(
+			'rawnaq/v1',
+			'/library',
+			[
+				'methods'             => 'GET',
+				'permission_callback' => static function () {
+					return current_user_can( 'edit_posts' );
+				},
+				'callback'            => [ $this, 'rest_items' ],
+			]
+		);
+		register_rest_route(
+			'rawnaq/v1',
+			'/library/image',
+			[
+				'methods'             => 'POST',
+				'permission_callback' => static function () {
+					return current_user_can( 'upload_files' );
+				},
+				'callback'            => [ $this, 'rest_import_image' ],
+				'args'                => [
+					'name' => [
+						'type'     => 'string',
+						'required' => true,
+						'pattern'  => '^[a-z0-9-]+$',
+					],
+				],
+			]
+		);
+	}
+
+	public function rest_items() {
+		$list = [];
+		foreach ( self::get_items() as $id => $item ) {
+			$thumb  = 'assets/img/library/thumbs/' . $id . '.webp';
+			$list[] = [
+				'id'          => $id,
+				'type'        => $item['type'],
+				'category'    => $item['category'],
+				'title'       => $item['title'],
+				'description' => $item['description'],
+				'keywords'    => $item['keywords'],
+				'missing'     => self::get_missing_modules( $item ),
+				'thumbnail'   => file_exists( RAWNAQ_PATH . $thumb ) ? RAWNAQ_URL . $thumb : '',
+				'preview'     => add_query_arg(
+					[
+						self::PREVIEW => $id,
+						'_wpnonce'    => wp_create_nonce( self::PREVIEW ),
+					],
+					home_url( '/' )
+				),
+				'content'     => self::get_content( $item ),
+			];
+		}
+		return rest_ensure_response( $list );
+	}
+
+	/**
+	 * Copy a library picture to the Media Library, once.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function rest_import_image( $request ) {
+		$name = $request['name'];
+		$file = RAWNAQ_PATH . 'assets/img/library/' . $name . '.webp';
+		if ( ! file_exists( $file ) ) {
+			return new WP_Error( 'rawnaq_library_image', __( 'This picture is not in the library.', 'rawnaq' ), [ 'status' => 404 ] );
+		}
+
+		$found = get_posts(
+			[
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_key'       => '_rawnaq_library_image', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'     => $name, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			]
+		);
+		$id    = $found ? $found[0] : 0;
+
+		if ( ! $id ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/media.php';
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+
+			$copy = wp_tempnam( $name . '.webp' );
+			if ( ! $copy || ! copy( $file, $copy ) ) {
+				return new WP_Error( 'rawnaq_library_image', __( 'The picture could not be copied.', 'rawnaq' ), [ 'status' => 500 ] );
+			}
+			$id = media_handle_sideload(
+				[
+					'name'     => 'rawnaq-' . $name . '.webp',
+					'tmp_name' => $copy,
+				],
+				0
+			);
+			if ( is_wp_error( $id ) ) {
+				wp_delete_file( $copy );
+				return $id;
+			}
+			update_post_meta( $id, '_rawnaq_library_image', $name );
+		}
+
+		return rest_ensure_response(
+			[
+				'id'  => $id,
+				'url' => wp_get_attachment_url( $id ),
+			]
+		);
+	}
+
+	public function enqueue() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! in_array( $screen->base, [ 'post', 'site-editor' ], true ) ) {
+			return;
+		}
+		wp_enqueue_style( 'rawnaq-library', rawnaq_asset_url( 'css/library.css' ), [ 'wp-components' ], RAWNAQ_VERSION );
+		wp_enqueue_script(
+			'rawnaq-library',
+			rawnaq_asset_url( 'js/library.js' ),
+			[ 'wp-api-fetch', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-editor', 'wp-element', 'wp-i18n', 'wp-notices', 'wp-plugins' ],
+			RAWNAQ_VERSION,
+			true
+		);
+		wp_set_script_translations( 'rawnaq-library', 'rawnaq', RAWNAQ_PATH . 'languages' );
+		wp_localize_script(
+			'rawnaq-library',
+			'rawnaqLibrary',
+			[
+				'categories' => self::get_categories(),
+				'images'     => RAWNAQ_URL . 'assets/img/library/',
+				'canUpload'  => current_user_can( 'upload_files' ),
+				'modulesUrl' => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=rawnaq' ) : '',
+			]
+		);
+	}
+
+	/**
+	 * Show one template as a page of the site, for the preview in the library.
+	 */
+	public function maybe_preview() {
+		if ( ! isset( $_GET[ self::PREVIEW ] ) ) {
+			return;
+		}
+		$items = self::get_items();
+		$id    = sanitize_key( wp_unslash( $_GET[ self::PREVIEW ] ) );
+		$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+		if ( ! isset( $items[ $id ] ) || ! wp_verify_nonce( $nonce, self::PREVIEW ) || ! current_user_can( 'edit_posts' ) ) {
+			wp_die( esc_html__( 'This preview has expired. Open the library again.', 'rawnaq' ), '', [ 'response' => 403 ] );
+		}
+
+		status_header( 200 );
+		nocache_headers();
+		add_filter( 'show_admin_bar', '__return_false' );
+		add_filter( 'wp_robots', 'wp_robots_no_robots' );
+
+		// Before wp_head(), so the styles of the blocks reach the head.
+		$html = do_blocks( self::get_content( $items[ $id ] ) );
+		?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+		<?php wp_head(); ?>
+	<style>form { pointer-events: none; }</style>
+</head>
+<body <?php body_class(); ?>>
+	<div class="wp-site-blocks">
+		<main class="entry-content wp-block-post-content has-global-padding is-layout-constrained"><?php echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- blocks from the plugin's own files. ?></main>
+	</div>
+		<?php wp_footer(); ?>
+</body>
+</html>
+		<?php
+		exit;
+	}
+}

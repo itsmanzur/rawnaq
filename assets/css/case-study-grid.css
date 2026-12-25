@@ -390,6 +390,12 @@
     flex: 1;
 }
 
+/* The picture of a tall card takes the space the text leaves. */
+.rawnaq-cs-grid.is-bento .rawnaq-cs-card.is-row-2 .rawnaq-cs-body,
+.rawnaq-cs-grid.is-bento .rawnaq-cs-card.is-row-3 .rawnaq-cs-body {
+    flex: none;
+}
+
 .rawnaq-cs-title {
     margin: 0;
     font-size: 1.12rem;

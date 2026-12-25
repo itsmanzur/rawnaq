@@ -44,6 +44,7 @@ class Rawnaq_Elements {
 
         // Load Gutenberg Loader
         require_once RAWNAQ_PATH . 'includes/gutenberg/class-gutenberg-loader.php';
+        new Rawnaq_Library();
 
         // Load Divi Builder Loader
         if ( file_exists( RAWNAQ_PATH . 'includes/divi/class-divi-loader.php' ) ) {
