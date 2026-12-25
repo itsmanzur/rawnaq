@@ -29,45 +29,45 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"2rem"}},"layout":{"type":"grid","minimumColumnWidth":"13rem"}} -->
-<div class="wp-block-group alignwide"><!-- wp:group {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4.5rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
-<p style="font-size:clamp(2.75rem, 5vw, 4.5rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '420 m²', 'rawnaq' ); ?></p>
+<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"2rem","left":"2rem"}}}} -->
+<div class="wp-block-columns alignwide"><!-- wp:column {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}}} -->
+<div class="wp-block-column" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(2.75rem, 5vw, 4rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '420 m²', 'rawnaq' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"0.9375rem","lineHeight":"1.6"}}} -->
 <p style="font-size:0.9375rem;line-height:1.6"><?php esc_html_e( 'of floor on one level and a half', 'rawnaq' ); ?></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group -->
+<!-- /wp:column -->
 
-<!-- wp:group {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4.5rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
-<p style="font-size:clamp(2.75rem, 5vw, 4.5rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '17', 'rawnaq' ); ?></p>
+<!-- wp:column {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}}} -->
+<div class="wp-block-column" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(2.75rem, 5vw, 4rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '17', 'rawnaq' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"0.9375rem","lineHeight":"1.6"}}} -->
 <p style="font-size:0.9375rem;line-height:1.6"><?php esc_html_e( 'months from first visit to keys', 'rawnaq' ); ?></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group -->
+<!-- /wp:column -->
 
-<!-- wp:group {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4.5rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
-<p style="font-size:clamp(2.75rem, 5vw, 4.5rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '64', 'rawnaq' ); ?></p>
+<!-- wp:column {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}}} -->
+<div class="wp-block-column" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(2.75rem, 5vw, 4rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '64', 'rawnaq' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"0.9375rem","lineHeight":"1.6"}}} -->
 <p style="font-size:0.9375rem;line-height:1.6"><?php esc_html_e( 'site visits, each with written notes', 'rawnaq' ); ?></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group -->
+<!-- /wp:column -->
 
-<!-- wp:group {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4.5rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
-<p style="font-size:clamp(2.75rem, 5vw, 4.5rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '3', 'rawnaq' ); ?></p>
+<!-- wp:column {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}}} -->
+<div class="wp-block-column" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(2.75rem, 5vw, 4rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '3', 'rawnaq' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"0.9375rem","lineHeight":"1.6"}}} -->
 <p style="font-size:0.9375rem;line-height:1.6"><?php esc_html_e( 'trees moved, none cut down', 'rawnaq' ); ?></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group --></section>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></section>
 <!-- /wp:group -->
