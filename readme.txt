@@ -4,7 +4,7 @@ Tags: elementor addons, gutenberg blocks, divi modules, architecture, interior d
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -156,7 +156,8 @@ Source code: https://github.com/itsmanzur/rawnaq
 
 == Changelog ==
 
-= Unreleased =
+= 1.10.0 =
+* Changed: The sample picture of Bento Grid comes with the plugin. It was loaded from images.unsplash.com before.
 * Added: Template library in the block editor (WordPress 6.5 or newer). "Rawnaq Library" in the top bar has 16 sections, 7 pages and a full site for an architecture studio, with search, a live preview in three widths and one-click insert. The pictures are copied to your Media Library, and colours and fonts come from your theme. Sections and pages are also in WordPress's own pattern list.
 * Added: Full sites. One click adds the pages with a menu, header and footer, and another click moves them to the trash. Your other pages, header and footer are not changed. Classic themes get the pages only.
 * Fixed: A page with a Scroll Story further down opened scrolled to the story instead of at its top.
@@ -383,6 +384,9 @@ Source code: https://github.com/itsmanzur/rawnaq
 * On-demand assets, vanilla JS frontend, Elements Manager, WPML config, and documented optional third-party services (Fonts, reCAPTCHA, WhatsApp, webhooks).
 
 == Upgrade Notice ==
+
+= 1.10.0 =
+Adds the template library and new block editors. Purge page, object and CDN caches after updating, and update Rawnaq Pro if you use it.
 
 = 1.9.0 =
 Purge page, object and CDN caches after updating so cached pages pick up the new Scroll Sync Timeline markup, styles and script.

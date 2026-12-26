@@ -298,6 +298,17 @@ class Rawnaq_Gutenberg_Loader {
                 rawnaq_case_study_sample_projects()
             );
             $defaults = [ 'projectsJson' => wp_json_encode( $projects ) ?: '[]' ];
+        } elseif ( 'rawnaq/bento-grid' === $name ) {
+            // block.json cannot name a file of the plugin, so the sample picture is added here.
+            $cells = json_decode( (string) ( $metadata['attributes']['cellsJson']['default'] ?? '' ), true );
+            if ( is_array( $cells ) ) {
+                foreach ( $cells as $i => $cell ) {
+                    if ( 'image' === ( $cell['type'] ?? '' ) && empty( $cell['image'] ) ) {
+                        $cells[ $i ]['image'] = RAWNAQ_URL . 'assets/img/library/tower.webp';
+                    }
+                }
+                $defaults = [ 'cellsJson' => wp_json_encode( $cells ) ?: '[]' ];
+            }
         }
 
         foreach ( $defaults as $key => $value ) {
