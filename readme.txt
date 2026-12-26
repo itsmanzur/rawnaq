@@ -21,11 +21,11 @@ https://youtu.be/RZJRvDHoh1s
 = Built for architecture, interior and construction sites =
 
 * **Win enquiries** – Smart Form collects project briefs in steps (project type, size, budget, files, signature) and sends them to email, WhatsApp or your CRM.
-* **Show projects** – Case-Study Grid filters your portfolio by type, with lightbox galleries. Scroll Story and 3D Tilt Card present a project in a few scrolls.
+* **Show projects** – Case-Study Grid filters your portfolio by type, with lightbox galleries. Every project gets its own page with facts, gallery and next project. Before/After Slider compares two pictures of a renovation.
 * **Explain how you work** – Scroll Sync Timeline and Flow Chart show your design-to-handover process or a project programme. Hub Diagram shows how disciplines connect.
 * **Plan materials** – Material Quantity Calculator gives visitors quick estimates of concrete, bricks, tiles, paint and rebar, then sends them to your quote form.
 * **Keep clients close** – Floating Dock puts call, WhatsApp and enquiry buttons on every page.
-* **Go further with Pro** – Rawnaq Pro adds quote and BOQ estimators, before/after spatial slider, 360° viewer, floor plan navigator, material restyler and a client milestone tracker.
+* **Go further with Pro** – Rawnaq Pro adds quote and BOQ estimators, before/after slider with three layers, pins and spec sheet, 360° viewer, floor plan navigator, material restyler and a client milestone tracker.
 
 = Why Rawnaq? =
 
@@ -34,7 +34,7 @@ https://youtu.be/RZJRvDHoh1s
 * **One module across three builders** — Every feature works identically in Elementor, Gutenberg, and Divi Builder without switching tools.
 * **Privacy and GDPR friendly** — Form submissions stay privately in your database with full support for WordPress personal data export and erase tools.
 
-= 11 modules, one plugin =
+= 12 modules, one plugin =
 
 1. **Smart Form** – Multi-step lead forms with file upload, signature, WhatsApp redirect, live price estimation, and CRM/webhook delivery.
 2. **Hub Diagram** – Interactive radial workflow diagrams that illustrate core processes with one-click PNG and SVG export.
@@ -47,16 +47,18 @@ https://youtu.be/RZJRvDHoh1s
 9. **Scroll Progress & TOC** – Live reading progress bar and auto-generated table of contents that improve long-form content navigation.
 10. **Case-Study Grid** – Filterable portfolio and project showcases with responsive categories, lightbox galleries, and link-outs.
 11. **Material Quantity Calculator** – Concrete, bricks and mortar, tiles, paint and steel bar quantities in metric or feet and inches, with an optional quote button.
+12. **Before/After Slider** – Two pictures of the same place with a handle between them, side by side or top and bottom, with labels, keyboard control and any frame shape.
 
 = Works with =
 
-Elementor, Gutenberg (block editor), and Divi Builder.
+Elementor, Gutenberg (block editor), and Divi Builder. In Divi 5 the modules run in its compatibility mode for Divi 4 modules. The template library is for the block editor for now.
 
 = External services =
 
 Rawnaq may call the following third-party services when you enable related features. No data is sent unless you configure the feature.
 
 * **Google reCAPTCHA v3** — Optional spam protection on Smart Form. Site/secret keys are set in plugin settings. Form tokens are verified via Google’s siteverify API. [reCAPTCHA](https://www.google.com/recaptcha/) · [Terms](https://policies.google.com/terms) · [Privacy Policy](https://policies.google.com/privacy)
+* **Cloudflare Turnstile** — Optional spam protection on Smart Form, instead of reCAPTCHA. When you add your keys and turn on the spam check of a form, the visitor's browser loads a script from challenges.cloudflare.com, and your site sends the token of the check and the visitor's IP address to Cloudflare to verify it. [Turnstile](https://developers.cloudflare.com/turnstile/) · [Terms](https://www.cloudflare.com/policies/terms/) · [Privacy Policy](https://www.cloudflare.com/turnstile-privacy-policy/)
 * **WhatsApp (wa.me)** — Optional. Opens a WhatsApp chat URL with a prefilled message when Floating Dock or Smart Form WhatsApp delivery is enabled. [WhatsApp](https://www.whatsapp.com/) · [Terms](https://www.whatsapp.com/legal/terms-of-service) · [Privacy Policy](https://www.whatsapp.com/legal/privacy-policy)
 * **Mailchimp** — Optional. When Smart Form's CRM delivery is set to Mailchimp, the submitted email address (and any mapped merge fields) is sent to Mailchimp's API to subscribe the contact to the audience/list you configure. Requires your own Mailchimp API key. [Mailchimp](https://mailchimp.com/) · [Terms](https://mailchimp.com/legal/terms/) · [Privacy Policy](https://mailchimp.com/legal/privacy/)
 * **HubSpot** — Optional. When Smart Form's CRM delivery is set to HubSpot, the submitted form field values are sent to HubSpot's Forms API using the portal ID and form GUID you configure. [HubSpot](https://www.hubspot.com/) · [Terms](https://legal.hubspot.com/terms-of-service) · [Privacy Policy](https://legal.hubspot.com/privacy-policy)
@@ -81,7 +83,7 @@ The Floating Dock uses the browser's sessionStorage and localStorage only for a 
 
 = Can I build a contact form with Rawnaq? =
 
-Yes. The included Smart Form module lets you build single-step or multi-step forms with text, email, phone, file uploads, digital signatures, and dynamic cost estimation. Submissions can be delivered via email (`wp_mail`), WhatsApp redirect, webhook, or CRM (Mailchimp and HubSpot), with built-in spam protection including signed HMAC timestamp tokens, rate limiting, and optional Google reCAPTCHA v3.
+Yes. The included Smart Form module lets you build single-step or multi-step forms with text, email, phone, file uploads, digital signatures, and dynamic cost estimation. Submissions can be delivered via email (`wp_mail`), WhatsApp redirect, webhook, or CRM (Mailchimp and HubSpot), with built-in spam protection including signed HMAC timestamp tokens, rate limiting, and optional Cloudflare Turnstile or Google reCAPTCHA v3.
 
 = Is Rawnaq lightweight / does it slow down my site? =
 
@@ -101,11 +103,19 @@ No. Modules work seamlessly with Elementor, Gutenberg, and Divi Builder. Enable 
 
 = Does Rawnaq support Divi Builder? =
 
-Yes! All 11 free modules and extensions include dedicated Divi Visual Builder modules with real-time controls.
+Yes. All 12 free modules are Divi modules with their own settings. They are made for Divi 4; Divi 5 runs them in its compatibility mode.
+
+= Can I keep the colours of my site? =
+
+Yes. In Elementor, colours can come from your global colours, and texts, links and pictures can come from dynamic tags. New sites start with the calm "Quiet" look. You can change it for the whole site in Rawnaq settings, or for one block or widget.
+
+= Does each project get its own page? =
+
+Yes. Projects under Rawnaq > Case Studies have a page with a large picture, facts (sector, size, year, client, services), gallery and a link to the next project. If you used Rawnaq before, turn it on under "Project pages" in the settings.
 
 = Does Smart Form send data to Rawnaq servers? =
 
-No. Email uses WordPress `wp_mail`. Optional webhooks go only to the URL you configure. Optional reCAPTCHA talks to Google. WhatsApp opens wa.me in the visitor’s browser.
+No. Email uses WordPress `wp_mail`. Optional webhooks go only to the URL you configure. The optional spam check talks to Cloudflare or Google. WhatsApp opens wa.me in the visitor’s browser.
 
 = Where is the QR code library source? =
 
@@ -132,12 +142,14 @@ Rawnaq does not phone home. Any personal data stays in your WordPress site or go
 * **Scroll Timeline load more** — To limit abuse, a salted hash of the visitor IP is counted in a one-minute transient; the raw IP is never stored.
 * **Auto-responder** — If Auto-responder is enabled the submitter's email address is used to send them a confirmation email via wp_mail.
 * **Data export / erase** — Rawnaq registers exporter and eraser callbacks with WordPress core, so entries are included in **Tools → Export Personal Data** and removed via **Tools → Erase Personal Data** when requested by email.
-* **Delivery services** — Email uses your site's `wp_mail`. Optional integrations only contact the endpoints you configure: WhatsApp (wa.me link in the visitor's browser), Google reCAPTCHA (spam scoring), a webhook/Slack URL, or a CRM/ESP (Mailchimp / HubSpot) when you enable and configure it.
+* **Delivery services** — Email uses your site's `wp_mail`. Optional integrations only contact the endpoints you configure: WhatsApp (wa.me link in the visitor's browser), Cloudflare Turnstile or Google reCAPTCHA (spam check), a webhook/Slack URL, or a CRM/ESP (Mailchimp / HubSpot) when you enable and configure it.
 * **Floating Dock analytics** — Optional click counts are stored locally in the `rawnaq_dock_clicks` option; no personal data is recorded.
 
 == Credits ==
 
-Rawnaq is developed and maintained by itsmanzur. All code, design, and assets in this plugin are original work created specifically for Rawnaq.
+Rawnaq is developed and maintained by itsmanzur. Code and design are original work created specifically for Rawnaq.
+
+The photos in the template library come from the [WordPress Photo Directory](https://wordpress.org/photos/) and are released under CC0. The full list is in assets/img/library/photos.txt. The other pictures are our own drawings.
 
 Source code: https://github.com/itsmanzur/rawnaq
 
@@ -157,7 +169,14 @@ Source code: https://github.com/itsmanzur/rawnaq
 == Changelog ==
 
 = 1.10.0 =
-* Added: Block style "Quiet" for Bento Grid, Case-Study Grid and Scroll Story: one accent colour and no shadows.
+* Added: Before/After Slider for the block editor, Elementor and Divi: two pictures, labels, side by side or top and bottom, mouse, touch and keyboard.
+* Added: Project pages. A project from Rawnaq > Case Studies shows its picture, facts, gallery and the next project. It is on in new installs; sites that already use Rawnaq can turn it on in the settings.
+* Added: The "Quiet" look for every module in all three builders, and a setting for the look of the whole site. New installs start with it; sites that already use Rawnaq keep their look.
+* Added: Cloudflare Turnstile as the spam check of Smart Form, next to Google reCAPTCHA.
+* Added: Elementor widgets take dynamic tags for texts, links and pictures, use the global colours of the site everywhere, and have no extra wrapper when "Optimized Markup" is on.
+* Added: A button that picks the gallery pictures of a project from the Media Library.
+* Fixed: Pages of projects were "not found" until the permalink settings were saved.
+* Fixed: A Smart Form with the spam check on but without keys refused every message.
 * Improved: The active line of the table of contents takes the accent colour of the block, and the PNG and SVG buttons of the diagrams have neutral colours.
 * Fixed: Full-width columns in a coloured section made the page wider than the screen in the Twenty Twenty-One theme.
 * Changed: The sample picture of Bento Grid comes with the plugin. It was loaded from images.unsplash.com before.
@@ -389,7 +408,7 @@ Source code: https://github.com/itsmanzur/rawnaq
 == Upgrade Notice ==
 
 = 1.10.0 =
-Adds the template library and new block editors. Purge page, object and CDN caches after updating, and update Rawnaq Pro if you use it.
+Adds the template library, new block editors, a Before/After Slider and project pages. Purge page, object and CDN caches after updating, and update Rawnaq Pro if you use it.
 
 = 1.9.0 =
 Purge page, object and CDN caches after updating so cached pages pick up the new Scroll Sync Timeline markup, styles and script.

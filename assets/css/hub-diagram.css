@@ -470,3 +470,23 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Quiet look: thin lines, small corners, no shadows. */
+.is-style-quiet .hd-card.shape-rect,
+.is-style-quiet .hd-card.shape-pill,
+.is-style-quiet .hd-card.shape-outline {
+    box-shadow: 0 0 0 1px #e3dfd8;
+}
+.is-style-quiet .hd-card.shape-rect,
+.is-style-quiet .hd-card.shape-outline {
+    border-radius: 4px;
+}
+.is-style-quiet .hd-card.shape-rect:hover,
+.is-style-quiet .hd-card.shape-pill:hover,
+.is-style-quiet .hd-card.hd-highlighted {
+    box-shadow: 0 0 0 1px #7b5f4c;
+}
+.is-style-quiet .hd-center-ring,
+.is-style-quiet .hd-center-inner {
+    box-shadow: none;
+}

@@ -176,7 +176,7 @@ function rawnaq_case_study_render_meta_box( $post ) {
 				<th scope="row"><label for="rawnaq_cs_gallery"><?php esc_html_e( 'Gallery URLs', 'rawnaq' ); ?></label></th>
 				<td>
 					<textarea class="large-text code" rows="6" id="rawnaq_cs_gallery" name="rawnaq_cs_gallery"><?php echo esc_textarea( $gallery ); ?></textarea>
-					<p class="description"><?php esc_html_e( 'One image URL per line. These appear in the detail-modal slider alongside the featured image.', 'rawnaq' ); ?></p>
+					<p class="description"><?php esc_html_e( 'The pictures of the detail window and of the project page, after the featured image. One address per line.', 'rawnaq' ); ?></p>
 				</td>
 			</tr>
 			<tr>

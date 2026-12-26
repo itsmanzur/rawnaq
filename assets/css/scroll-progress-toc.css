@@ -630,3 +630,26 @@
         position: static !important;
     }
 }
+
+/* Quiet look: thin lines, small corners, no shadows. */
+.is-style-quiet .rawnaq-spt-toc,
+.is-style-quiet.rawnaq-spt-toc,
+.is-style-quiet .rawnaq-spt-search-input {
+    border-radius: 4px;
+}
+.is-style-quiet .rawnaq-spt-toc.is-floating,
+.is-style-quiet.rawnaq-spt-toc.is-floating,
+.is-style-quiet .rawnaq-spt-ring,
+.is-style-quiet.rawnaq-spt-ring,
+.is-style-quiet .rawnaq-spt-fab-trigger,
+.is-style-quiet .rawnaq-spt-action-btn,
+.is-style-quiet .rawnaq-spt-toast-msg {
+    box-shadow: 0 0 0 1px #e3dfd8;
+}
+.is-style-quiet .rawnaq-spt-ring.is-clickable:hover {
+    box-shadow: 0 0 0 1px #7b5f4c;
+}
+.is-style-quiet .rawnaq-spt-indicator,
+.is-style-quiet .rawnaq-spt-search-input:focus {
+    box-shadow: none;
+}

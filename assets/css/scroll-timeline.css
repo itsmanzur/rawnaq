@@ -1052,3 +1052,19 @@
         width: 100%;
     }
 }
+
+/* Quiet look: thin lines, small corners, no shadows. */
+.is-style-quiet .rawnaq-timeline-card,
+.is-style-quiet .has-card-hover .rawnaq-timeline-card:hover,
+.is-style-quiet.has-card-hover .rawnaq-timeline-card:hover,
+.is-style-quiet .rawnaq-timeline-item .rawnaq-timeline-bullet,
+.is-style-quiet .rawnaq-timeline-item.item-active .rawnaq-timeline-bullet {
+    box-shadow: none;
+}
+.is-style-quiet .rawnaq-timeline-card {
+    border-color: #e3dfd8;
+    border-radius: 4px;
+}
+.is-style-quiet .rawnaq-timeline-item.item-active .rawnaq-timeline-card {
+    border-color: #cfc9bf;
+}

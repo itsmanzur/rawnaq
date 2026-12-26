@@ -14,6 +14,17 @@
 		"paint"
 	],
 	"textdomain": "rawnaq",
+	"styles": [
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "quiet",
+			"label": "Quiet"
+		}
+	],
 	"attributes": {
 		"calculators": {
 			"type": "string",

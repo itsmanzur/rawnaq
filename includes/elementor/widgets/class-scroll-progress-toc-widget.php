@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class Rawnaq_Scroll_Progress_Toc_Widget extends \Elementor\Widget_Base {
+class Rawnaq_Scroll_Progress_Toc_Widget extends Rawnaq_Elementor_Widget {
 
     public function get_name()       { return 'rawnaq_scroll_progress_toc'; }
     public function get_title()      { return esc_html__( 'Scroll Progress + TOC', 'rawnaq' ); }

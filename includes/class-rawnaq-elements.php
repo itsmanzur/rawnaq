@@ -29,7 +29,8 @@ class Rawnaq_Elements {
                 update_option( 'rawnaq_settings', $legacy );
                 delete_option( 'manzur_elements_settings' );
             } else {
-                update_option( 'rawnaq_settings', [ 'modules' => rawnaq_default_modules() ] );
+                // A new site starts with the Quiet look and full project pages. Sites that had the plugin keep theirs.
+                update_option( 'rawnaq_settings', [ 'modules' => rawnaq_default_modules(), 'look' => 'quiet', 'project_page' => '1' ] );
             }
         }
 
@@ -176,9 +177,10 @@ class Rawnaq_Elements {
             ], 400 );
         }
 
-        if ( ! empty( $cfg['recaptchaEnabled'] ) ) {
+        // Without keys there is no check to pass.
+        if ( ! empty( $cfg['recaptchaEnabled'] ) && rawnaq_smart_form_spam_check()['service'] ) {
             $token = isset( $_POST['rawnaq_recaptcha'] ) ? sanitize_text_field( wp_unslash( $_POST['rawnaq_recaptcha'] ) ) : '';
-            if ( ! function_exists( 'rawnaq_smart_form_verify_recaptcha' ) || ! rawnaq_smart_form_verify_recaptcha( $token ) ) {
+            if ( ! rawnaq_smart_form_verify_spam_check( $token ) ) {
                 wp_send_json_error( [ 'message' => __( 'Spam check failed. Please try again.', 'rawnaq' ) ], 400 );
             }
         }
@@ -884,7 +886,7 @@ class Rawnaq_Elements {
         wp_localize_script( 'rawnaq-smart-form', 'rawnaqSmartForm', [
             'ajaxUrl'          => admin_url( 'admin-ajax.php' ),
             'nonce'            => wp_create_nonce( 'rawnaq_smart_form' ),
-            'recaptchaSiteKey' => function_exists( 'rawnaq_smart_form_recaptcha_keys' ) ? rawnaq_smart_form_recaptcha_keys()['site'] : '',
+            'spamCheck'        => rawnaq_smart_form_spam_check(),
             'i18n'             => [
                 'errorRequired'           => __( 'Please fill in the required fields correctly.', 'rawnaq' ),
                 'errorRequiredField'      => __( 'This field is required.', 'rawnaq' ),
@@ -958,6 +960,10 @@ class Rawnaq_Elements {
                 'weightPerMetre' => __( 'Weight per metre', 'rawnaq' ),
             ],
         ] );
+
+        // 12. Before/After Slider
+        wp_register_style( 'rawnaq-before-after', rawnaq_asset_url( 'css/before-after.css' ), [], RAWNAQ_VERSION );
+        wp_register_script( 'rawnaq-before-after', rawnaq_asset_url( 'js/before-after.js' ), [], RAWNAQ_VERSION, true );
 
         // 10. Case-Study Grid
         wp_register_style(

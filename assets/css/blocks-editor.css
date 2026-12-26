@@ -839,3 +839,19 @@
 	font-size: 12px;
 	color: #1e293b;
 }
+
+/* Before/After Slider: labels are written on the picture. */
+.rawnaq-ba-edit .rawnaq-ba-label {
+	z-index: 3;
+	min-width: 1em;
+	pointer-events: auto;
+	cursor: text;
+}
+.rawnaq-ba-setup {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 12px;
+}
+.rawnaq-ba-setup .components-placeholder {
+	margin: 0;
+}

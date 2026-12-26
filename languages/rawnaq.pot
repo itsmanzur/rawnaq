@@ -9079,7 +9079,7 @@ msgid "Six people, one long table and a wall for pinning things up. This is wher
 msgstr ""
 
 #: templates/pages/architecture-about.php:34
-msgid "Four people around a long table with drawings and a clay model"
+msgid "Studio with long desks and a wall of windows"
 msgstr ""
 
 #: templates/pages/architecture-about.php:39
@@ -9321,7 +9321,7 @@ msgstr ""
 
 #: templates/pages/architecture-contact.php:167
 #: templates/sections/quote.php:17
-msgid "Courtyard with arches, a round pool and one large tree"
+msgid "Courtyard with arches, planted beds and one tree"
 msgstr ""
 
 #: templates/pages/architecture-contact.php:177
@@ -9346,7 +9346,7 @@ msgstr ""
 
 #: templates/pages/architecture-process.php:34
 #: templates/pages/architecture-services.php:173
-msgid "Concrete frame with a crane and three people on site"
+msgid "Concrete frame with two cranes and stacks of material on site"
 msgstr ""
 
 #: templates/pages/architecture-process.php:41
@@ -9451,7 +9451,7 @@ msgstr ""
 
 #: templates/pages/architecture-project.php:35
 #: templates/sections/project-feature.php:15
-msgid "Library at dusk with light behind timber fins"
+msgid "Curved library behind tall timber fins, with a stone arch at the door"
 msgstr ""
 
 #: templates/pages/architecture-project.php:52
@@ -9511,8 +9511,9 @@ msgstr ""
 msgid "Inside and out"
 msgstr ""
 
+#: templates/pages/architecture-projects.php:39
 #: templates/pages/architecture-project.php:149
-msgid "Readers at long tables, with striped light on the floor"
+msgid "Brick stair in the library, with low sun on the timber steps"
 msgstr ""
 
 #: templates/pages/architecture-project.php:153
@@ -9652,12 +9653,12 @@ msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "A long, low house that follows the slope instead of cutting it."
+msgid "A white house at the top of the ridge, with few windows and thick walls."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "The living rooms sit in one glazed bar along the contour. Bedrooms are in the brick box above, turned away from the road."
+msgid "Each window frames one thing: the valley, the old oak, the road home. The terrace catches the evening sun."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
@@ -9677,7 +9678,7 @@ msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "Six classrooms around a yard with one large tree."
+msgid "Six classrooms around a yard with one tree in the middle."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
@@ -9709,7 +9710,7 @@ msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "Clay Tower"
+msgid "Garden Tower"
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
@@ -9729,12 +9730,12 @@ msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "Every balcony has an arched opening in the same clay brick, laid by one crew."
+msgid "The balconies face the trees. By the third year, the lower four floors were in their shade."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "Water Pavilion"
+msgid "Drum Hall"
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
@@ -9749,22 +9750,18 @@ msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "A colonnade, a pool and a door that frames the sunset."
+msgid "Two round halls for music, wrapped in curved metal panels."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "The pool cools the hall behind it. In winter it drains and becomes a stage."
+msgid "The walls lean outwards, so the sound stays warm and the entrance stays dry."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:35
 #: templates/sections/project-feature.php:13
 #: templates/sections/project-feature.php:21
 msgid "Featured project"
-msgstr ""
-
-#: templates/pages/architecture-projects.php:39
-msgid "Reading room with a wall of books and striped light through timber fins"
 msgstr ""
 
 #: templates/pages/architecture-projects.php:45
@@ -10072,7 +10069,7 @@ msgstr ""
 
 #: templates/sections/cta-band.php:13
 #: templates/sections/cta-band.php:14
-msgid "Colonnade mirrored in a still pool"
+msgid "Round hall clad in curved metal panels, seen from below"
 msgstr ""
 
 #: templates/sections/cta-band.php:13
@@ -10141,7 +10138,7 @@ msgstr ""
 
 #: templates/sections/hero-horizon.php:13
 #: templates/sections/hero-horizon.php:14
-msgid "Long low house on a hillside at dusk, its windows lit"
+msgid "White house with small deep windows under a dark blue sky"
 msgstr ""
 
 #: templates/sections/hero-horizon.php:21
@@ -10173,7 +10170,7 @@ msgid "Start a project"
 msgstr ""
 
 #: templates/sections/hero-split.php:41
-msgid "Stone staircase in warm side light under an arched window"
+msgid "Concrete staircase winding around an open well"
 msgstr ""
 
 #: templates/sections/numbers.php:17
@@ -14316,15 +14313,314 @@ msgctxt "block keyword"
 msgid "service"
 msgstr ""
 
-#: templates/pages/architecture-services.php:109
-msgid "Room with arched windows, a chair and a low table"
-msgstr ""
-
 #: templates/sections/team.php:17
-msgid "Studio room with arched windows and a chair"
+#: templates/pages/architecture-services.php:109
+msgid "Room with arched windows, armchairs and low tables"
 msgstr ""
 
 #: blocks/scroll-story/block.json
 msgctxt "block style label"
 msgid "Quiet"
+msgstr ""
+
+#: assets/js/block-smart-form.js:781
+#: includes/rawnaq-smart-form.php:643
+msgid "Spam check"
+msgstr ""
+
+#: assets/js/block-smart-form.js:782
+msgid "Add Cloudflare Turnstile or reCAPTCHA keys in the Rawnaq settings, or this does nothing."
+msgstr ""
+
+#: assets/js/block-before-after.js:64
+#: includes/rawnaq-before-after.php:54
+#: includes/gutenberg/class-gutenberg-loader.php:284
+msgid "Before"
+msgstr ""
+
+#: assets/js/block-before-after.js:65
+#: includes/rawnaq-before-after.php:58
+#: includes/gutenberg/class-gutenberg-loader.php:285
+msgid "After"
+msgstr ""
+
+#: assets/js/block-before-after.js:72
+msgid "Compare side by side"
+msgstr ""
+
+#: assets/js/block-before-after.js:72
+msgid "Compare top and bottom"
+msgstr ""
+
+#: assets/js/block-before-after.js:79
+msgid "Pictures"
+msgstr ""
+
+#: assets/js/block-before-after.js:80
+msgid "Take both pictures from the same spot."
+msgstr ""
+
+#: assets/js/block-before-after.js:91
+msgid "What the picture shows (for screen readers)"
+msgstr ""
+
+#: assets/js/block-before-after.js:107
+msgid "Side by side"
+msgstr ""
+
+#: assets/js/block-before-after.js:108
+msgid "Top and bottom"
+msgstr ""
+
+#: assets/js/block-before-after.js:121
+msgid "Start of the handle (%)"
+msgstr ""
+
+#: assets/js/block-before-after.js:122
+msgid "Or drag the handle on the canvas."
+msgstr ""
+
+#: assets/js/block-before-after.js:129
+msgid "Show the labels"
+msgstr ""
+
+#: assets/js/block-before-after.js:134
+msgid "Handle follows the mouse"
+msgstr ""
+
+#: assets/js/block-before-after.js:156
+msgid "Done. Now the other picture."
+msgstr ""
+
+#: assets/js/block-before-after.js:157
+msgid "Choose or upload a picture."
+msgstr ""
+
+#: includes/rawnaq-project-page.php:58
+msgid "Size"
+msgstr ""
+
+#: includes/rawnaq-project-page.php:171
+#, php-format
+msgid "Open picture %d"
+msgstr ""
+
+#: includes/rawnaq-project-page.php:177
+msgid "Next project"
+msgstr ""
+
+#: includes/rawnaq-project-page.php:230
+msgid "Add pictures"
+msgstr ""
+
+#: includes/rawnaq-project-page.php:231
+msgid "Pictures of the project"
+msgstr ""
+
+#: includes/rawnaq-case-study.php:179
+msgid "The pictures of the detail window and of the project page, after the featured image. One address per line."
+msgstr ""
+
+#: includes/rawnaq-smart-form.php:644
+msgid "Protect the form with Cloudflare Turnstile or Google reCAPTCHA v3, whichever has its keys in the Rawnaq settings."
+msgstr ""
+
+#: includes/rawnaq-smart-form.php:707
+#: includes/rawnaq-smart-form.php:3721
+msgid "Hi {first_name},\n\nThank you for reaching out to us. We have received your submission and will get back to you shortly.\n\nBest regards,\n{site_title}"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:321
+msgid "Renovation"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:323
+msgid "Before/After Slider"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:324
+msgid "Two pictures of the same place, compared with a handle. Side by side or top and bottom."
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:556
+msgid "Look, Integrations & API Keys"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:557
+msgid "The look of your widgets, and the WhatsApp, spam check, Mailchimp and HubSpot settings of Smart Form and Floating Dock."
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:584
+msgid "Look of widgets and blocks"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:590
+msgid "Applies to every widget and block, also on published pages. Colours you chose yourself stay."
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:593
+msgid "Project pages"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:595
+msgid "With facts, gallery and next project"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:596
+msgid "Only the text, as the theme shows it"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:598
+msgid "The page of each case study."
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:621
+msgid "Spam check for Smart Form"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:623
+msgid "Cloudflare Turnstile"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:624
+msgid "Google reCAPTCHA v3"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:626
+msgid "Used when the keys of both are filled in. Otherwise the one with keys is used."
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:629
+msgid "Cloudflare Turnstile Site Key"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:631
+msgid "Checks visitors without a puzzle. Turn on \"Spam check\" in the form too."
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:634
+msgid "Cloudflare Turnstile Secret Key"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php:2166
+#, php-format
+msgid "Hello,\n\nThis is a test notification from %1$s Smart Form sent at %2$s.\n\nIf you received this message, your WordPress email delivery configuration is working correctly."
+msgstr ""
+
+#: includes/rawnaq-before-after.php:19
+msgid "Wide (16:9)"
+msgstr ""
+
+#: includes/rawnaq-before-after.php:20
+msgid "Photo (3:2)"
+msgstr ""
+
+#: includes/rawnaq-before-after.php:21
+msgid "Classic (4:3)"
+msgstr ""
+
+#: includes/rawnaq-before-after.php:23
+msgid "Portrait (3:4)"
+msgstr ""
+
+#: includes/rawnaq-before-after.php:24
+msgid "As the pictures are"
+msgstr ""
+
+#: includes/rawnaq-before-after.php:129
+msgid "Compare the pictures"
+msgstr ""
+
+#: includes/rawnaq-look.php:42
+msgid "Quiet: one accent colour, no shadows"
+msgstr ""
+
+#: includes/rawnaq-look.php:43
+msgid "Colourful"
+msgstr ""
+
+#: includes/rawnaq-look.php:206
+msgid "Soft"
+msgstr ""
+
+#: includes/rawnaq-look.php:302
+msgid "As set for the site"
+msgstr ""
+
+#: includes/rawnaq-look.php:309
+msgid "Quiet has thin lines and no shadows. Soft has rounder corners and shadows."
+msgstr ""
+
+#: includes/divi/modules/class-et-before-after.php:18
+msgid "Rawnaq Before/After Slider"
+msgstr ""
+
+#: includes/divi/modules/class-et-before-after.php:38
+msgid "Upload an image"
+msgstr ""
+
+#: includes/divi/modules/class-et-before-after.php:40
+msgid "Set as image"
+msgstr ""
+
+#: includes/divi/modules/class-et-before-after.php:51
+msgid "Label of the first picture"
+msgstr ""
+
+#: includes/divi/modules/class-et-before-after.php:60
+msgid "Label of the second picture"
+msgstr ""
+
+#: includes/divi/modules/class-et-smart-form.php:238
+#: includes/elementor/widgets/class-smart-form-widget.php:457
+msgid "Spam check (Turnstile or reCAPTCHA)"
+msgstr ""
+
+#: includes/elementor/class-rawnaq-elementor-widget.php:56
+msgid "Quiet has thin lines and no shadows. Soft has rounder corners and shadows. The colours below stay as they are."
+msgstr ""
+
+#: blocks/material-calc/block.json
+#: blocks/scroll-story/block.json
+#: blocks/scroll-timeline/block.json
+#: blocks/floating-dock/block.json
+#: blocks/tilt-card/block.json
+#: blocks/before-after/block.json
+msgctxt "block style label"
+msgid "Default"
+msgstr ""
+
+#: blocks/before-after/block.json
+msgctxt "block title"
+msgid "Before/After Slider (Rawnaq)"
+msgstr ""
+
+#: blocks/before-after/block.json
+msgctxt "block description"
+msgid "Compare two pictures of the same place with a handle: before and after a renovation, drawing and building."
+msgstr ""
+
+#: blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "compare"
+msgstr ""
+
+#: blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "renovation"
+msgstr ""
+
+#: blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "image"
+msgstr ""
+
+#: blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "slider"
+msgstr ""
+
+#: blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "restoration"
 msgstr ""

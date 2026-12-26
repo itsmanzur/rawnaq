@@ -235,7 +235,7 @@ class Rawnaq_ET_Smart_Form extends ET_Builder_Module {
 				'toggle_slug'     => 'consent',
 			],
 			'recaptcha_enable' => [
-				'label'           => esc_html__( 'Enable reCAPTCHA v3', 'rawnaq' ),
+				'label'           => esc_html__( 'Spam check (Turnstile or reCAPTCHA)', 'rawnaq' ),
 				'type'            => 'yes_no_button',
 				'option_category' => 'configuration',
 				'options'         => [

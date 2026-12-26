@@ -28,6 +28,7 @@ class Rawnaq_Gutenberg_Loader {
         'floating-dock'       => [ 'floating-dock', 'render_floating_dock_block' ],
         'flow-chart'          => [ 'flow-chart', 'render_flow_chart_block' ],
         'material-calc'       => [ 'material-calc', 'render_material_calc_block' ],
+        'before-after'        => [ 'before-after', 'render_before_after_block' ],
         'scroll-progress-toc' => [ 'scroll-progress-toc', 'render_scroll_progress_toc_block' ],
         'bento-cell'          => [ 'bento-grid', 'render_bento_cell_block' ],
         'bento-grid'          => [ 'bento-grid', 'render_bento_grid_block' ],
@@ -66,9 +67,10 @@ class Rawnaq_Gutenberg_Loader {
      * Editor scripts and styles named in the block.json files.
      */
     private function register_editor_assets() {
-        $wp_deps = [ 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-data', 'wp-i18n' ];
+        $wp_deps = [ 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-data', 'wp-hooks', 'wp-i18n' ];
 
         wp_register_script( 'rawnaq-block-lib', rawnaq_asset_url( 'js/block-lib.js' ), $wp_deps, RAWNAQ_VERSION, true );
+        wp_add_inline_script( 'rawnaq-block-lib', 'window.rawnaqSiteLook = ' . wp_json_encode( rawnaq_site_look() ) . ';', 'before' );
         wp_register_style( 'rawnaq-block-lib', rawnaq_asset_url( 'css/block-lib.css' ), [ 'wp-components' ], RAWNAQ_VERSION );
         wp_register_style( 'rawnaq-blocks-editor', rawnaq_asset_url( 'css/blocks-editor.css' ), [], RAWNAQ_VERSION );
 
@@ -87,6 +89,20 @@ class Rawnaq_Gutenberg_Loader {
             RAWNAQ_VERSION,
             true
         );
+        wp_register_script(
+            'rawnaq-block-before-after',
+            rawnaq_asset_url( 'js/block-before-after.js' ),
+            [ 'rawnaq-block-lib', 'rawnaq-before-after' ],
+            RAWNAQ_VERSION,
+            true
+        );
+        if ( function_exists( 'rawnaq_ba_ratios' ) ) {
+            wp_localize_script(
+                'rawnaq-block-before-after',
+                'rawnaqBeforeAfterBlock',
+                [ 'ratios' => rawnaq_ba_ratios() ]
+            );
+        }
         wp_register_script(
             'rawnaq-block-hub-diagram',
             rawnaq_asset_url( 'js/block-hub-diagram.js' ),
@@ -163,14 +179,13 @@ class Rawnaq_Gutenberg_Loader {
                     'fields' => $fields,
                 ];
             }
-            $rc_keys = function_exists( 'rawnaq_smart_form_recaptcha_keys' ) ? rawnaq_smart_form_recaptcha_keys() : [];
             wp_localize_script(
                 'rawnaq-block-smart-form',
                 'rawnaqSmartFormBlock',
                 [
                     'presets'        => $sf_presets,
                     'hasDefaultWa'   => function_exists( 'rawnaq_get_default_wa_number' ) && '' !== (string) rawnaq_get_default_wa_number(),
-                    'recaptchaReady' => ! empty( $rc_keys['site'] ) && ! empty( $rc_keys['secret'] ),
+                    'recaptchaReady' => '' !== rawnaq_smart_form_spam_check()['service'],
                 ]
             );
         }
@@ -227,7 +242,7 @@ class Rawnaq_Gutenberg_Loader {
             true
         );
 
-        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study', 'rawnaq-block-bento', 'rawnaq-block-smart-form', 'rawnaq-block-floating-dock', 'rawnaq-block-scroll-progress-toc' ] as $handle ) {
+        foreach ( [ 'rawnaq-block-lib', 'rawnaq-block-tilt-card', 'rawnaq-block-material-calc', 'rawnaq-block-before-after', 'rawnaq-block-hub-diagram', 'rawnaq-block-flow-chart', 'rawnaq-block-scroll-timeline', 'rawnaq-block-scroll-story', 'rawnaq-block-case-study', 'rawnaq-block-bento', 'rawnaq-block-smart-form', 'rawnaq-block-floating-dock', 'rawnaq-block-scroll-progress-toc' ] as $handle ) {
             wp_set_script_translations( $handle, 'rawnaq', RAWNAQ_PATH . 'languages' );
         }
 
@@ -264,7 +279,20 @@ class Rawnaq_Gutenberg_Loader {
         $name     = $metadata['name'] ?? '';
         $defaults = [];
 
-        if ( 'rawnaq/smart-form' === $name ) {
+        if ( 'rawnaq/before-after' === $name ) {
+            $defaults = [
+                'beforeLabel' => __( 'Before', 'rawnaq' ),
+                'afterLabel'  => __( 'After', 'rawnaq' ),
+            ];
+            if ( function_exists( 'rawnaq_ba_samples' ) ) {
+                $metadata['example'] = [
+                    'attributes' => [
+                        'beforeUrl' => rawnaq_ba_samples()['before'],
+                        'afterUrl'  => rawnaq_ba_samples()['after'],
+                    ],
+                ];
+            }
+        } elseif ( 'rawnaq/smart-form' === $name ) {
             $defaults = [
                 'emailSubject'         => __( 'New website inquiry', 'rawnaq' ),
                 'submitLabel'          => __( 'Send message', 'rawnaq' ),
@@ -344,7 +372,7 @@ class Rawnaq_Gutenberg_Loader {
         if ( ! $wrapper->next_tag() ) {
             return $html;
         }
-        $class = (string) $wrapper->get_attribute( 'class' );
+        $class = rawnaq_look_class( (string) $wrapper->get_attribute( 'class' ) );
         $id    = $wrapper->get_attribute( 'id' );
         $style = (string) $wrapper->get_attribute( 'style' );
 
@@ -389,6 +417,7 @@ class Rawnaq_Gutenberg_Loader {
         wp_enqueue_style( 'rawnaq-smart-form' );
         wp_enqueue_style( 'rawnaq-case-study-grid' );
         wp_enqueue_style( 'rawnaq-material-calc' );
+        wp_enqueue_style( 'rawnaq-before-after' );
         wp_enqueue_script( 'rawnaq-hub-diagram' );
         wp_enqueue_script( 'rawnaq-flow-chart' );
         wp_enqueue_script( 'rawnaq-bento-grid' );
@@ -1085,6 +1114,10 @@ class Rawnaq_Gutenberg_Loader {
         }
 
         return '';
+    }
+
+    public function render_before_after_block( $attributes ) {
+        return rawnaq_ba_markup( rawnaq_ba_cfg_sanitize( (array) $attributes ) );
     }
 
     public function render_scroll_progress_toc_block( $attributes ) {

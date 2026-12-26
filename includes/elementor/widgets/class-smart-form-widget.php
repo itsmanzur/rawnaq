@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Rawnaq_Smart_Form_Widget extends \Elementor\Widget_Base {
+class Rawnaq_Smart_Form_Widget extends Rawnaq_Elementor_Widget {
 
 	public function get_name() {
 		return 'rawnaq_smart_form';
@@ -454,7 +454,7 @@ class Rawnaq_Smart_Form_Widget extends \Elementor\Widget_Base {
 		] );
 
 		$this->add_control( 'recaptcha_enabled', [
-			'label'        => esc_html__( 'reCAPTCHA v3', 'rawnaq' ),
+			'label'        => esc_html__( 'Spam check (Turnstile or reCAPTCHA)', 'rawnaq' ),
 			'type'         => \Elementor\Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => '',

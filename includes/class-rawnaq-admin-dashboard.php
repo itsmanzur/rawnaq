@@ -200,6 +200,7 @@ class Rawnaq_Admin_Dashboard {
                             'smart-form'                 => 'interactions',
                             'case-study-grid'            => 'showcase',
                             'material-calc'              => 'estimation',
+                            'before-after'               => 'showcase',
 
                             // Pro Extensions
                             'widget-actions'             => 'interactions',
@@ -314,6 +315,14 @@ class Rawnaq_Admin_Dashboard {
                                 'title'       => __( 'Material Quantity Calculator', 'rawnaq' ),
                                 'desc'        => __( 'Concrete, bricks, tiles, paint and steel quantities in metric or feet and inches.', 'rawnaq' ),
                                 'icon'        => 'calculators',
+                            ],
+                            [
+                                'key'         => 'before-after',
+                                'badge'       => __( 'Renovation', 'rawnaq' ),
+                                'tone'        => 'tone-hero',
+                                'title'       => __( 'Before/After Slider', 'rawnaq' ),
+                                'desc'        => __( 'Two pictures of the same place, compared with a handle. Side by side or top and bottom.', 'rawnaq' ),
+                                'icon'        => 'comparison',
                             ],
                         ];
 
@@ -544,8 +553,8 @@ class Rawnaq_Admin_Dashboard {
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                         </div>
                                         <div>
-                                            <h3><?php esc_html_e( 'Global Integrations & API Keys', 'rawnaq' ); ?></h3>
-                                            <p class="section-desc"><?php esc_html_e( 'Site-wide WhatsApp, reCAPTCHA v3, Mailchimp & HubSpot settings used by Smart Form and Floating Dock.', 'rawnaq' ); ?></p>
+                                            <h3><?php esc_html_e( 'Look, Integrations & API Keys', 'rawnaq' ); ?></h3>
+                                            <p class="section-desc"><?php esc_html_e( 'The look of your widgets, and the WhatsApp, spam check, Mailchimp and HubSpot settings of Smart Form and Floating Dock.', 'rawnaq' ); ?></p>
                                         </div>
                                     </div>
                                     <span class="dashicons dashicons-arrow-up-alt2 rawnaq-integrations-toggle-icon"></span>
@@ -556,6 +565,10 @@ class Rawnaq_Admin_Dashboard {
                                     $default_wa     = sanitize_text_field( $sf_settings['default_wa_number'] ?? '' );
                                     $rc_site        = sanitize_text_field( $sf_settings['recaptcha_site_key'] ?? '' );
                                     $rc_secret      = sanitize_text_field( $sf_settings['recaptcha_secret_key'] ?? '' );
+                                    $ts_site        = sanitize_text_field( $sf_settings['turnstile_site_key'] ?? '' );
+                                    $ts_secret      = sanitize_text_field( $sf_settings['turnstile_secret_key'] ?? '' );
+                                    // A site that already uses reCAPTCHA keeps it until its owner chooses.
+                                    $spam_check     = $sf_settings['spam_check'] ?? ( $rc_site ? 'recaptcha' : 'turnstile' );
                                     $mc_key         = sanitize_text_field( $sf_settings['mailchimp_api_key'] ?? '' );
                                     $hs_portal      = sanitize_text_field( $sf_settings['hubspot_portal_id'] ?? '' );
                                     $max_up         = isset( $sf_settings['sf_max_upload_mb'] ) ? absint( $sf_settings['sf_max_upload_mb'] ) : 5;
@@ -567,6 +580,23 @@ class Rawnaq_Admin_Dashboard {
                                     $webhook_secret = function_exists( 'rawnaq_smart_form_webhook_secret' ) ? rawnaq_smart_form_webhook_secret() : '';
                                     ?>
                                     <div class="integrations-grid">
+                                        <div class="integration-field">
+                                            <label for="rawnaq-look"><strong><?php esc_html_e( 'Look of widgets and blocks', 'rawnaq' ); ?></strong></label>
+                                            <select id="rawnaq-look" name="look">
+                                                <?php foreach ( rawnaq_look_options() as $look_key => $look_label ) : ?>
+                                                    <option value="<?php echo esc_attr( $look_key ); ?>"<?php selected( rawnaq_site_look(), $look_key ); ?>><?php echo esc_html( $look_label ); ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <span class="field-hint"><?php esc_html_e( 'Applies to every widget and block, also on published pages. Colours you chose yourself stay.', 'rawnaq' ); ?></span>
+                                        </div>
+                                        <div class="integration-field">
+                                            <label for="rawnaq-project-page"><strong><?php esc_html_e( 'Project pages', 'rawnaq' ); ?></strong></label>
+                                            <select id="rawnaq-project-page" name="project_page">
+                                                <option value="1"<?php selected( ! empty( $sf_settings['project_page'] ) ); ?>><?php esc_html_e( 'With facts, gallery and next project', 'rawnaq' ); ?></option>
+                                                <option value="0"<?php selected( empty( $sf_settings['project_page'] ) ); ?>><?php esc_html_e( 'Only the text, as the theme shows it', 'rawnaq' ); ?></option>
+                                            </select>
+                                            <span class="field-hint"><?php esc_html_e( 'The page of each case study.', 'rawnaq' ); ?></span>
+                                        </div>
                                         <div class="integration-field">
                                             <label for="rawnaq-default-wa"><strong><?php esc_html_e( 'Default WhatsApp Number', 'rawnaq' ); ?></strong></label>
                                             <input type="text" class="regular-text" id="rawnaq-default-wa" name="default_wa_number" value="<?php echo esc_attr( $default_wa ); ?>" placeholder="e.g. 8801700000000" />
@@ -586,6 +616,39 @@ class Rawnaq_Admin_Dashboard {
                                             <label for="rawnaq-sf-del-entries"><strong><?php esc_html_e( 'Delete Form Entries After (Days)', 'rawnaq' ); ?></strong></label>
                                             <input type="number" min="0" max="365" id="rawnaq-sf-del-entries" name="sf_delete_entries_days" value="<?php echo esc_attr( (string) $del_entries ); ?>" />
                                             <span class="field-hint"><?php esc_html_e( 'Auto-delete stored form submissions after N days (0 to keep indefinitely).', 'rawnaq' ); ?></span>
+                                        </div>
+                                        <div class="integration-field">
+                                            <label for="rawnaq-spam-check"><strong><?php esc_html_e( 'Spam check for Smart Form', 'rawnaq' ); ?></strong></label>
+                                            <select id="rawnaq-spam-check" name="spam_check">
+                                                <option value="turnstile"<?php selected( $spam_check, 'turnstile' ); ?>><?php esc_html_e( 'Cloudflare Turnstile', 'rawnaq' ); ?></option>
+                                                <option value="recaptcha"<?php selected( $spam_check, 'recaptcha' ); ?>><?php esc_html_e( 'Google reCAPTCHA v3', 'rawnaq' ); ?></option>
+                                            </select>
+                                            <span class="field-hint"><?php esc_html_e( 'Used when the keys of both are filled in. Otherwise the one with keys is used.', 'rawnaq' ); ?></span>
+                                        </div>
+                                        <div class="integration-field">
+                                            <label for="rawnaq-ts-site"><strong><?php esc_html_e( 'Cloudflare Turnstile Site Key', 'rawnaq' ); ?></strong></label>
+                                            <input type="text" class="regular-text" id="rawnaq-ts-site" name="turnstile_site_key" value="<?php echo esc_attr( $ts_site ); ?>" placeholder="0x4AAAAAAA..." />
+                                            <span class="field-hint"><?php esc_html_e( 'Checks visitors without a puzzle. Turn on "Spam check" in the form too.', 'rawnaq' ); ?></span>
+                                        </div>
+                                        <div class="integration-field">
+                                            <label for="rawnaq-ts-secret"><strong><?php esc_html_e( 'Cloudflare Turnstile Secret Key', 'rawnaq' ); ?></strong></label>
+                                            <div class="secret-field-wrapper" data-field="turnstile_secret_key">
+                                                <?php if ( $ts_secret ) : ?>
+                                                    <div class="secret-masked-view" style="display:flex;gap:8px;align-items:center;">
+                                                        <input type="text" class="regular-text" value="••••••••••••••••" disabled readonly style="letter-spacing:2px;font-family:monospace;background:#f0f0f1;" />
+                                                        <button type="button" class="button button-secondary btn-toggle-secret-edit"><?php esc_html_e( 'Change', 'rawnaq' ); ?></button>
+                                                    </div>
+                                                    <div class="secret-edit-view" style="display:none;gap:8px;align-items:center;">
+                                                        <input type="password" class="regular-text secret-input" id="rawnaq-ts-secret" name="turnstile_secret_key" value="" autocomplete="new-password" placeholder="<?php esc_attr_e( 'Enter new secret key', 'rawnaq' ); ?>" />
+                                                        <button type="button" class="button button-secondary btn-cancel-secret-edit"><?php esc_html_e( 'Cancel', 'rawnaq' ); ?></button>
+                                                    </div>
+                                                <?php else : ?>
+                                                    <div class="secret-edit-view" style="display:flex;gap:8px;align-items:center;">
+                                                        <input type="password" class="regular-text secret-input" id="rawnaq-ts-secret" name="turnstile_secret_key" value="" autocomplete="new-password" placeholder="<?php esc_attr_e( 'Enter secret key', 'rawnaq' ); ?>" />
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                            <span class="field-hint"><?php esc_html_e( 'Private server validation key.', 'rawnaq' ); ?></span>
                                         </div>
                                         <div class="integration-field">
                                             <label for="rawnaq-rc-site"><strong><?php esc_html_e( 'Google reCAPTCHA v3 Site Key', 'rawnaq' ); ?></strong></label>
@@ -1985,7 +2048,7 @@ class Rawnaq_Admin_Dashboard {
             : [];
         $allowed = function_exists( 'rawnaq_default_modules' )
             ? array_keys( rawnaq_default_modules() )
-            : [ 'hub-diagram', 'tilt-card', 'scroll-timeline', 'floating-dock', 'flow-chart', 'scroll-progress-toc', 'bento-grid', 'scroll-story', 'smart-form', 'case-study-grid', 'material-calc' ];
+            : [ 'hub-diagram', 'tilt-card', 'scroll-timeline', 'floating-dock', 'flow-chart', 'scroll-progress-toc', 'bento-grid', 'scroll-story', 'smart-form', 'case-study-grid', 'material-calc', 'before-after' ];
 
         $sanitized_modules = [];
         foreach ( $allowed as $slug ) {
@@ -2003,6 +2066,20 @@ class Rawnaq_Admin_Dashboard {
         // Only update secret key if non-empty submitted; otherwise keep old value untouched.
         if ( isset( $form_data['recaptcha_secret_key'] ) && '' !== trim( (string) $form_data['recaptcha_secret_key'] ) ) {
             $settings['recaptcha_secret_key'] = sanitize_text_field( trim( (string) $form_data['recaptcha_secret_key'] ) );
+        }
+
+        $settings['turnstile_site_key'] = isset( $form_data['turnstile_site_key'] ) ? sanitize_text_field( $form_data['turnstile_site_key'] ) : '';
+        if ( isset( $form_data['turnstile_secret_key'] ) && '' !== trim( (string) $form_data['turnstile_secret_key'] ) ) {
+            $settings['turnstile_secret_key'] = sanitize_text_field( trim( (string) $form_data['turnstile_secret_key'] ) );
+        }
+        if ( isset( $form_data['spam_check'] ) ) {
+            $settings['spam_check'] = 'recaptcha' === $form_data['spam_check'] ? 'recaptcha' : 'turnstile';
+        }
+        if ( isset( $form_data['project_page'] ) ) {
+            $settings['project_page'] = '1' === (string) $form_data['project_page'] ? '1' : '0';
+        }
+        if ( isset( $form_data['look'] ) && array_key_exists( (string) $form_data['look'], rawnaq_look_options() ) ) {
+            $settings['look'] = (string) $form_data['look'];
         }
 
         // Only update Mailchimp API key if non-empty submitted; otherwise keep old value untouched.

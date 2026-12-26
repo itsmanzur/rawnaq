@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class Rawnaq_Hub_Diagram_Widget extends \Elementor\Widget_Base {
+class Rawnaq_Hub_Diagram_Widget extends Rawnaq_Elementor_Widget {
 
     public function get_name()       { return 'rawnaq_hub_diagram'; }
     public function get_title()      { return esc_html__( 'Hub Diagram', 'rawnaq' ); }

@@ -1,0 +1,110 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rawnaq/before-after",
+	"title": "Before/After Slider (Rawnaq)",
+	"category": "design",
+	"icon": "image-flip-horizontal",
+	"description": "Compare two pictures of the same place with a handle: before and after a renovation, drawing and building.",
+	"keywords": [
+		"compare",
+		"renovation",
+		"image",
+		"slider",
+		"restoration"
+	],
+	"textdomain": "rawnaq",
+	"styles": [
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "quiet",
+			"label": "Quiet"
+		}
+	],
+	"attributes": {
+		"beforeUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeId": {
+			"type": "number",
+			"default": 0
+		},
+		"beforeAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeLabel": {
+			"type": "string",
+			"default": "Before"
+		},
+		"afterUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"afterId": {
+			"type": "number",
+			"default": 0
+		},
+		"afterAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"afterLabel": {
+			"type": "string",
+			"default": "After"
+		},
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"orientation": {
+			"type": "string",
+			"default": "horizontal"
+		},
+		"ratio": {
+			"type": "string",
+			"default": "3/2"
+		},
+		"position": {
+			"type": "number",
+			"default": 50
+		},
+		"showLabels": {
+			"type": "boolean",
+			"default": true
+		},
+		"followMouse": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rawnaq-block-before-after",
+	"editorStyle": [
+		"rawnaq-before-after",
+		"rawnaq-blocks-editor"
+	],
+	"style": "rawnaq-before-after",
+	"example": {
+		"attributes": {
+			"beforeLabel": "Before",
+			"afterLabel": "After"
+		}
+	},
+	"viewScript": "rawnaq-before-after"
+}

@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class Rawnaq_Tilt_Card_Widget extends \Elementor\Widget_Base {
+class Rawnaq_Tilt_Card_Widget extends Rawnaq_Elementor_Widget {
 
     public function get_name()       { return 'rawnaq_tilt_card'; }
     public function get_title()      { return esc_html__( '3D Tilt Card', 'rawnaq' ); }

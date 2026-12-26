@@ -10,9 +10,15 @@ class Rawnaq_Elementor_Loader {
     public function __construct() {
         $this->modules = rawnaq_get_modules();
 
+        // Pro's widgets need the shared class too, also when every free widget is off.
+        add_action( 'elementor/widgets/register', [ $this, 'load_widget_class' ], 1 );
         add_action( 'elementor/widgets/register', [ $this, 'register_widgets' ] );
         add_action( 'elementor/elements/categories_registered', [ $this, 'add_widget_category' ] );
         add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'enqueue_editor_scripts' ] );
+    }
+
+    public function load_widget_class() {
+        require_once RAWNAQ_PATH . 'includes/elementor/class-rawnaq-elementor-widget.php';
     }
 
     public function enqueue_editor_scripts() {
@@ -189,6 +195,12 @@ class Rawnaq_Elementor_Loader {
         if ( rawnaq_is_module_enabled( 'material-calc' ) ) {
             require_once RAWNAQ_PATH . 'includes/elementor/widgets/class-material-calc-widget.php';
             $widgets_manager->register( new Rawnaq_Material_Calc_Widget() );
+        }
+
+        // 12. Before/After Slider
+        if ( rawnaq_is_module_enabled( 'before-after' ) ) {
+            require_once RAWNAQ_PATH . 'includes/elementor/widgets/class-before-after-widget.php';
+            $widgets_manager->register( new Rawnaq_Before_After_Widget() );
         }
     }
 }

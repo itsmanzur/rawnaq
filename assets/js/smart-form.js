@@ -5,7 +5,7 @@
 	'use strict';
 
 	var bound = false;
-	var recaptchaLoading = null;
+	var spamCheckLoading = null;
 
 	function cfgOf(form) {
 		try {
@@ -544,33 +544,73 @@
 		return ok;
 	}
 
-	function loadRecaptcha(siteKey) {
-		if (window.grecaptcha && grecaptcha.execute) {
-			return Promise.resolve();
-		}
-		if (recaptchaLoading) {
-			return recaptchaLoading;
-		}
-		recaptchaLoading = new Promise(function (resolve, reject) {
-			var s = document.createElement('script');
-			s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(siteKey);
-			s.async = true;
-			s.onload = function () { resolve(); };
-			s.onerror = function () { reject(); };
-			document.head.appendChild(s);
-		});
-		return recaptchaLoading;
+	/** The spam check of the site: { service: 'turnstile' | 'recaptcha' | '', site: key }. */
+	function spamCheck() {
+		return (window.rawnaqSmartForm && rawnaqSmartForm.spamCheck) || { service: '', site: '' };
 	}
 
-	function getRecaptchaToken(cfg) {
-		var key = (window.rawnaqSmartForm && rawnaqSmartForm.recaptchaSiteKey) || '';
-		if (!cfg.recaptchaEnabled || !key) {
+	function loadSpamCheck() {
+		if (spamCheckLoading) {
+			return spamCheckLoading;
+		}
+		var check = spamCheck();
+		var turnstile = check.service === 'turnstile';
+		if (turnstile ? window.turnstile : (window.grecaptcha && grecaptcha.execute)) {
+			return Promise.resolve();
+		}
+		spamCheckLoading = new Promise(function (resolve, reject) {
+			var s = document.createElement('script');
+			s.src = turnstile
+				? 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+				: 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(check.site);
+			s.async = true;
+			s.onload = function () { resolve(); };
+			s.onerror = function () {
+				spamCheckLoading = null;
+				reject(new Error('SPAM_CHECK'));
+			};
+			document.head.appendChild(s);
+		});
+		return spamCheckLoading;
+	}
+
+	/** Cloudflare shows its box only when it needs the visitor to do something. */
+	function getTurnstileToken(form, key) {
+		return new Promise(function (resolve) {
+			var box = form.querySelector('.rawnaq-sf-turnstile');
+			if (!box) {
+				resolve('');
+				return;
+			}
+			if (box._sfWidget !== undefined) {
+				turnstile.remove(box._sfWidget);
+			}
+			box._sfWidget = turnstile.render(box, {
+				sitekey: key,
+				action: 'smart_form',
+				appearance: 'interaction-only',
+				callback: resolve,
+				'error-callback': function () {
+					resolve('');
+					return true;
+				},
+				'timeout-callback': function () { resolve(''); }
+			});
+		});
+	}
+
+	function getSpamToken(form, cfg) {
+		var check = spamCheck();
+		if (!cfg.recaptchaEnabled || !check.service) {
 			return Promise.resolve('');
 		}
-		return loadRecaptcha(key).then(function () {
+		return loadSpamCheck().then(function () {
+			if (check.service === 'turnstile') {
+				return getTurnstileToken(form, check.site);
+			}
 			return new Promise(function (resolve) {
 				grecaptcha.ready(function () {
-					grecaptcha.execute(key, { action: 'smart_form' }).then(resolve).catch(function () {
+					grecaptcha.execute(check.site, { action: 'smart_form' }).then(resolve).catch(function () {
 						resolve('');
 					});
 				});
@@ -668,7 +708,7 @@
 
 		setLoading(btn, true);
 
-		return getRecaptchaToken(cfg).then(function (token) {
+		return getSpamToken(form, cfg).then(function (token) {
 			var fd = new FormData();
 			fd.append('action', 'rawnaq_smart_form_submit');
 			var nonceVal = form._sfNonce || (window.rawnaqSmartForm && rawnaqSmartForm.nonce) || '';
@@ -1299,12 +1339,11 @@
 					// Silently retain initial localized nonce/ts
 				});
 			}
-			if (!form._sfRecaptchaPreloaded) {
-				form._sfRecaptchaPreloaded = true;
+			if (!form._sfSpamCheckPreloaded) {
+				form._sfSpamCheckPreloaded = true;
 				var formCfg = cfgOf(form);
-				var rcKey = (window.rawnaqSmartForm && rawnaqSmartForm.recaptchaSiteKey) || '';
-				if (formCfg && formCfg.recaptchaEnabled && rcKey) {
-					loadRecaptcha(rcKey).catch(function () {});
+				if (formCfg && formCfg.recaptchaEnabled && spamCheck().service) {
+					loadSpamCheck().catch(function () {});
 				}
 			}
 		});

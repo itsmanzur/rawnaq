@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Rawnaq_Scroll_Story_Widget extends \Elementor\Widget_Base {
+class Rawnaq_Scroll_Story_Widget extends Rawnaq_Elementor_Widget {
 
 	public function get_name() {
 		return 'rawnaq_scroll_story';

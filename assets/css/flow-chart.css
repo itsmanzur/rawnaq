@@ -746,3 +746,27 @@
     border-radius: 0% !important;
     box-shadow: 2px 2px 0px #000 !important;
 }
+
+/* Quiet look: thin lines, small corners, no shadows. */
+.is-style-quiet .rawnaq-flow-node,
+.is-style-quiet .rawnaq-flow-toggle-btn,
+.is-style-quiet .rawnaq-flow-badge-tag,
+.is-style-quiet .rawnaq-flow-search-input:focus {
+    box-shadow: none;
+}
+.is-style-quiet .rawnaq-flow-node {
+    border-radius: 4px;
+}
+.is-style-quiet .rawnaq-flow-node .rawnaq-flow-icon {
+    border-radius: 3px;
+}
+.is-style-quiet .rawnaq-flow-node:hover,
+.is-style-quiet .rawnaq-flow-node:focus-visible,
+.is-style-quiet .rawnaq-flow-node.is-highlighted {
+    border-color: #7b5f4c;
+    box-shadow: none !important;
+}
+.is-style-quiet .rawnaq-flow-detail {
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px #cfc9bf;
+}
