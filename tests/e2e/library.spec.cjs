@@ -2,36 +2,7 @@
  * The template library, in a real WordPress editor and on the front end.
  */
 const { test, expect } = require( '@playwright/test' );
-
-// Log in once and share the session between the tests.
-let session;
-
-async function openEditor( page, path = 'post-new.php?post_type=page' ) {
-	if ( session ) {
-		await page.context().addCookies( session );
-	} else {
-		await page.goto( '/wp-login.php' );
-		await page.fill( '#user_login', 'admin' );
-		await page.fill( '#user_pass', process.env.WP_PASSWORD || 'password' );
-		await page.click( '#wp-submit' );
-		await page.waitForURL( /wp-admin/, { waitUntil: 'commit' } );
-		session = await page.context().cookies();
-	}
-	await page.goto( '/wp-admin/' + path );
-	await page.waitForFunction(
-		() => window.wp?.blocks?.getBlockType( 'rawnaq/smart-form' ) && window.wp.data?.select( 'core/editor' )?.getCurrentPostId(),
-		null,
-		{ timeout: 60000 }
-	);
-	// WordPress 6.5 opens a window with the theme's page patterns over an untouched page.
-	await page.evaluate( () => wp.data.dispatch( 'core/editor' ).editPost( { title: 'Library test' } ) );
-}
-
-function collectErrors( page ) {
-	const errors = [];
-	page.on( 'pageerror', ( error ) => errors.push( error.message ) );
-	return errors;
-}
+const { openEditor, collectErrors } = require( './helpers.cjs' );
 
 const getItems = ( page ) => page.evaluate( () => wp.apiFetch( { path: '/rawnaq/v1/library' } ).then( ( list ) => list.filter( ( item ) => item.source === 'free' ) ) );
 const names = ( page ) => page.evaluate( () => wp.data.select( 'core/block-editor' ).getBlocks().map( ( b ) => b.attributes.metadata?.name || b.name ) );
@@ -152,6 +123,7 @@ test( 'a section goes under the selected one, and undo takes it away', async ( {
 test( 'a whole site is added, linked and removed again', async ( { page } ) => {
 	test.setTimeout( 240000 );
 	const errors = collectErrors( page );
+	await page.goto( '/' ); // WordPress makes its own first menu when a page is seen.
 	await openEditor( page );
 	const settings = () => page.evaluate( () => wp.apiFetch( { path: '/wp/v2/settings' } ).then( ( all ) => [ all.show_on_front, all.page_on_front ] ) );
 	const count = () => page.evaluate( () => Promise.all( [ 'pages', 'navigation', 'templates', 'template-parts' ].map( async ( path ) => {
