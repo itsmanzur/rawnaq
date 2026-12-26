@@ -33,6 +33,13 @@
 			<xpath>//*[contains(@class, 'rawnaq-spt-title')]</xpath>
 			<key name="tocTitle" />
 		</gutenberg-block>
+		<gutenberg-block type="rawnaq/before-after" translate="1">
+			<key name="beforeLabel" />
+			<key name="afterLabel" />
+			<key name="beforeAlt" />
+			<key name="afterAlt" />
+			<key name="caption" />
+		</gutenberg-block>
 	</gutenberg-blocks>
 	<admin-texts>
 		<key name="rawnaq_settings" />

@@ -19,6 +19,7 @@ Rawnaq — Widgets and blocks for architects, interior designers and builders. L
 9. **Smart Form**: Multi-step lead form with email receipts, WhatsApp redirect, and Mailchimp/HubSpot CRM delivery.
 10. **Case-Study Grid**: Dynamic portfolio grid with multi-filter chips, modal gallery lightbox, and AJAX pagination.
 11. **Material Quantity Calculator**: Concrete, bricks and mortar, tiles, paint and rebar quantities in metric or feet/inches.
+12. **Before/After Slider**: Two pictures with a handle between them, horizontal or vertical.
 
 ## 📚 Documentation & Roadmaps
 
