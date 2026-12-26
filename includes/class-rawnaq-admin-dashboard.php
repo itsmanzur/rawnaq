@@ -200,6 +200,7 @@ class Rawnaq_Admin_Dashboard {
                             'smart-form'                 => 'interactions',
                             'case-study-grid'            => 'showcase',
                             'material-calc'              => 'estimation',
+                            'before-after'               => 'showcase',
 
                             // Pro Extensions
                             'widget-actions'             => 'interactions',
@@ -314,6 +315,14 @@ class Rawnaq_Admin_Dashboard {
                                 'title'       => __( 'Material Quantity Calculator', 'rawnaq' ),
                                 'desc'        => __( 'Concrete, bricks, tiles, paint and steel quantities in metric or feet and inches.', 'rawnaq' ),
                                 'icon'        => 'calculators',
+                            ],
+                            [
+                                'key'         => 'before-after',
+                                'badge'       => __( 'Renovation', 'rawnaq' ),
+                                'tone'        => 'tone-hero',
+                                'title'       => __( 'Before/After Slider', 'rawnaq' ),
+                                'desc'        => __( 'Two pictures of the same place, compared with a handle. Side by side or top and bottom.', 'rawnaq' ),
+                                'icon'        => 'comparison',
                             ],
                         ];
 
@@ -579,6 +588,14 @@ class Rawnaq_Admin_Dashboard {
                                                 <?php endforeach; ?>
                                             </select>
                                             <span class="field-hint"><?php esc_html_e( 'Applies to every widget and block, also on published pages. Colours you chose yourself stay.', 'rawnaq' ); ?></span>
+                                        </div>
+                                        <div class="integration-field">
+                                            <label for="rawnaq-project-page"><strong><?php esc_html_e( 'Project pages', 'rawnaq' ); ?></strong></label>
+                                            <select id="rawnaq-project-page" name="project_page">
+                                                <option value="1"<?php selected( ! empty( $sf_settings['project_page'] ) ); ?>><?php esc_html_e( 'With facts, gallery and next project', 'rawnaq' ); ?></option>
+                                                <option value="0"<?php selected( empty( $sf_settings['project_page'] ) ); ?>><?php esc_html_e( 'Only the text, as the theme shows it', 'rawnaq' ); ?></option>
+                                            </select>
+                                            <span class="field-hint"><?php esc_html_e( 'The page of each case study.', 'rawnaq' ); ?></span>
                                         </div>
                                         <div class="integration-field">
                                             <label for="rawnaq-default-wa"><strong><?php esc_html_e( 'Default WhatsApp Number', 'rawnaq' ); ?></strong></label>
@@ -2031,7 +2048,7 @@ class Rawnaq_Admin_Dashboard {
             : [];
         $allowed = function_exists( 'rawnaq_default_modules' )
             ? array_keys( rawnaq_default_modules() )
-            : [ 'hub-diagram', 'tilt-card', 'scroll-timeline', 'floating-dock', 'flow-chart', 'scroll-progress-toc', 'bento-grid', 'scroll-story', 'smart-form', 'case-study-grid', 'material-calc' ];
+            : [ 'hub-diagram', 'tilt-card', 'scroll-timeline', 'floating-dock', 'flow-chart', 'scroll-progress-toc', 'bento-grid', 'scroll-story', 'smart-form', 'case-study-grid', 'material-calc', 'before-after' ];
 
         $sanitized_modules = [];
         foreach ( $allowed as $slug ) {
@@ -2057,6 +2074,9 @@ class Rawnaq_Admin_Dashboard {
         }
         if ( isset( $form_data['spam_check'] ) ) {
             $settings['spam_check'] = 'recaptcha' === $form_data['spam_check'] ? 'recaptcha' : 'turnstile';
+        }
+        if ( isset( $form_data['project_page'] ) ) {
+            $settings['project_page'] = '1' === (string) $form_data['project_page'] ? '1' : '0';
         }
         if ( isset( $form_data['look'] ) && array_key_exists( (string) $form_data['look'], rawnaq_look_options() ) ) {
             $settings['look'] = (string) $form_data['look'];

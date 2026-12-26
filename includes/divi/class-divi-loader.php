@@ -90,6 +90,12 @@ class Rawnaq_Divi_Loader {
 			new Rawnaq_ET_Material_Calc();
 		}
 
+		// 12. Before/After Slider
+		if ( rawnaq_is_module_enabled( 'before-after' ) && file_exists( $module_dir . 'class-et-before-after.php' ) ) {
+			require_once $module_dir . 'class-et-before-after.php';
+			new Rawnaq_ET_Before_After();
+		}
+
 		// 10. Floating Dock
 		if ( rawnaq_is_module_enabled( 'floating-dock' ) && file_exists( $module_dir . 'class-et-floating-dock.php' ) ) {
 			require_once $module_dir . 'class-et-floating-dock.php';

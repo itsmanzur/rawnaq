@@ -29,8 +29,8 @@ class Rawnaq_Elements {
                 update_option( 'rawnaq_settings', $legacy );
                 delete_option( 'manzur_elements_settings' );
             } else {
-                // A new site starts with the Quiet look. Sites that had the plugin keep theirs.
-                update_option( 'rawnaq_settings', [ 'modules' => rawnaq_default_modules(), 'look' => 'quiet' ] );
+                // A new site starts with the Quiet look and full project pages. Sites that had the plugin keep theirs.
+                update_option( 'rawnaq_settings', [ 'modules' => rawnaq_default_modules(), 'look' => 'quiet', 'project_page' => '1' ] );
             }
         }
 
@@ -960,6 +960,10 @@ class Rawnaq_Elements {
                 'weightPerMetre' => __( 'Weight per metre', 'rawnaq' ),
             ],
         ] );
+
+        // 12. Before/After Slider
+        wp_register_style( 'rawnaq-before-after', rawnaq_asset_url( 'css/before-after.css' ), [], RAWNAQ_VERSION );
+        wp_register_script( 'rawnaq-before-after', rawnaq_asset_url( 'js/before-after.js' ), [], RAWNAQ_VERSION, true );
 
         // 10. Case-Study Grid
         wp_register_style(

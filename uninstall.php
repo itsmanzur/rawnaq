@@ -10,6 +10,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 global $wpdb;
 
 delete_option( 'rawnaq_settings' );
+delete_option( 'rawnaq_addresses' );
 delete_option( 'rawnaq_dock_clicks' );
 delete_option( 'rawnaq_sf_configs' );
 delete_option( 'rawnaq_library_sites' );

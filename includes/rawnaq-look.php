@@ -315,7 +315,7 @@ function rawnaq_look_divi_fields( $fields ) {
  * Watch the fields of the plugin's Divi modules. Divi names the filter after the module.
  */
 function rawnaq_look_watch_divi() {
-	$modules = [ 'bento_grid', 'case_study_grid', 'floating_dock', 'flow_chart', 'hub_diagram', 'material_calc', 'scroll_progress_toc', 'scroll_story', 'scroll_timeline', 'smart_form', 'tilt_card' ];
+	$modules = [ 'before_after', 'bento_grid', 'case_study_grid', 'floating_dock', 'flow_chart', 'hub_diagram', 'material_calc', 'scroll_progress_toc', 'scroll_story', 'scroll_timeline', 'smart_form', 'tilt_card' ];
 
 	/**
 	 * Filter the slugs of the Divi modules that follow the look of the site.

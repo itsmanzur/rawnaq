@@ -43,6 +43,7 @@ function rawnaq_default_modules() {
 		'smart-form'          => '1',
 		'case-study-grid'     => '1',
 		'material-calc'       => '1',
+		'before-after'        => '1',
 	];
 
 	/**
@@ -1879,6 +1880,7 @@ function rawnaq_timeline_query_steps( $args = [], $context = [] ) {
 require_once RAWNAQ_PATH . 'includes/rawnaq-look.php';
 require_once RAWNAQ_PATH . 'includes/rawnaq-smart-form.php';
 require_once RAWNAQ_PATH . 'includes/rawnaq-case-study.php';
+require_once RAWNAQ_PATH . 'includes/rawnaq-project-page.php';
 require_once RAWNAQ_PATH . 'includes/rawnaq-schema.php';
 
 if ( rawnaq_is_module_enabled( 'scroll-timeline' ) ) {
@@ -1899,5 +1901,9 @@ if ( rawnaq_is_module_enabled( 'scroll-progress-toc' ) ) {
 
 if ( rawnaq_is_module_enabled( 'material-calc' ) ) {
 	require_once RAWNAQ_PATH . 'includes/rawnaq-material-calc.php';
+}
+
+if ( rawnaq_is_module_enabled( 'before-after' ) ) {
+	require_once RAWNAQ_PATH . 'includes/rawnaq-before-after.php';
 }
 

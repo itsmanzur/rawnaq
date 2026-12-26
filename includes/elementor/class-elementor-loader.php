@@ -196,6 +196,12 @@ class Rawnaq_Elementor_Loader {
             require_once RAWNAQ_PATH . 'includes/elementor/widgets/class-material-calc-widget.php';
             $widgets_manager->register( new Rawnaq_Material_Calc_Widget() );
         }
+
+        // 12. Before/After Slider
+        if ( rawnaq_is_module_enabled( 'before-after' ) ) {
+            require_once RAWNAQ_PATH . 'includes/elementor/widgets/class-before-after-widget.php';
+            $widgets_manager->register( new Rawnaq_Before_After_Widget() );
+        }
     }
 }
 
