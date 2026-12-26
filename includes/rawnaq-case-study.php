@@ -36,7 +36,8 @@ function rawnaq_case_study_register_cpt() {
 				'show_ui'         => true,
 				'show_in_menu'    => 'rawnaq',
 				'menu_icon'       => 'dashicons-portfolio',
-				'supports'        => [ 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes' ],
+				// Without "author", newer WordPress leaves the name after "by" in block themes empty.
+				'supports'        => [ 'title', 'editor', 'author', 'excerpt', 'thumbnail', 'page-attributes' ],
 				'rewrite'         => [ 'slug' => 'case-study' ],
 				'capability_type' => 'post',
 				'map_meta_cap'    => true,

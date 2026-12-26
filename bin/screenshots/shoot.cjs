@@ -36,7 +36,7 @@ async function to( page, selector, offset = 0 ) {
 async function edit( page, id ) {
 	await page.goto( `/wp-admin/post.php?post=${ id }&action=edit` );
 	await page.waitForFunction( () => window.wp?.data?.select( 'core/block-editor' )?.getBlockCount() > 0, null, { timeout: 90000 } );
-	await page.addStyleTag( { content: '.components-snackbar-list, .edit-post-meta-boxes-main, .edit-post-layout__metaboxes { display: none !important; }' } );
+	await page.addStyleTag( { content: '.components-snackbar-list, .edit-post-meta-boxes-main, .edit-post-layout__metaboxes, #elementor-switch-mode, #elementor-editor-button, #elementor-edit-mode-button { display: none !important; }' } );
 	await wait( page, 2500 );
 }
 
@@ -92,6 +92,7 @@ const SCENES = [
 	},
 	{
 		name: 'projects',
+		size: { width: 1360, height: 890 },
 		async run( page, { pages } ) {
 			await page.goto( pages[ 'projects-grid' ].link );
 			await to( page, '.rawnaq-cs-filters', 32 );
@@ -151,7 +152,9 @@ const SCENES = [
 				$e.run( 'document/elements/select', { container } );
 				$e.run( 'panel/editor/open', { model: container.model, view: container.view } );
 			} );
-			await wait( page, 4000 );
+			await page.waitForFunction( () => ! document.querySelector( '#elementor-loading' )?.checkVisibility() );
+			await page.addStyleTag( { content: '#elementor-try-safe-mode, .elementor-safe-mode-toast, .dialog-widget, #e-announcements-root { display: none !important; }' } );
+			await wait( page, 5000 );
 		},
 	},
 	{
@@ -287,8 +290,9 @@ const SCENES = [
 		async run( page, { projects } ) {
 			await edit( page, projects[ 'Fin Library' ].id );
 			await page.evaluate( () => wp.data.dispatch( 'core/interface' ).disableComplementaryArea( 'core/edit-post' ) || wp.data.dispatch( 'core/interface' ).disableComplementaryArea( 'core' ) );
-			await page.addStyleTag( { content: '.edit-post-layout__metaboxes, .edit-post-meta-boxes-main { display: block !important; }' } );
-			await page.locator( '#rawnaq_cs_size' ).scrollIntoViewIfNeeded();
+			await page.addStyleTag( { content: '.edit-post-layout__metaboxes, .edit-post-meta-boxes-main { display: block !important; } .edit-post-meta-boxes-main { height: 66vh !important; max-height: none !important; }' } );
+			await wait( page, 800 );
+			await page.locator( '#rawnaq_cs_size' ).evaluate( ( field ) => field.closest( '.postbox' ).scrollIntoView( { block: 'start' } ) );
 		},
 	},
 	{

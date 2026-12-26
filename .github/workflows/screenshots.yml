@@ -24,6 +24,8 @@ jobs:
         run: |
           npm install --no-audit --no-fund --no-package-lock
           npx playwright install --with-deps chromium
+          # The dashboard asks for the system's font: one that people know.
+          sudo apt-get install -y -qq fonts-roboto-unhinted
       # One worker: several can block each other on the lock of the database file.
       - name: Start WordPress
         run: |

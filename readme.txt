@@ -244,6 +244,7 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Fixed: A Smart Form with the spam check on but without keys refused every message.
 * Fixed: In Smart Form, a click on a choice card with a price showed the estimate only after the next change.
 * Fixed: The project window of Case-Study Grid takes the accent colour of its grid.
+* Fixed: Project pages in block themes show the name of the author after "by" again.
 * Fixed: Long numbers in the Material Quantity Calculator no longer break over two lines.
 * Improved: The active line of the table of contents takes the accent colour of the block, and the PNG and SVG buttons of the diagrams have neutral colours.
 * Fixed: Full-width columns in a coloured section made the page wider than the screen in the Twenty Twenty-One theme.
