@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Rawnaq_Case_Study_Grid_Widget extends \Elementor\Widget_Base {
+class Rawnaq_Case_Study_Grid_Widget extends Rawnaq_Elementor_Widget {
 
 	public function get_name() {
 		return 'rawnaq_case_study_grid';

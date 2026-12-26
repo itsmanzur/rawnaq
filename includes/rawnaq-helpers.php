@@ -1876,6 +1876,7 @@ function rawnaq_timeline_query_steps( $args = [], $context = [] ) {
 	return $result['steps'];
 }
 
+require_once RAWNAQ_PATH . 'includes/rawnaq-look.php';
 require_once RAWNAQ_PATH . 'includes/rawnaq-smart-form.php';
 require_once RAWNAQ_PATH . 'includes/rawnaq-case-study.php';
 require_once RAWNAQ_PATH . 'includes/rawnaq-schema.php';

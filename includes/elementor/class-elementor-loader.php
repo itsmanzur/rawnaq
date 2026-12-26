@@ -10,9 +10,15 @@ class Rawnaq_Elementor_Loader {
     public function __construct() {
         $this->modules = rawnaq_get_modules();
 
+        // Pro's widgets need the shared class too, also when every free widget is off.
+        add_action( 'elementor/widgets/register', [ $this, 'load_widget_class' ], 1 );
         add_action( 'elementor/widgets/register', [ $this, 'register_widgets' ] );
         add_action( 'elementor/elements/categories_registered', [ $this, 'add_widget_category' ] );
         add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'enqueue_editor_scripts' ] );
+    }
+
+    public function load_widget_class() {
+        require_once RAWNAQ_PATH . 'includes/elementor/class-rawnaq-elementor-widget.php';
     }
 
     public function enqueue_editor_scripts() {

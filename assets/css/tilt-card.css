@@ -446,3 +446,20 @@ img.rawnaq-tilt-image,
         page-break-inside: avoid;
     }
 }
+
+/* Quiet look: thin lines, small corners, no shadows. */
+.is-style-quiet .rawnaq-tilt-card,
+.is-style-quiet .rawnaq-tilt-face.rawnaq-tilt-front,
+.is-style-quiet .rawnaq-tilt-back {
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px #e3dfd8;
+}
+.is-style-quiet .rawnaq-tilt-card.is-tilting {
+    box-shadow: 0 0 0 1px #cfc9bf;
+}
+.is-style-quiet .rawnaq-tilt-badge,
+.is-style-quiet .rawnaq-tilt-btn,
+.is-style-quiet .rawnaq-tilt-btn:hover {
+    border-radius: 3px;
+    box-shadow: none;
+}

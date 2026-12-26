@@ -435,6 +435,23 @@
 		);
 	}
 
+	// ── The look of the site ────────────────────────────────────────────
+	// PHP puts the class on the published block; the canvas needs it as well.
+
+	if (window.rawnaqSiteLook === 'quiet') {
+		wp.hooks.addFilter('editor.BlockListBlock', 'rawnaq/look', function (BlockListBlock) {
+			return function (props) {
+				var own = (props.attributes && props.attributes.className) || '';
+				if (!/^rawnaq(-pro)?\//.test(props.name) || /(^|\s)is-style-(?!default(\s|$))/.test(own)) {
+					return el(BlockListBlock, props);
+				}
+				return el(BlockListBlock, Object.assign({}, props, {
+					className: ((props.className || '') + ' is-style-quiet').trim()
+				}));
+			};
+		});
+	}
+
 	window.rawnaqBlockLib = {
 		el: el,
 		textToHtml: textToHtml,

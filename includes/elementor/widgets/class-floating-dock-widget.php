@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class Rawnaq_Floating_Dock_Widget extends \Elementor\Widget_Base {
+class Rawnaq_Floating_Dock_Widget extends Rawnaq_Elementor_Widget {
 
     public function get_name()       { return 'rawnaq_floating_dock'; }
     public function get_title()      { return esc_html__( 'Floating Dock Menu', 'rawnaq' ); }

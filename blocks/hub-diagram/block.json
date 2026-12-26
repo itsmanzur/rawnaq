@@ -13,6 +13,17 @@
 		"services"
 	],
 	"textdomain": "rawnaq",
+	"styles": [
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "quiet",
+			"label": "Quiet"
+		}
+	],
 	"attributes": {
 		"centerTitle": {
 			"type": "string",

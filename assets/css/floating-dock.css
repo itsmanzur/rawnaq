@@ -1332,3 +1332,21 @@ span.rawnaq-dock-item {
         background: ButtonText;
     }
 }
+
+/* Quiet look: thin lines, small corners, no shadows. */
+.is-style-quiet .rawnaq-dock-container,
+.is-style-quiet .rawnaq-wa-drawer,
+.is-style-quiet .rawnaq-wa-greet,
+.is-style-quiet .rawnaq-wa-qr-content {
+    border-color: #e3dfd8;
+    box-shadow: 0 2px 10px rgba(31, 34, 33, 0.08);
+}
+.is-style-quiet .rawnaq-dock-item,
+.is-style-quiet .rawnaq-dock-tooltip,
+.is-style-quiet .rawnaq-sec-btn,
+.is-style-quiet .rawnaq-wa-qr-open {
+    box-shadow: none;
+}
+.is-style-quiet .rawnaq-wa-main-trigger {
+    box-shadow: 0 2px 10px rgba(31, 34, 33, 0.16);
+}

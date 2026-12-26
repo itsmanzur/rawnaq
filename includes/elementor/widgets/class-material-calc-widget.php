@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Rawnaq_Material_Calc_Widget extends \Elementor\Widget_Base {
+class Rawnaq_Material_Calc_Widget extends Rawnaq_Elementor_Widget {
 
 	public function get_name() {
 		return 'rawnaq_material_calc';

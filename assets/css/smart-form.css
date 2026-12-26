@@ -1238,3 +1238,29 @@
         stroke-dashoffset: 0;
     }
 }
+
+.rawnaq-sf-turnstile:not(:empty) {
+    margin-top: 12px;
+}
+
+/* Quiet look: thin lines, small corners, no shadows. */
+.is-style-quiet.rawnaq-smart-form.is-theme-elevated,
+.is-style-quiet .rawnaq-smart-form.is-theme-elevated {
+    border: 1px solid #e3dfd8;
+    border-radius: 4px;
+    box-shadow: none;
+}
+.is-style-quiet .rawnaq-sf-input,
+.is-style-quiet .rawnaq-sf-textarea,
+.is-style-quiet .rawnaq-sf-select,
+.is-style-quiet .rawnaq-sf-card-option {
+    border-radius: 3px;
+}
+.is-style-quiet .rawnaq-sf-submit {
+    border-radius: 3px;
+}
+.is-style-quiet .rawnaq-sf-submit:hover,
+.is-style-quiet .rawnaq-sf-step-dot,
+.is-style-quiet .rawnaq-sf-card-option:hover {
+    box-shadow: none;
+}

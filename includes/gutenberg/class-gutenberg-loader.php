@@ -66,9 +66,10 @@ class Rawnaq_Gutenberg_Loader {
      * Editor scripts and styles named in the block.json files.
      */
     private function register_editor_assets() {
-        $wp_deps = [ 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-data', 'wp-i18n' ];
+        $wp_deps = [ 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-data', 'wp-hooks', 'wp-i18n' ];
 
         wp_register_script( 'rawnaq-block-lib', rawnaq_asset_url( 'js/block-lib.js' ), $wp_deps, RAWNAQ_VERSION, true );
+        wp_add_inline_script( 'rawnaq-block-lib', 'window.rawnaqSiteLook = ' . wp_json_encode( rawnaq_site_look() ) . ';', 'before' );
         wp_register_style( 'rawnaq-block-lib', rawnaq_asset_url( 'css/block-lib.css' ), [ 'wp-components' ], RAWNAQ_VERSION );
         wp_register_style( 'rawnaq-blocks-editor', rawnaq_asset_url( 'css/blocks-editor.css' ), [], RAWNAQ_VERSION );
 
@@ -163,14 +164,13 @@ class Rawnaq_Gutenberg_Loader {
                     'fields' => $fields,
                 ];
             }
-            $rc_keys = function_exists( 'rawnaq_smart_form_recaptcha_keys' ) ? rawnaq_smart_form_recaptcha_keys() : [];
             wp_localize_script(
                 'rawnaq-block-smart-form',
                 'rawnaqSmartFormBlock',
                 [
                     'presets'        => $sf_presets,
                     'hasDefaultWa'   => function_exists( 'rawnaq_get_default_wa_number' ) && '' !== (string) rawnaq_get_default_wa_number(),
-                    'recaptchaReady' => ! empty( $rc_keys['site'] ) && ! empty( $rc_keys['secret'] ),
+                    'recaptchaReady' => '' !== rawnaq_smart_form_spam_check()['service'],
                 ]
             );
         }
@@ -344,7 +344,7 @@ class Rawnaq_Gutenberg_Loader {
         if ( ! $wrapper->next_tag() ) {
             return $html;
         }
-        $class = (string) $wrapper->get_attribute( 'class' );
+        $class = rawnaq_look_class( (string) $wrapper->get_attribute( 'class' ) );
         $id    = $wrapper->get_attribute( 'id' );
         $style = (string) $wrapper->get_attribute( 'style' );
 

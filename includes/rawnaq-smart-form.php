@@ -640,8 +640,8 @@ function rawnaq_smart_form_option_schema() {
 		'recaptchaEnabled'      => [
 			'type'        => 'boolean',
 			'default'     => false,
-			'label'       => __( 'reCAPTCHA v3', 'rawnaq' ),
-			'description' => __( 'Protect the form using Google reCAPTCHA v3 invisible score verification.', 'rawnaq' ),
+			'label'       => __( 'Spam check', 'rawnaq' ),
+			'description' => __( 'Protect the form with Cloudflare Turnstile or Google reCAPTCHA v3, whichever has its keys in the Rawnaq settings.', 'rawnaq' ),
 			'category'    => 'security',
 		],
 		'webhookEnabled'        => [
@@ -1385,6 +1385,80 @@ function rawnaq_smart_form_recaptcha_keys() {
 		'site'   => sanitize_text_field( $settings['recaptcha_site_key'] ?? '' ),
 		'secret' => sanitize_text_field( $settings['recaptcha_secret_key'] ?? '' ),
 	];
+}
+
+/**
+ * Cloudflare Turnstile keys from settings.
+ *
+ * @return array{site:string,secret:string}
+ */
+function rawnaq_smart_form_turnstile_keys() {
+	$settings = get_option( 'rawnaq_settings', [] );
+	$settings = is_array( $settings ) ? $settings : [];
+	return [
+		'site'   => sanitize_text_field( $settings['turnstile_site_key'] ?? '' ),
+		'secret' => sanitize_text_field( $settings['turnstile_secret_key'] ?? '' ),
+	];
+}
+
+/**
+ * The spam check of the site: the service with both keys set. With both
+ * services set up, the one chosen in the settings.
+ *
+ * @return array{service:string,site:string} Service "turnstile", "recaptcha" or "".
+ */
+function rawnaq_smart_form_spam_check() {
+	$settings = get_option( 'rawnaq_settings', [] );
+	$keys     = [
+		'recaptcha' => rawnaq_smart_form_recaptcha_keys(),
+		'turnstile' => rawnaq_smart_form_turnstile_keys(),
+	];
+	if ( is_array( $settings ) && 'turnstile' === ( $settings['spam_check'] ?? '' ) ) {
+		$keys = array_reverse( $keys );
+	}
+	foreach ( $keys as $service => $pair ) {
+		if ( $pair['site'] && $pair['secret'] ) {
+			return [
+				'service' => $service,
+				'site'    => $pair['site'],
+			];
+		}
+	}
+	return [
+		'service' => '',
+		'site'    => '',
+	];
+}
+
+/**
+ * Verify the token of the site's spam check.
+ *
+ * @param string $token Token from client.
+ * @return bool
+ */
+function rawnaq_smart_form_verify_spam_check( $token ) {
+	if ( 'turnstile' !== rawnaq_smart_form_spam_check()['service'] ) {
+		return rawnaq_smart_form_verify_recaptcha( $token );
+	}
+	if ( ! $token || strlen( $token ) > 2048 ) {
+		return false;
+	}
+	$response = wp_remote_post(
+		'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+		[
+			'timeout' => 8,
+			'body'    => [
+				'secret'   => rawnaq_smart_form_turnstile_keys()['secret'],
+				'response' => $token,
+				'remoteip' => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+			],
+		]
+	);
+	if ( is_wp_error( $response ) ) {
+		return false;
+	}
+	$body = json_decode( wp_remote_retrieve_body( $response ), true );
+	return is_array( $body ) && ! empty( $body['success'] );
 }
 
 /**
@@ -3086,8 +3160,8 @@ function rawnaq_smart_form_markup( $cfg, $form_id = '' ) {
 	$form_id = $form_id ? sanitize_html_class( $form_id ) : rawnaq_smart_form_make_form_id( 'sf', $cfg );
 
 	$wa_number = rawnaq_smart_form_resolve_wa_number( $cfg['waNumber'] ?? '' );
-	$rc_keys   = rawnaq_smart_form_recaptcha_keys();
-	$recaptcha = ! empty( $cfg['recaptchaEnabled'] ) && $rc_keys['site'] && $rc_keys['secret'];
+	$spam_check = rawnaq_smart_form_spam_check();
+	$recaptcha  = ! empty( $cfg['recaptchaEnabled'] ) && $spam_check['service'];
 
 	$steps = [];
 	foreach ( $fields as $field ) {
@@ -3278,6 +3352,9 @@ function rawnaq_smart_form_markup( $cfg, $form_id = '' ) {
 			<input type="hidden" name="rawnaq_ts" value="<?php echo esc_attr( rawnaq_smart_form_create_ts_token( $form_id ) ); ?>" />
 			<?php if ( $recaptcha ) : ?>
 				<input type="hidden" name="rawnaq_recaptcha" value="" class="rawnaq-sf-recaptcha" />
+				<?php if ( 'turnstile' === $spam_check['service'] ) : ?>
+					<div class="rawnaq-sf-turnstile"></div>
+				<?php endif; ?>
 			<?php endif; ?>
 
 			<div class="rawnaq-sf-actions">

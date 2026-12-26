@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class Rawnaq_Bento_Grid_Widget extends \Elementor\Widget_Base {
+class Rawnaq_Bento_Grid_Widget extends Rawnaq_Elementor_Widget {
 
     public function get_name()       { return 'rawnaq_bento_grid'; }
     public function get_title()      { return esc_html__( 'Bento Grid', 'rawnaq' ); }

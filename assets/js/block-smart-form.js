@@ -778,8 +778,8 @@
 				) : null,
 				a.crmProvider === 'hubspot' ? el(c.TextControl, { label: __('HubSpot form GUID', 'rawnaq'), value: a.crmAudience || '', onChange: setA('crmAudience') }) : null,
 				el(c.ToggleControl, {
-					label: __('reCAPTCHA v3', 'rawnaq'),
-					help: CFG.recaptchaReady ? '' : __('Add the reCAPTCHA keys in Rawnaq settings, or this does nothing.', 'rawnaq'),
+					label: __('Spam check', 'rawnaq'),
+					help: CFG.recaptchaReady ? '' : __('Add Cloudflare Turnstile or reCAPTCHA keys in the Rawnaq settings, or this does nothing.', 'rawnaq'),
 					checked: !!a.recaptchaEnabled,
 					onChange: function (v) { setAttributes({ recaptchaEnabled: !!v }); }
 				})
