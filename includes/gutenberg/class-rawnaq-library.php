@@ -59,8 +59,24 @@ class Rawnaq_Library {
 		new Rawnaq_Library_Site();
 		add_action( 'init', [ $this, 'register_patterns' ], 20 );
 		add_action( 'rest_api_init', [ $this, 'register_routes' ] );
+		add_action( 'wp_enqueue_scripts', [ $this, 'fit_theme' ], 20 );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue' ] );
 		add_action( 'template_redirect', [ $this, 'maybe_preview' ], -1 );
+	}
+
+	/**
+	 * Twenty Twenty-One makes a full-width block inside a coloured group wider than
+	 * the group, to undo the 30px of padding that the theme gives such a group. In a
+	 * group with a padding of its own, that makes the page wider than the screen.
+	 */
+	public function fit_theme(): void {
+		if ( 'twentytwentyone' !== get_template() ) {
+			return;
+		}
+		wp_add_inline_style(
+			'twenty-twenty-one-style',
+			'.wp-block-group.alignfull[style*="padding-left"]>.wp-block-group__inner-container>.alignfull{width:100%;max-width:100%;margin-left:0;margin-right:0}'
+		);
 	}
 
 	/**
