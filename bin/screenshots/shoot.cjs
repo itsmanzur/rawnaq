@@ -42,22 +42,24 @@ async function edit( page, id ) {
 
 /** Select the first block of a kind, show its settings and bring it into view. */
 async function select( page, name ) {
-	await page.evaluate( ( wanted ) => {
+	const id = await page.evaluate( ( wanted ) => {
 		const { select: get, dispatch } = wp.data;
 		const ids = get( 'core/block-editor' ).getClientIdsWithDescendants();
 		const id = ids.find( ( one ) => get( 'core/block-editor' ).getBlockName( one ) === wanted );
 		dispatch( 'core/block-editor' ).selectBlock( id );
 		dispatch( 'core/interface' )?.enableComplementaryArea( 'core', 'edit-post/block' );
 		dispatch( 'core/interface' )?.enableComplementaryArea( 'core/edit-post', 'edit-post/block' );
+		return id;
 	}, name );
 	// Pictures of blocks further down load when they come into view.
 	const canvas = page.frames().find( ( frame ) => frame.name() === 'editor-canvas' ) || page;
-	await canvas.evaluate( () => {
-		const block = document.querySelector( '.is-selected' );
+	await canvas.waitForSelector( `#block-${ id }` );
+	await canvas.evaluate( ( one ) => {
+		const block = document.getElementById( `block-${ one }` );
 		block.style.scrollMarginTop = '64px';
 		block.scrollIntoView();
 		document.querySelectorAll( 'img' ).forEach( ( image ) => ( image.loading = 'eager' ) );
-	} );
+	}, id );
 	await wait( page, 2500 );
 }
 
