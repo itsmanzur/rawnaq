@@ -65,8 +65,10 @@
         }
 
         // Reflect the active chapter in the URL hash for deep-linking (no scroll jump).
+        // Not before the page has loaded: until then the browser scrolls to the hash,
+        // so a page with a story further down would not open at its top.
         var activeCh = inst.chapters[i];
-        if (activeCh && activeCh.id && window.history && history.replaceState) {
+        if (inst.observer && document.readyState === 'complete' && activeCh && activeCh.id && window.history && history.replaceState) {
             try {
                 history.replaceState(null, '', '#' + activeCh.id);
             } catch (e) { /* ignore */ }

@@ -1,0 +1,44 @@
+name: Library tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported version and the current one.
+        wp: [ '6.5', '7.2' ]
+    name: WordPress ${{ matrix.wp }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Start WordPress
+        env:
+          WP_VERSION: ${{ matrix.wp }}
+        run: |
+          npm run wp > wp.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://127.0.0.1:9400/wp-login.php && exit 0
+            sleep 2
+          done
+          cat wp.log
+          exit 1
+      - name: Test
+        run: npm test
+      - name: WordPress log
+        if: failure()
+        run: tail -50 wp.log

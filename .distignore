@@ -19,6 +19,7 @@ composer.json
 composer.lock
 package.json
 package-lock.json
+playwright.config.cjs
 node_modules
 phpcs.xml
 phpcs.xml.dist

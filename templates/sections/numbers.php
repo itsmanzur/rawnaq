@@ -1,0 +1,73 @@
+<?php
+/**
+ * Template library section. Registered in templates/library.php.
+ *
+ * @package Rawnaq
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- both helpers escape.
+?>
+<!-- wp:group {"tagName":"section","metadata":{"name":"<?php echo rawnaq_library_json( __( 'Numbers', 'rawnaq' ) ); ?>"},"align":"full","style":{"elements":{"heading":{"color":{"text":"var:preset|color|base"}}},"spacing":{"padding":{"top":"clamp(4rem, 9vw, 8rem)","bottom":"clamp(4rem, 9vw, 8rem)","left":"clamp(1.25rem, 5vw, 4rem)","right":"clamp(1.25rem, 5vw, 4rem)"},"margin":{"top":"0","bottom":"0"},"blockGap":"3rem"}},"backgroundColor":"contrast","textColor":"base","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull has-base-color has-contrast-background-color has-text-color has-background" style="margin-top:0;margin-bottom:0;padding-top:clamp(4rem, 9vw, 8rem);padding-right:clamp(1.25rem, 5vw, 4rem);padding-bottom:clamp(4rem, 9vw, 8rem);padding-left:clamp(1.25rem, 5vw, 4rem)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"2rem","left":"4rem"}}}} -->
+<div class="wp-block-columns alignwide"><!-- wp:column {"width":"60%","style":{"spacing":{"blockGap":"1.25rem"}}} -->
+<div class="wp-block-column" style="flex-basis:60%"><!-- wp:paragraph {"style":{"typography":{"fontSize":"0.8125rem","letterSpacing":"0.12em","textTransform":"uppercase","lineHeight":"1.4"}}} -->
+<p style="font-size:0.8125rem;letter-spacing:0.12em;line-height:1.4;text-transform:uppercase"><?php esc_html_e( 'Ridge House in numbers', 'rawnaq' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"style":{"typography":{"fontSize":"clamp(2rem, 4.2vw, 3.5rem)","lineHeight":"1.1"}}} -->
+<h2 class="wp-block-heading" style="font-size:clamp(2rem, 4.2vw, 3.5rem);line-height:1.1"><?php esc_html_e( 'What it takes to build one house well', 'rawnaq' ); ?></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"bottom","width":"40%","style":{"spacing":{"blockGap":"1.25rem"}}} -->
+<div class="wp-block-column is-vertically-aligned-bottom" style="flex-basis:40%"><!-- wp:paragraph {"style":{"typography":{"lineHeight":"1.6"}}} -->
+<p style="line-height:1.6"><?php esc_html_e( 'These are the figures of one sample project. Put your own project here: real numbers say more than big ones.', 'rawnaq' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"2rem","left":"2rem"}}}} -->
+<div class="wp-block-columns alignwide"><!-- wp:column {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}}} -->
+<div class="wp-block-column" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(2.75rem, 5vw, 4rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '420 m²', 'rawnaq' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.9375rem","lineHeight":"1.6"}}} -->
+<p style="font-size:0.9375rem;line-height:1.6"><?php esc_html_e( 'of floor on one level and a half', 'rawnaq' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}}} -->
+<div class="wp-block-column" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(2.75rem, 5vw, 4rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '17', 'rawnaq' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.9375rem","lineHeight":"1.6"}}} -->
+<p style="font-size:0.9375rem;line-height:1.6"><?php esc_html_e( 'months from first visit to keys', 'rawnaq' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}}} -->
+<div class="wp-block-column" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(2.75rem, 5vw, 4rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '64', 'rawnaq' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.9375rem","lineHeight":"1.6"}}} -->
+<p style="font-size:0.9375rem;line-height:1.6"><?php esc_html_e( 'site visits, each with written notes', 'rawnaq' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"style":{"border":{"top":{"color":"currentColor","width":"1px","style":"solid"}},"spacing":{"blockGap":"0.75rem","padding":{"top":"1.25rem"}}}} -->
+<div class="wp-block-column" style="border-top-color:currentColor;border-top-style:solid;border-top-width:1px;padding-top:1.25rem"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.75rem, 5vw, 4rem)","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(2.75rem, 5vw, 4rem);letter-spacing:-0.02em;line-height:1"><?php esc_html_e( '3', 'rawnaq' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.9375rem","lineHeight":"1.6"}}} -->
+<p style="font-size:0.9375rem;line-height:1.6"><?php esc_html_e( 'trees moved, none cut down', 'rawnaq' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></section>
+<!-- /wp:group -->

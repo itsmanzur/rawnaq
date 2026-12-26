@@ -1,0 +1,7 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "login": false,
+  "steps": [
+    { "step": "activatePlugin", "pluginPath": "/wordpress/wp-content/plugins/rawnaq/rawnaq.php" }
+  ]
+}
