@@ -9,8 +9,8 @@
     padding: 4px;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.92);
-    border: 1px solid rgba(19, 35, 28, 0.12);
-    box-shadow: 0 6px 18px rgba(19, 35, 28, 0.1);
+    border: 1px solid rgba(20, 22, 24, 0.12);
+    box-shadow: 0 6px 18px rgba(20, 22, 24, 0.1);
     pointer-events: auto;
 }
 
@@ -23,13 +23,13 @@
     font: 600 11px/1 inherit;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #134e4a;
-    background: #ecfdf5;
+    color: #3a3d3f;
+    background: #f2f2f0;
     cursor: pointer;
 }
 
 .rawnaq-diagram-export button:hover {
-    background: #0f766e;
+    background: #2a2d2f;
     color: #fff;
 }
 

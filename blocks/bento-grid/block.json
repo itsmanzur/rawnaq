@@ -13,6 +13,17 @@
 		"portfolio"
 	],
 	"textdomain": "rawnaq",
+	"styles": [
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "quiet",
+			"label": "Quiet"
+		}
+	],
 	"attributes": {
 		"theme": {
 			"type": "string",

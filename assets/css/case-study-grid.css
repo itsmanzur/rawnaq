@@ -1045,3 +1045,14 @@ body.rawnaq-cs-modal-open {
         background: rgba(15, 23, 42, 0.92);
     }
 }
+
+/* Block style "Quiet": ink, paper and the block's own accent; no second colour. */
+.is-style-quiet {
+    --cs-ink: #1f2221;
+}
+.is-style-quiet .rawnaq-cs-badge {
+    background: rgba(31, 34, 33, 0.82);
+    border-color: transparent;
+}
+.is-style-quiet .rawnaq-cs-media { background: #e9e6e0; }
+.is-style-quiet .rawnaq-cs-excerpt { color: #66696c; }

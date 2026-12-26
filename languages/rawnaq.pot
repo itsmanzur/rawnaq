@@ -9922,10 +9922,6 @@ msgstr ""
 msgid "Site model with the new building in clay"
 msgstr ""
 
-#: templates/pages/architecture-services.php:109
-msgid "Room with arched windows, a green chair and a low table"
-msgstr ""
-
 #: templates/pages/architecture-services.php:115
 msgid "03 · Interiors"
 msgstr ""
@@ -10486,10 +10482,6 @@ msgstr ""
 
 #: templates/sections/statement.php:42
 msgid "Meet the studio"
-msgstr ""
-
-#: templates/sections/team.php:17
-msgid "Studio room with arched windows and a green chair"
 msgstr ""
 
 #: templates/sections/team.php:23
@@ -14322,4 +14314,17 @@ msgstr ""
 #: blocks/tilt-card/block.json
 msgctxt "block keyword"
 msgid "service"
+msgstr ""
+
+#: templates/pages/architecture-services.php:109
+msgid "Room with arched windows, a chair and a low table"
+msgstr ""
+
+#: templates/sections/team.php:17
+msgid "Studio room with arched windows and a chair"
+msgstr ""
+
+#: blocks/scroll-story/block.json
+msgctxt "block style label"
+msgid "Quiet"
 msgstr ""

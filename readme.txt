@@ -157,6 +157,8 @@ Source code: https://github.com/itsmanzur/rawnaq
 == Changelog ==
 
 = 1.10.0 =
+* Added: Block style "Quiet" for Bento Grid, Case-Study Grid and Scroll Story: one accent colour and no shadows.
+* Improved: The active line of the table of contents takes the accent colour of the block, and the PNG and SVG buttons of the diagrams have neutral colours.
 * Fixed: Full-width columns in a coloured section made the page wider than the screen in the Twenty Twenty-One theme.
 * Changed: The sample picture of Bento Grid comes with the plugin. It was loaded from images.unsplash.com before.
 * Added: Template library in the block editor (WordPress 6.5 or newer). "Rawnaq Library" in the top bar has 16 sections, 7 pages and a full site for an architecture studio, with search, a live preview in three widths and one-click insert. The pictures are copied to your Media Library, and colours and fonts come from your theme. Sections and pages are also in WordPress's own pattern list.

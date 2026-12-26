@@ -257,6 +257,13 @@ S.section=[2000,1000,()=>{ // a cut through the library
  // dimensions
  s+=`<g stroke="${c}" stroke-width="2.5" fill="none"><path d="M1540 292v508M1524 292h32M1524 460h32M1524 637h32M1524 800h32M560 946h880M560 930v32M1120 930v32M1440 930v32"/></g>`;
  return['',s]}];
+// The library is quiet: every picture is brought down to ink, stone and paper,
+// with a trace of the colours it was drawn in. Runs in the page.
+const quiet=async([src,keep])=>{const im=new Image();im.src=src;await im.decode();const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const q=cv.getContext('2d');q.drawImage(im,0,0);
+ const d=q.getImageData(0,0,im.width,im.height),a=d.data,lo=[25.5,26.8,28],mid=[153,149,144],hi=[250,248,245];
+ for(let i=0;i<a.length;i+=4){const y=a[i]*.2126+a[i+1]*.7152+a[i+2]*.0722,t=.06+y/255*.94;for(let k=0;k<3;k++){const b=t<.5?lo[k]+(mid[k]-lo[k])*t*2:mid[k]+(hi[k]-mid[k])*(t-.5)*2;a[i+k]=b+(a[i+k]-y)*keep}}
+ q.putImageData(d,0,0);return cv.toDataURL('image/png')};
+const tone=async(p,buf,keep=.09)=>Buffer.from((await p.evaluate(quiet,['data:image/png;base64,'+buf.toString('base64'),keep])).split(',')[1],'base64');
 (async()=>{const only=process.argv.slice(2);const b=await chromium.launch();for(const[n,[w,h,f]]of Object.entries(S)){if(only.length&&!only.includes(n))continue;seed=n.length*991+n.charCodeAt(0);
  const[d,s]=f();const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${d}${[3,12,30].map(k=>`<filter id="b${k}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${k}"/></filter>`).join('')}<linearGradient id="vf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .38  0 0 0 .55 -.12"/></filter></defs>${s}<rect width="${w}" height="${h}" filter="url(#gr)" opacity=".28"/></svg>`;
- const p=await b.newPage({viewport:{width:w,height:h}});await p.setContent(`<style>body{margin:0}</style>${svg}`);await p.screenshot({path:n+'.png'});await p.close()}await b.close()})()
+ const p=await b.newPage({viewport:{width:w,height:h}});await p.setContent(`<style>body{margin:0}</style>${svg}`);fs.writeFileSync(n+'.png',await tone(p,await p.screenshot()));await p.close()}await b.close()})()
