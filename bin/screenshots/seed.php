@@ -13,6 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_filter( 'show_admin_bar', '__return_false' );
 add_filter( 'pre_transient_elementor_activation_redirect', '__return_empty_string' );
 
+// The theme gives its fonts three seconds and then stays with a system font. A
+// picture has to wait for the right one.
+ob_start(
+	static function ( $html ) {
+		return str_replace( 'font-display:fallback', 'font-display:swap', $html );
+	}
+);
+
 /** One of our blocks, as the block editor would save it. */
 function rawnaq_shots_block( $name, $attributes = [] ) {
 	$attributes += [ 'align' => 'wide' ];

@@ -42,7 +42,7 @@ async function settle( page ) {
 			return box.width > 20 && box.height > 20 && box.bottom > 0 && box.top < window.innerHeight && image.checkVisibility() && ! ( image.complete && image.naturalWidth );
 		} );
 		return [ ...fonts.filter( ( font ) => font.status !== 'loaded' ).map( ( font ) => `font ${ font.family }` ), ...pictures.map( ( image ) => image.currentSrc || image.src ) ];
-	} ).catch( () => [] ) ) );
+	} ).catch( ( error ) => ( frame.isDetached() ? [] : [ error.message.split( '\n' )[ 0 ] ] ) ) ) );
 	let left = [];
 	for ( let tries = 0; tries < 60; tries++ ) {
 		left = ( await missing() ).flat();
