@@ -280,6 +280,17 @@ const SCENES = [
 			await dialog.getByRole( 'button', { name: 'Preview “Architecture studio: home”' } ).click();
 			await dialog.frameLocator( 'iframe' ).getByRole( 'heading', { level: 1 } ).waitFor();
 			await dialog.getByRole( 'button', { name: 'Mobile' } ).click();
+			// The photos in the preview load late: ask for them now and wait until they are drawn.
+			const pictures = await dialog.frameLocator( 'iframe' ).locator( 'img' ).evaluateAll( async ( images ) => {
+				images.forEach( ( image ) => {
+					image.loading = 'eager';
+				} );
+				await Promise.race( [ Promise.allSettled( images.map( ( image ) => image.decode() ) ), new Promise( ( done ) => setTimeout( done, 30000 ) ) ] );
+				return images.map( ( image ) => image.naturalWidth );
+			} );
+			if ( ! pictures[ 0 ] ) {
+				throw new Error( 'The first photo of the preview did not load.' );
+			}
 			await wait( page, 2500 );
 		},
 	},
