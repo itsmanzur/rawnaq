@@ -329,9 +329,11 @@ async function seed( context ) {
 	await page.fill( '#user_pass', process.env.WP_PASSWORD || 'password' );
 	await page.click( '#wp-submit' );
 	await page.waitForURL( /wp-admin/, { waitUntil: 'commit' } );
-	await page.goto( '/' ); // WordPress makes its own first menu when a page is seen.
-	await page.goto( '/wp-admin/post-new.php?post_type=page' );
-	await page.waitForFunction( () => window.wp?.apiFetch && window.wp?.blocks );
+	await page.goto( '/', { waitUntil: 'commit' } ); // WordPress makes its own first menu when a page is seen.
+	await page.goto( '/wp-admin/post-new.php?post_type=page', { waitUntil: 'commit' } );
+	await page.waitForFunction( () => window.wp?.apiFetch && window.wp?.blocks ).catch( ( error ) => {
+		throw new Error( `The editor did not open, the browser is at ${ page.url() }: ${ error.message }` );
+	} );
 	const data = await page.evaluate( () => wp.apiFetch( { path: '/rawnaq-shots/v1/seed', method: 'POST' } ) );
 	await page.close();
 	return data;

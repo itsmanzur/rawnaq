@@ -24,10 +24,10 @@ jobs:
         run: |
           npm install --no-audit --no-fund --no-package-lock
           npx playwright install --with-deps chromium
-      # Fewer than 6 workers can block each other on file locks.
+      # One worker: several can block each other on the lock of the database file.
       - name: Start WordPress
         run: |
-          npx wp-playground-cli server --port=9400 --workers=6 --wp=7.2 --php=8.3 \
+          npx wp-playground-cli server --port=9400 --workers=1 --wp=7.2 --php=8.3 \
             --mount=.:/wordpress/wp-content/plugins/rawnaq \
             --mount=./tests/e2e/mu-plugin.php:/wordpress/wp-content/mu-plugins/rawnaq-test.php \
             --mount=./bin/screenshots/seed.php:/wordpress/wp-content/mu-plugins/rawnaq-shots.php \
