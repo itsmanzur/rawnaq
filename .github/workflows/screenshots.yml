@@ -26,6 +26,9 @@ jobs:
           npx playwright install --with-deps chromium
           # The dashboard asks for the system's font: one that people know.
           sudo apt-get install -y -qq fonts-roboto-unhinted
+          mkdir -p ~/.config/fontconfig
+          echo '<fontconfig><match><test name="family"><string>system-ui</string></test><edit name="family" mode="assign" binding="same"><string>Roboto</string></edit></match><alias binding="same"><family>sans-serif</family><prefer><family>Roboto</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-cache -f
       # One worker: several can block each other on the lock of the database file.
       - name: Start WordPress
         run: |

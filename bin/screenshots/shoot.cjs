@@ -153,7 +153,12 @@ const SCENES = [
 				$e.run( 'panel/editor/open', { model: container.model, view: container.view } );
 			} );
 			await page.waitForFunction( () => ! document.querySelector( '#elementor-loading' )?.checkVisibility() );
-			await page.addStyleTag( { content: '#elementor-try-safe-mode, .elementor-safe-mode-toast, .dialog-widget, #e-announcements-root { display: none !important; }' } );
+			await page.addStyleTag( { content: '#elementor-try-safe-mode, .elementor-safe-mode-toast, .dialog-widget, #e-announcements-root, #elementor-navigator, #elementor-panel .elementor-control-notice, #elementor-panel [class*="sticky-promotion"], #elementor-panel .elementor-panel-sticky-promotion, #elementor-panel [id*="sticky-promotion"] { display: none !important; }' } );
+			// The line "Access all Pro widgets" under the panel is Elementor's own advertisement.
+			await page.evaluate( () => {
+				const line = [ ...document.querySelectorAll( '#elementor-panel *' ) ].find( ( node ) => /^Access all Pro widgets/.test( node.textContent.trim() ) );
+				line?.style.setProperty( 'display', 'none' );
+			} );
 			await wait( page, 5000 );
 		},
 	},
@@ -372,7 +377,8 @@ async function seed( context ) {
 					await page.setViewportSize( job.size );
 				}
 				await job.run( page, { ...data, context } );
-				await page.evaluate( () => document.fonts.ready.then( () => {} ) );
+				// The fonts of the page and of the frames in it.
+				await Promise.allSettled( page.frames().map( ( frame ) => frame.evaluate( () => Promise.allSettled( [ ...document.fonts ].filter( ( font ) => /Cardo|Inter/.test( font.family ) ).map( ( font ) => font.load() ) ).then( () => {} ) ) ) );
 				await wait( page, 700 );
 				await page.screenshot( { path: path.join( OUT, `screenshot-${ job.number }.jpg` ), type: 'jpeg', quality: 86 } );
 				console.log( `${ job.number } ${ job.name }` );
