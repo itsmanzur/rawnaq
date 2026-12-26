@@ -36,3 +36,5 @@ dist
 assets-wp-org
 .wordpress-org
 scratch
+test-results
+playwright-report
