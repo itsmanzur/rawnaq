@@ -32,6 +32,28 @@ async function to( page, selector, offset = 0 ) {
 	await wait( page, 1200 );
 }
 
+/** Wait until the fonts and the pictures in view are there, in the page and in the frames in it. */
+async function settle( page ) {
+	const missing = () => Promise.all( page.frames().map( ( frame ) => frame.evaluate( async () => {
+		const fonts = [ ...document.fonts ].filter( ( font ) => /Cardo|Inter/.test( font.family ) );
+		await Promise.race( [ Promise.allSettled( fonts.map( ( font ) => font.load() ) ), new Promise( ( done ) => setTimeout( done, 5000 ) ) ] );
+		const pictures = [ ...document.images ].filter( ( image ) => {
+			const box = image.getBoundingClientRect();
+			return box.width > 20 && box.height > 20 && box.bottom > 0 && box.top < window.innerHeight && image.checkVisibility() && ! ( image.complete && image.naturalWidth );
+		} );
+		return [ ...fonts.filter( ( font ) => font.status !== 'loaded' ).map( ( font ) => `font ${ font.family }` ), ...pictures.map( ( image ) => image.currentSrc || image.src ) ];
+	} ).catch( () => [] ) ) );
+	let left = [];
+	for ( let tries = 0; tries < 60; tries++ ) {
+		left = ( await missing() ).flat();
+		if ( ! left.length ) {
+			return;
+		}
+		await wait( page, 1000 );
+	}
+	throw new Error( `Still not loaded: ${ left.slice( 0, 3 ).join( ', ' ) }` );
+}
+
 /** Open a page in the block editor. */
 async function edit( page, id ) {
 	await page.goto( `/wp-admin/post.php?post=${ id }&action=edit` );
@@ -280,17 +302,6 @@ const SCENES = [
 			await dialog.getByRole( 'button', { name: 'Preview “Architecture studio: home”' } ).click();
 			await dialog.frameLocator( 'iframe' ).getByRole( 'heading', { level: 1 } ).waitFor();
 			await dialog.getByRole( 'button', { name: 'Mobile' } ).click();
-			// The photos in the preview load late: ask for them now and wait until they are drawn.
-			const pictures = await dialog.frameLocator( 'iframe' ).locator( 'img' ).evaluateAll( async ( images ) => {
-				images.forEach( ( image ) => {
-					image.loading = 'eager';
-				} );
-				await Promise.race( [ Promise.allSettled( images.map( ( image ) => image.decode() ) ), new Promise( ( done ) => setTimeout( done, 30000 ) ) ] );
-				return images.map( ( image ) => image.naturalWidth );
-			} );
-			if ( ! pictures[ 0 ] ) {
-				throw new Error( 'The first photo of the preview did not load.' );
-			}
 			await wait( page, 2500 );
 		},
 	},
@@ -388,14 +399,17 @@ async function seed( context ) {
 					await page.setViewportSize( job.size );
 				}
 				await job.run( page, { ...data, context } );
-				// The fonts of the page and of the frames in it.
-				await Promise.allSettled( page.frames().map( ( frame ) => frame.evaluate( () => Promise.allSettled( [ ...document.fonts ].filter( ( font ) => /Cardo|Inter/.test( font.family ) ).map( ( font ) => font.load() ) ).then( () => {} ) ) ) );
+				await settle( page );
 				await wait( page, 700 );
 				await page.screenshot( { path: path.join( OUT, `screenshot-${ job.number }.jpg` ), type: 'jpeg', quality: 86 } );
 				console.log( `${ job.number } ${ job.name }` );
 			} catch ( error ) {
 				console.error( `${ job.number } ${ job.name }: ${ error.message.split( '\n' )[ 0 ] }` );
-				process.exitCode = 1;
+				if ( job.again ) {
+					process.exitCode = 1;
+				} else {
+					jobs.push( { ...job, again: true } );
+				}
 			}
 			await page.close();
 		}
