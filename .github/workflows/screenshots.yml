@@ -39,8 +39,9 @@ jobs:
           exit 1
       - name: Take the screenshots
         run: node bin/screenshots/shoot.cjs
+      # Also when one of them failed: the job stays red and names it.
       - name: Commit them
-        if: github.ref != 'refs/heads/main'
+        if: ${{ !cancelled() && github.ref != 'refs/heads/main' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

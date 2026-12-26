@@ -42,18 +42,28 @@ async function edit( page, id ) {
 
 /** Select the first block of a kind, show its settings and bring it into view. */
 async function select( page, name ) {
-	const id = await page.evaluate( ( wanted ) => {
-		const { select: get, dispatch } = wp.data;
-		const ids = get( 'core/block-editor' ).getClientIdsWithDescendants();
-		const id = ids.find( ( one ) => get( 'core/block-editor' ).getBlockName( one ) === wanted );
-		dispatch( 'core/block-editor' ).selectBlock( id );
-		dispatch( 'core/interface' )?.enableComplementaryArea( 'core', 'edit-post/block' );
-		dispatch( 'core/interface' )?.enableComplementaryArea( 'core/edit-post', 'edit-post/block' );
-		return id;
-	}, name );
-	// Pictures of blocks further down load when they come into view.
 	const canvas = page.frames().find( ( frame ) => frame.name() === 'editor-canvas' ) || page;
-	await canvas.waitForSelector( `#block-${ id }` );
+	const find = () => page.evaluate( ( wanted ) => {
+		const { getBlockName, getClientIdsWithDescendants } = wp.data.select( 'core/block-editor' );
+		return getClientIdsWithDescendants().find( ( one ) => getBlockName( one ) === wanted );
+	}, name );
+	// The grid makes its cards again while it opens, so an early id may be gone.
+	let id = '';
+	for ( let tries = 0; tries < 40; tries++ ) {
+		id = await find();
+		if ( id && ( await canvas.locator( `#block-${ id }` ).count() ) ) {
+			break;
+		}
+		await canvas.evaluate( () => document.querySelector( '[data-type^="rawnaq/"]' )?.scrollIntoView() );
+		await wait( page, 500 );
+	}
+	await page.evaluate( ( one ) => {
+		wp.data.dispatch( 'core/block-editor' ).selectBlock( one );
+		wp.data.dispatch( 'core/interface' )?.enableComplementaryArea( 'core', 'edit-post/block' );
+		wp.data.dispatch( 'core/interface' )?.enableComplementaryArea( 'core/edit-post', 'edit-post/block' );
+	}, id );
+	await wait( page, 1500 );
+	// Pictures of blocks further down load when they come into view.
 	await canvas.evaluate( ( one ) => {
 		const block = document.getElementById( `block-${ one }` );
 		block.style.scrollMarginTop = '64px';
