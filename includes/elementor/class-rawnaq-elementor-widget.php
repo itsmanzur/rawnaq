@@ -84,13 +84,32 @@ abstract class Rawnaq_Elementor_Widget extends \Elementor\Widget_Base {
 	public function get_settings_for_display( $setting_key = null ) {
 		$settings = parent::get_settings_for_display();
 		if ( is_array( $settings ) ) {
-			$settings = $this->with_global_colors( $settings );
+			$settings = $this->with_global_colors( $this->with_style_defaults( $settings ) );
 			if ( $setting_key ) {
 				return $settings[ $setting_key ] ?? null;
 			}
 			return $settings;
 		}
 		return $setting_key ? parent::get_settings_for_display( $setting_key ) : $settings;
+	}
+
+	/**
+	 * Outside the editor Elementor leaves out the defaults of controls that only
+	 * make CSS. Widgets that also use such a value in PHP would fall back to
+	 * another colour than the one in the panel.
+	 *
+	 * @param array $settings Settings of the widget.
+	 * @return array
+	 */
+	private function with_style_defaults( $settings ) {
+		$this->get_controls(); // Fills the stack.
+		$stack = \Elementor\Plugin::$instance->controls_manager->get_element_stack( $this );
+		foreach ( (array) ( $stack['style_controls'] ?? [] ) as $name => $control ) {
+			if ( ! array_key_exists( $name, $settings ) && isset( $control['default'] ) && empty( $control['condition'] ) && empty( $control['conditions'] ) ) {
+				$settings[ $name ] = $control['default'];
+			}
+		}
+		return $settings;
 	}
 
 	/**
