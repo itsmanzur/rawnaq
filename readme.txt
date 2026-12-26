@@ -1,4 +1,4 @@
-=== Architecture, Interior Design & Construction Widgets for Elementor, Gutenberg & Divi – Rawnaq ===
+=== Architecture, Interior Design & Construction Widgets for Elementor, Block Editor & Divi – Rawnaq ===
 Contributors: itsmanzur, readscope
 Tags: architecture, construction, interior design, elementor addons, gutenberg blocks
 Requires at least: 5.8
