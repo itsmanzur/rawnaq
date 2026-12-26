@@ -84,7 +84,7 @@ abstract class Rawnaq_Elementor_Widget extends \Elementor\Widget_Base {
 	public function get_settings_for_display( $setting_key = null ) {
 		$settings = parent::get_settings_for_display();
 		if ( is_array( $settings ) ) {
-			$settings = $this->with_global_colors( $settings, $this->get_controls() );
+			$settings = $this->with_global_colors( $settings );
 			if ( $setting_key ) {
 				return $settings[ $setting_key ] ?? null;
 			}
@@ -94,22 +94,27 @@ abstract class Rawnaq_Elementor_Widget extends \Elementor\Widget_Base {
 	}
 
 	/**
+	 * Works from the references themselves: outside the editor Elementor leaves
+	 * controls that only make CSS out of get_controls().
+	 *
 	 * @param array $settings Settings of the widget or of one item of a list.
-	 * @param array $controls Controls the settings belong to.
 	 * @return array
 	 */
-	private function with_global_colors( $settings, $controls ) {
+	private function with_global_colors( $settings ) {
 		$globals = isset( $settings['__globals__'] ) && is_array( $settings['__globals__'] ) ? $settings['__globals__'] : [];
-		foreach ( (array) $controls as $key => $control ) {
-			$name = is_string( $key ) ? $key : ( $control['name'] ?? '' );
-			$type = $control['type'] ?? '';
-			if ( 'color' === $type && ! empty( $globals[ $name ] ) && preg_match( '/colors\?id=([\w-]+)/', $globals[ $name ], $match ) ) {
+		foreach ( $globals as $name => $reference ) {
+			if ( is_string( $reference ) && preg_match( '/colors\?id=([\w-]+)/', $reference, $match ) ) {
 				$settings[ $name ] = 'var(--e-global-color-' . $match[1] . ')';
-			} elseif ( 'repeater' === $type && ! empty( $settings[ $name ] ) && is_array( $settings[ $name ] ) ) {
-				foreach ( $settings[ $name ] as $index => $item ) {
-					if ( is_array( $item ) && ! empty( $item['__globals__'] ) ) {
-						$settings[ $name ][ $index ] = $this->with_global_colors( $item, $control['fields'] ?? [] );
-					}
+			}
+		}
+		foreach ( $settings as $name => $value ) {
+			if ( '__globals__' === $name || ! is_array( $value ) ) {
+				continue;
+			}
+			// The items of a list have references of their own.
+			foreach ( $value as $index => $item ) {
+				if ( is_array( $item ) && ! empty( $item['__globals__'] ) ) {
+					$settings[ $name ][ $index ] = $this->with_global_colors( $item );
 				}
 			}
 		}
