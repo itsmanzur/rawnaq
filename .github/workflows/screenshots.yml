@@ -1,0 +1,53 @@
+name: WordPress.org screenshots
+
+# Takes the screenshots again after a change in bin/screenshots/ on a branch,
+# or when started by hand, and commits them to that branch.
+on:
+  push:
+    branches-ignore: [ main ]
+    paths: [ 'bin/screenshots/**' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          npm install --no-audit --no-fund --no-package-lock
+          npx playwright install --with-deps chromium
+      - name: Start WordPress
+        run: |
+          npx wp-playground-cli server --port=9400 --wp=7.2 --php=8.3 \
+            --mount=.:/wordpress/wp-content/plugins/rawnaq \
+            --mount=./tests/e2e/mu-plugin.php:/wordpress/wp-content/mu-plugins/rawnaq-test.php \
+            --mount=./bin/screenshots/seed.php:/wordpress/wp-content/mu-plugins/rawnaq-shots.php \
+            --blueprint=bin/screenshots/blueprint.json > wp.log 2>&1 &
+          for i in $(seq 1 90); do
+            curl -sf -o /dev/null http://127.0.0.1:9400/wp-login.php && exit 0
+            sleep 2
+          done
+          cat wp.log
+          exit 1
+      - name: Take the screenshots
+        run: node bin/screenshots/shoot.cjs
+      - name: Commit them
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets-wp-org/screenshots
+          git diff --cached --quiet && exit 0
+          git commit -m 'WordPress.org screenshots'
+          git push
+      - name: WordPress log
+        if: failure()
+        run: tail -50 wp.log

@@ -3,12 +3,11 @@ const path = require('path');
 const { execSync } = require('child_process');
 
 const rootDir = path.resolve(__dirname, '..');
-const screenshotsDir = path.join(rootDir, 'screenshots');
 const bannersDir = path.join(rootDir, 'banners');
 const iconsDir = path.join(rootDir, 'icons');
 const slidesDir = path.join(__dirname, 'slides');
 
-[screenshotsDir, bannersDir, iconsDir, slidesDir].forEach(dir => {
+[bannersDir, iconsDir, slidesDir].forEach(dir => {
     if (!fs.existsSync(dir)) {
         fs.mkdirSync(dir, { recursive: true });
     }
@@ -30,48 +29,7 @@ if (fs.existsSync(chromePath)) {
 
 console.log('Using browser:', browserPath);
 
-// Read main generator HTML
-const mainHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-const styleMatch = mainHtml.match(/<style>([\s\S]*?)<\/style>/)[1];
-
-// Extract individual canvases and generate clean single-page slides
-for (let i = 1; i <= 10; i++) {
-    const canvasRegex = new RegExp(`<div class="wp-screenshot-canvas" id="canvas-${i}">([\\s\\S]*?)<\\/div>\\s*<\\/div>\\s*<\\/div>`, 'm');
-    const match = mainHtml.match(canvasRegex);
-
-    if (match) {
-        const slideHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Screenshot ${i}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html, body { width: 1280px; height: 720px; overflow: hidden; background: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; }
-        ${styleMatch}
-        .wp-screenshot-canvas { box-shadow: none !important; margin: 0 !important; border-radius: 0 !important; width: 1280px !important; height: 720px !important; }
-    </style>
-</head>
-<body style="margin:0; padding:0; overflow:hidden;">
-    <div class="wp-screenshot-canvas" id="canvas-${i}">
-        ${match[1]}
-    </div>
-</body>
-</html>`;
-
-        const slideFile = path.join(slidesDir, `slide-${i}.html`);
-        fs.writeFileSync(slideFile, slideHtml, 'utf8');
-
-        const outFile = path.join(screenshotsDir, `screenshot-${i}.png`);
-        const fileUrl = `file:///${slideFile.replace(/\\/g, '/')}`;
-
-        console.log(`Generating screenshot-${i}.png...`);
-        execSync(`"${browserPath}" --headless --disable-gpu --hide-scrollbars --window-size=1280,720 --screenshot="${outFile}" "${fileUrl}"`, { stdio: 'ignore' });
-    }
-}
+// The screenshots are made by bin/screenshots/shoot.cjs.
 
 // Generate Banners
 const bannerHtmlPath = path.join(__dirname, 'banner.html');
