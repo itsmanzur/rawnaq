@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-26T03:57:42+00:00\n"
-"Project-Id-Version: Rawnaq – Elementor Widgets, Gutenberg Blocks & Divi Modules 1.10.0\n"
+"Project-Id-Version: Architecture, Interior Design & Construction Widgets for Elementor, Gutenberg & Divi – Rawnaq 1.10.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rawnaq\n"
 "X-Domain: rawnaq\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: rawnaq.php:3
-msgid "Rawnaq – Elementor Widgets, Gutenberg Blocks & Divi Modules"
+msgid "Architecture, Interior Design & Construction Widgets for Elementor, Gutenberg & Divi – Rawnaq"
 msgstr ""
 
 #. Plugin URI of the plugin
