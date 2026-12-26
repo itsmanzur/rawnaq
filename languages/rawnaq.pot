@@ -9079,7 +9079,7 @@ msgid "Six people, one long table and a wall for pinning things up. This is wher
 msgstr ""
 
 #: templates/pages/architecture-about.php:34
-msgid "Four people around a long table with drawings and a clay model"
+msgid "Studio with long desks and a wall of windows"
 msgstr ""
 
 #: templates/pages/architecture-about.php:39
@@ -9321,7 +9321,7 @@ msgstr ""
 
 #: templates/pages/architecture-contact.php:167
 #: templates/sections/quote.php:17
-msgid "Courtyard with arches, a round pool and one large tree"
+msgid "Courtyard with arches, planted beds and one tree"
 msgstr ""
 
 #: templates/pages/architecture-contact.php:177
@@ -9346,7 +9346,7 @@ msgstr ""
 
 #: templates/pages/architecture-process.php:34
 #: templates/pages/architecture-services.php:173
-msgid "Concrete frame with a crane and three people on site"
+msgid "Concrete frame with two cranes and stacks of material on site"
 msgstr ""
 
 #: templates/pages/architecture-process.php:41
@@ -9451,7 +9451,7 @@ msgstr ""
 
 #: templates/pages/architecture-project.php:35
 #: templates/sections/project-feature.php:15
-msgid "Library at dusk with light behind timber fins"
+msgid "Curved library behind tall timber fins, with a stone arch at the door"
 msgstr ""
 
 #: templates/pages/architecture-project.php:52
@@ -9511,8 +9511,9 @@ msgstr ""
 msgid "Inside and out"
 msgstr ""
 
+#: templates/pages/architecture-projects.php:39
 #: templates/pages/architecture-project.php:149
-msgid "Readers at long tables, with striped light on the floor"
+msgid "Brick stair in the library, with low sun on the timber steps"
 msgstr ""
 
 #: templates/pages/architecture-project.php:153
@@ -9652,12 +9653,12 @@ msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "A long, low house that follows the slope instead of cutting it."
+msgid "A white house at the top of the ridge, with few windows and thick walls."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "The living rooms sit in one glazed bar along the contour. Bedrooms are in the brick box above, turned away from the road."
+msgid "Each window frames one thing: the valley, the old oak, the road home. The terrace catches the evening sun."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
@@ -9677,7 +9678,7 @@ msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "Six classrooms around a yard with one large tree."
+msgid "Six classrooms around a yard with one tree in the middle."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
@@ -9709,7 +9710,7 @@ msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "Clay Tower"
+msgid "Garden Tower"
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
@@ -9729,12 +9730,12 @@ msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "Every balcony has an arched opening in the same clay brick, laid by one crew."
+msgid "The balconies face the trees. By the third year, the lower four floors were in their shade."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "Water Pavilion"
+msgid "Drum Hall"
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
@@ -9749,22 +9750,18 @@ msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "A colonnade, a pool and a door that frames the sunset."
+msgid "Two round halls for music, wrapped in curved metal panels."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:32
 #: templates/sections/projects-grid.php:32
-msgid "The pool cools the hall behind it. In winter it drains and becomes a stage."
+msgid "The walls lean outwards, so the sound stays warm and the entrance stays dry."
 msgstr ""
 
 #: templates/pages/architecture-projects.php:35
 #: templates/sections/project-feature.php:13
 #: templates/sections/project-feature.php:21
 msgid "Featured project"
-msgstr ""
-
-#: templates/pages/architecture-projects.php:39
-msgid "Reading room with a wall of books and striped light through timber fins"
 msgstr ""
 
 #: templates/pages/architecture-projects.php:45
@@ -10072,7 +10069,7 @@ msgstr ""
 
 #: templates/sections/cta-band.php:13
 #: templates/sections/cta-band.php:14
-msgid "Colonnade mirrored in a still pool"
+msgid "Round hall clad in curved metal panels, seen from below"
 msgstr ""
 
 #: templates/sections/cta-band.php:13
@@ -10141,7 +10138,7 @@ msgstr ""
 
 #: templates/sections/hero-horizon.php:13
 #: templates/sections/hero-horizon.php:14
-msgid "Long low house on a hillside at dusk, its windows lit"
+msgid "White house with small deep windows under a dark blue sky"
 msgstr ""
 
 #: templates/sections/hero-horizon.php:21
@@ -10173,7 +10170,7 @@ msgid "Start a project"
 msgstr ""
 
 #: templates/sections/hero-split.php:41
-msgid "Stone staircase in warm side light under an arched window"
+msgid "Concrete staircase winding around an open well"
 msgstr ""
 
 #: templates/sections/numbers.php:17
@@ -14316,12 +14313,9 @@ msgctxt "block keyword"
 msgid "service"
 msgstr ""
 
-#: templates/pages/architecture-services.php:109
-msgid "Room with arched windows, a chair and a low table"
-msgstr ""
-
 #: templates/sections/team.php:17
-msgid "Studio room with arched windows and a chair"
+#: templates/pages/architecture-services.php:109
+msgid "Room with arched windows, armchairs and low tables"
 msgstr ""
 
 #: blocks/scroll-story/block.json

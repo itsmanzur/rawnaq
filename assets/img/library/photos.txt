@@ -1,0 +1,19 @@
+Photos in this folder
+=====================
+
+These pictures are cropped and toned versions of photos from the WordPress Photo
+Directory (https://wordpress.org/photos/). Their photographers released them under
+CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/): free to use, change
+and share, with no credit needed. All other pictures here are our own drawings.
+
+court.webp     https://wordpress.org/photos/photo/88166f6dc5/
+fins.webp      https://wordpress.org/photos/photo/3446ad49f7/
+frame.webp     https://wordpress.org/photos/photo/96165796d5/
+hill.webp      https://wordpress.org/photos/photo/1967a9df80/
+interior.webp  https://wordpress.org/photos/photo/266ad25674/
+library.webp   https://wordpress.org/photos/photo/3446ad49f7/
+pavilion.webp  https://wordpress.org/photos/photo/5326b16f4b/
+reading.webp   https://wordpress.org/photos/photo/3856370fac/
+stair.webp     https://wordpress.org/photos/photo/69469d277e/
+studio.webp    https://wordpress.org/photos/photo/8826a22dd7/
+tower.webp     https://wordpress.org/photos/photo/7936b104b1/

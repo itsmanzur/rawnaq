@@ -147,7 +147,9 @@ Rawnaq does not phone home. Any personal data stays in your WordPress site or go
 
 == Credits ==
 
-Rawnaq is developed and maintained by itsmanzur. All code, design, and assets in this plugin are original work created specifically for Rawnaq.
+Rawnaq is developed and maintained by itsmanzur. Code and design are original work created specifically for Rawnaq.
+
+The photos in the template library come from the [WordPress Photo Directory](https://wordpress.org/photos/) and are released under CC0. The full list is in assets/img/library/photos.txt. The other pictures are our own drawings.
 
 Source code: https://github.com/itsmanzur/rawnaq
 
