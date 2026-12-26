@@ -1378,6 +1378,8 @@
 				optLabel.classList.add('is-selected');
 				radio.checked = true;
 				applyConditionals(form);
+				// The radio is checked here already, so the browser sends no change event.
+				updatePriceEstimator(form);
 				var field = optLabel.closest('.rawnaq-sf-field');
 				if (field) {
 					validateField(field);

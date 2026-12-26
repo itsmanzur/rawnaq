@@ -139,6 +139,7 @@
 .rawnaq-mc-row-value {
 	font-size: 1.05em;
 	text-align: right;
+	white-space: nowrap;
 }
 .rawnaq-mc-row.is-primary {
 	display: block;

@@ -134,6 +134,29 @@ test( 'the form asks Cloudflare Turnstile before it sends', async ( { page } ) =
 	expect( ( await send() ).success ).toBe( true );
 } );
 
+test( 'a click on a priced choice shows the estimate, and the project window keeps the accent', async ( { page } ) => {
+	await openEditor( page );
+	const link = await page.evaluate( async () => {
+		const { createBlock, serialize } = wp.blocks;
+		const form = createBlock( 'rawnaq/smart-form', {
+			estimator: true,
+			fieldsJson: JSON.stringify( [ { id: 'type', type: 'cards', label: 'Type', options: 'House ($100)\nFlat ($40)', step: 1, width: '100' } ] ),
+		} );
+		const grid = createBlock( 'rawnaq/case-study-grid', { accent: '#7b5f4c', projectsJson: JSON.stringify( [ { title: 'Ridge House', sector: 'Homes', detail: 'Story' } ] ) } );
+		const post = await wp.apiFetch( { path: '/wp/v2/pages', method: 'POST', data: { title: 'Estimate', status: 'publish', content: serialize( [ form, grid ] ) } } );
+		return post.link;
+	} );
+	await page.goto( link );
+	await page.locator( '.rawnaq-smart-form-el.sf-bound' ).waitFor();
+	await page.getByText( 'House ($100)' ).click();
+	await expect( page.locator( '.rawnaq-sf-estimator-total' ) ).toHaveText( '$100' );
+
+	await page.locator( '.rawnaq-cs-card' ).first().click();
+	const modal = page.locator( 'body > .rawnaq-cs-modal' );
+	await expect( modal ).toBeVisible();
+	expect( await modal.evaluate( ( node ) => getComputedStyle( node ).getPropertyValue( '--cs-accent' ).trim() ) ).toBe( '#7b5f4c' );
+} );
+
 test( 'the dashboard saves the look, project pages and spam check', async ( { page } ) => {
 	await openEditor( page );
 	await page.goto( '/wp-admin/admin.php?page=rawnaq' );
