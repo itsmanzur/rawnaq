@@ -347,6 +347,8 @@ async function seed( context ) {
 	fs.mkdirSync( OUT, { recursive: true } );
 	const browser = await chromium.launch();
 	const context = await browser.newContext( { baseURL: BASE, viewport: SIZE, deviceScaleFactor: 2 } );
+	// The first pages of a new site are slow.
+	context.setDefaultTimeout( 90000 );
 	const data = await seed( context );
 	const jobs = SCENES.map( ( scene, i ) => ( { ...scene, number: i + 1 } ) ).filter( ( { number } ) => ! only.length || only.includes( number ) );
 
