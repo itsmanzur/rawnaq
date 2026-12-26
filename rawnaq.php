@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:  Architecture, Interior Design & Construction Widgets for Elementor, Block Editor & Divi – Rawnaq
+ * Plugin Name:  Portfolio, Before After Slider & Timeline for Architecture, Interior Design & Construction – Rawnaq
  * Plugin URI:   https://github.com/itsmanzur/rawnaq
  * Description:  Widgets and blocks for architects, interior designers and builders: smart quote form, project timeline, diagrams, case-study grid. Elementor, Gutenberg, Divi. No jQuery.
  * Version:      1.10.0

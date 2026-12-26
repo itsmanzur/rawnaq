@@ -1,6 +1,6 @@
-=== Architecture, Interior Design & Construction Widgets for Elementor, Block Editor & Divi – Rawnaq ===
+=== Portfolio, Before After Slider & Timeline for Architecture, Interior Design & Construction – Rawnaq ===
 Contributors: itsmanzur, readscope
-Tags: architecture, construction, interior design, elementor addons, gutenberg blocks
+Tags: portfolio, before after slider, architecture, interior design, construction
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,7 +8,7 @@ Stable tag: 1.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Project portfolio, before/after slider, multi-step quote form, timeline and page templates for architects, interior designers and builders.
+Website kit for architects and contractors: project pages, quote form, material calculator, architecture template. For Elementor, Gutenberg and Divi.
 
 == Description ==
 

@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-26T03:57:42+00:00\n"
-"Project-Id-Version: Architecture, Interior Design & Construction Widgets for Elementor, Block Editor & Divi – Rawnaq 1.10.0\n"
+"Project-Id-Version: Portfolio, Before After Slider & Timeline for Architecture, Interior Design & Construction – Rawnaq 1.10.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rawnaq\n"
 "X-Domain: rawnaq\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: rawnaq.php:3
-msgid "Architecture, Interior Design & Construction Widgets for Elementor, Block Editor & Divi – Rawnaq"
+msgid "Portfolio, Before After Slider & Timeline for Architecture, Interior Design & Construction – Rawnaq"
 msgstr ""
 
 #. Plugin URI of the plugin
