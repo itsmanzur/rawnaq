@@ -333,14 +333,14 @@
 .rawnaq-spt-list a:hover,
 .rawnaq-spt-list a:focus-visible {
     color: var(--spt-ink);
-    background: #f5f3ff;
+    background: color-mix(in srgb, var(--spt-accent-deep) 7%, transparent);
     outline: none;
 }
 
 .rawnaq-spt-list a.is-active {
     color: var(--spt-accent-deep);
     border-left-color: transparent; /* Handled by sliding indicator */
-    background: #f5f3ff;
+    background: color-mix(in srgb, var(--spt-accent-deep) 7%, transparent);
     font-weight: 700;
 }
 

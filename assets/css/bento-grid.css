@@ -1134,3 +1134,12 @@
     outline-offset: -2px;
     z-index: 2;
 }
+
+/* Block style "Quiet": no ring around the featured cell and no shadows. */
+.is-style-quiet.rawnaq-bento-grid,
+.is-style-quiet .rawnaq-bento-grid {
+    --bento-ring: transparent;
+}
+.is-style-quiet .rawnaq-bento-cell {
+    box-shadow: none;
+}

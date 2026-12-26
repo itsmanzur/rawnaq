@@ -523,3 +523,10 @@
         top: auto;
     }
 }
+
+/* Block style "Quiet": ink, paper and the block's own accent; no second colour. */
+.is-style-quiet {
+    --story-ink: #1f2221;
+    --story-muted: #66696c;
+    --story-panel: #e9e6e0;
+}

@@ -28,8 +28,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"style":{"color":{"background":"#ffffff","text":"#1c2624"}}} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#projects" style="color:#1c2624;background-color:#ffffff"><?php esc_html_e( 'See our projects', 'rawnaq' ); ?></a></div>
+<div class="wp-block-buttons"><!-- wp:button {"style":{"color":{"background":"#ffffff","text":"#1f2221"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#projects" style="color:#1f2221;background-color:#ffffff"><?php esc_html_e( 'See our projects', 'rawnaq' ); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->

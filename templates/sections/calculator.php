@@ -37,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"60%","style":{"spacing":{"blockGap":"1.25rem"}}} -->
-<div class="wp-block-column" style="flex-basis:60%"><!-- wp:rawnaq/material-calc {"title":"<?php echo rawnaq_library_json( __( 'Material calculator', 'rawnaq' ), 1 ); ?>","intro":"<?php echo rawnaq_library_json( __( 'Concrete, bricks, tiles, paint and steel.', 'rawnaq' ), 1 ); ?>","accent":"#e0a37f"} /--></div>
+<div class="wp-block-column" style="flex-basis:60%"><!-- wp:rawnaq/material-calc {"title":"<?php echo rawnaq_library_json( __( 'Material calculator', 'rawnaq' ), 1 ); ?>","intro":"<?php echo rawnaq_library_json( __( 'Concrete, bricks, tiles, paint and steel.', 'rawnaq' ), 1 ); ?>","accent":"#d9cfc4"} /--></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>
 <!-- /wp:group -->
