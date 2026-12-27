@@ -432,6 +432,17 @@
             }
         }
 
+        // At the end of the page the window is outside its grid: take the grid's accent along.
+        if (modal.parentNode && modal.parentNode !== document.body) {
+            var gridStyle = window.getComputedStyle(modal.parentNode);
+            ['--cs-accent', '--cs-accent-deep'].forEach(function (name) {
+                var value = gridStyle.getPropertyValue(name).trim();
+                if (value) {
+                    modal.style.setProperty(name, value);
+                }
+            });
+        }
+
         // Move modal to document.body with a comment placeholder
         if (!modal._csPlaceholder && modal.parentNode && modal.parentNode !== document.body) {
             var placeholder = document.createComment('rawnaq-cs-modal-placeholder');

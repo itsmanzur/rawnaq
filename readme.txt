@@ -206,16 +206,32 @@ Source code: https://github.com/itsmanzur/rawnaq
 
 == Screenshots ==
 
-1. 3D Tilt Card – Parallax depth, radial glare reflection, and 3D flip card interaction.
-2. Bento Grid – Apple-style content and metric masonry grid with responsive spans.
-3. Smart Form – Multi-step lead form with live cost estimator, file uploads, and signature pad.
-4. Scroll Sync Timeline – Scroll-driven timeline with active step tracking and milestones.
-5. Floating Dock – macOS-style floating dock menu with WhatsApp quick-contact mode and QR code.
-6. Hub Diagram – Central hub with connected satellite nodes and one-click PNG/SVG export.
-7. Flow Chart – Step-by-step workflow diagrams, decision trees, and organizational charts.
-8. Scroll Story – Scrollytelling presentations with sticky media and narrative chapters.
-9. Scroll Progress & TOC – Reading progress indicator and auto-generated sticky table of contents.
-10. Case-Study Grid – Portfolio showcase grid with category filters and interactive modal lightbox.
+1. Architecture website from the template library: seven pages with a menu, header and footer, added with one click.
+2. Project portfolio (Case-Study Grid): visitors filter the projects by sector, year or service.
+3. Before/After Slider: two pictures in one frame, here a drawing and the finished building, with a handle to drag.
+4. Quote request form (Smart Form): short steps with choice cards, a slider and a live price estimate.
+5. Template library in the block editor: 16 sections, 7 pages and a full architecture website.
+6. Project timeline (Scroll Sync Timeline): the line fills as the visitor scrolls.
+7. Building material calculator: concrete, bricks, tiles, paint and steel, in metric or feet and inches.
+8. WordPress block editor (Gutenberg): click a project card and type; pictures and facts are in the toolbar and sidebar.
+9. Elementor: the Before/After Slider and its settings in the Elementor editor.
+10. Project page: every case study can have its own page with facts, text, a gallery and the next project.
+11. Project popup: a click on a project opens its pictures and story without leaving the page.
+12. Scroll Story: the picture stays in view while the visitor reads the chapters.
+13. File upload and signature in Smart Form: clients send drawings and photos with their request.
+14. Bento Grid: pictures, numbers and short texts in cells of different sizes.
+15. Flow Chart: teams, process steps and decisions, with PNG and SVG export.
+16. Hub Diagram: one project and everyone who works on it, with PNG and SVG export.
+17. 3D Tilt Card: service cards that lean towards the pointer.
+18. Floating Dock: home, projects, map, call and email buttons that stay on the screen.
+19. Floating Dock with WhatsApp: visitors choose whom to write to, or call and email.
+20. Reading progress and table of contents, made from the headings of the page.
+21. Template preview in desktop, tablet and phone width before you insert it.
+22. Smart Form in the block editor: edit fields, steps and texts right on the form.
+23. Case study fields: size, budget, year, client, services and gallery of a project.
+24. Form submissions in the dashboard, with filters and CSV export.
+25. Elements Manager: switch off the widgets you do not need.
+26. Portfolio, home page and calculator on phones.
 
 == Changelog ==
 
@@ -229,6 +245,10 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Improved: The dashboard has a new, calm look that matches the templates, in light and dark, with fewer filters and a clear list of what is on. It fits phones.
 * Fixed: Pages of projects were "not found" until the permalink settings were saved.
 * Fixed: A Smart Form with the spam check on but without keys refused every message.
+* Fixed: In Smart Form, a click on a choice card with a price showed the estimate only after the next change.
+* Fixed: The project window of Case-Study Grid takes the accent colour of its grid.
+* Fixed: Project pages in block themes show the name of the author after "by" again.
+* Fixed: Long numbers in the Material Quantity Calculator no longer break over two lines.
 * Improved: The active line of the table of contents takes the accent colour of the block, and the PNG and SVG buttons of the diagrams have neutral colours.
 * Fixed: Full-width columns in a coloured section made the page wider than the screen in the Twenty Twenty-One theme.
 * Changed: The sample picture of Bento Grid comes with the plugin. It was loaded from images.unsplash.com before.
