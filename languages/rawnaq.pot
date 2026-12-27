@@ -61,10 +61,6 @@ msgstr ""
 msgid "Inactive"
 msgstr ""
 
-#: includes/class-rawnaq-admin-dashboard.php:132
-msgid "Performance addons for WordPress builders"
-msgstr ""
-
 #: includes/class-rawnaq-admin-dashboard.php:146
 #: includes/class-rawnaq-admin-dashboard.php:370
 msgid "Elements Manager"
@@ -90,14 +86,6 @@ msgstr ""
 msgid "Open Support Ticket"
 msgstr ""
 
-#: includes/class-rawnaq-admin-dashboard.php:169
-msgid "Welcome to Rawnaq!"
-msgstr ""
-
-#: includes/class-rawnaq-admin-dashboard.php:170
-msgid "An elite, speed-first modular library. Enable only the elements you need and keep your site running at lightning speeds."
-msgstr ""
-
 #: includes/class-rawnaq-admin-dashboard.php:175
 msgid "Quick Start"
 msgstr ""
@@ -108,14 +96,6 @@ msgstr ""
 
 #: includes/class-rawnaq-admin-dashboard.php:177
 msgid "Manage Elements"
-msgstr ""
-
-#: includes/class-rawnaq-admin-dashboard.php:180
-msgid "Speed First Principle"
-msgstr ""
-
-#: includes/class-rawnaq-admin-dashboard.php:181
-msgid "We do not load external libraries, frameworks, or jQuery on the frontend for our elements. Everything is written in clean vanilla code, loading dynamically only where used."
 msgstr ""
 
 #: includes/class-rawnaq-admin-dashboard.php:232
@@ -225,10 +205,6 @@ msgstr ""
 msgid "Smart Form"
 msgstr ""
 
-#: includes/class-rawnaq-admin-dashboard.php:299
-msgid "Lead form with email + WhatsApp redirect (Phase 1), honeypot spam guard, admin logs."
-msgstr ""
-
 #: includes/class-rawnaq-admin-dashboard.php:304
 msgid "Portfolio"
 msgstr ""
@@ -259,10 +235,6 @@ msgstr ""
 
 #: includes/class-rawnaq-admin-dashboard.php:364
 msgid "Performance & Modular Engine"
-msgstr ""
-
-#: includes/class-rawnaq-admin-dashboard.php:371
-msgid "Toggle elements on or off. Disabled modules never enqueue frontend assets to guarantee ultimate site performance."
 msgstr ""
 
 #: includes/class-rawnaq-admin-dashboard.php:377
@@ -333,27 +305,12 @@ msgstr ""
 msgid "Enable %s"
 msgstr ""
 
-#: includes/class-rawnaq-admin-dashboard.php:493
-#: includes/class-rawnaq-admin-dashboard.php:515
-msgid "PRO LOCKED"
-msgstr ""
-
-#: includes/class-rawnaq-admin-dashboard.php:497
-#: includes/class-rawnaq-admin-dashboard.php:519
-msgid "PRO EXTENSION"
-msgstr ""
-
 #: includes/class-rawnaq-admin-dashboard.php:498
 msgid "Get Quote Lead Engine"
 msgstr ""
 
 #: includes/class-rawnaq-admin-dashboard.php:499
 msgid "Multi-step interactive cost estimator, room breakdown, quality tiers, magic link portal, digital signatures, and PDF contracts."
-msgstr ""
-
-#: includes/class-rawnaq-admin-dashboard.php:502
-#: includes/class-rawnaq-admin-dashboard.php:524
-msgid "Unlock with Rawnaq Pro →"
 msgstr ""
 
 #: includes/class-rawnaq-admin-dashboard.php:520
@@ -1203,10 +1160,6 @@ msgstr ""
 
 #: includes/class-rawnaq-admin-dashboard.php:1933
 msgid "System Information"
-msgstr ""
-
-#: includes/class-rawnaq-admin-dashboard.php:1934
-msgid "Review your site's parameters and configuration settings below."
 msgstr ""
 
 #: includes/class-rawnaq-admin-dashboard.php:1939
@@ -14623,4 +14576,44 @@ msgstr ""
 #: blocks/before-after/block.json
 msgctxt "block keyword"
 msgid "restoration"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php
+msgid "Blocks and widgets for people who build"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php
+msgid "Built to stay light"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php
+msgid "Contact form with steps, files and spam check. Answers go to email, WhatsApp and your dashboard."
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php
+msgid "Every element is plain code of our own, without outside libraries."
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php
+msgid "Everything in one place"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php
+msgid "Keep the elements you use and switch off the rest. What is off adds nothing to your pages."
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php
+msgid "Pro"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php
+msgid "See Rawnaq Pro"
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php
+msgid "Switch elements on or off. An element that is off loads no files on your site."
+msgstr ""
+
+#: includes/class-rawnaq-admin-dashboard.php
+msgid "The versions your site runs on. Copy the report when you ask for help."
 msgstr ""

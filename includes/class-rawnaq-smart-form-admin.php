@@ -112,15 +112,15 @@ class Rawnaq_Smart_Form_Admin {
 			foreach ( $map as $channel => $name ) {
 				$st = $delivery[ $channel ] ?? 'off';
 				if ( 'ok' === $st ) {
-					$items[] = '<span style="color:#15803d;font-weight:600;">' . esc_html( $name ) . ': ✓</span>';
+					$items[] = '<span style="color:#3f6b4f;font-weight:600;">' . esc_html( $name ) . ': ✓</span>';
 				} elseif ( 'fail' === $st ) {
-					$items[] = '<span style="color:#b91c1c;font-weight:600;">' . esc_html( $name ) . ': ✗</span>';
+					$items[] = '<span style="color:#9a3b24;font-weight:600;">' . esc_html( $name ) . ': ✗</span>';
 				} elseif ( 0 === strpos( (string) $st, 'skipped' ) ) {
 					$items[] = '<span style="color:#646970;font-weight:600;" title="' . esc_attr( $st ) . '">' . esc_html( $name ) . ': ⊘</span>';
 				}
 			}
 			if ( ( $delivery['whatsapp'] ?? '' ) === 'link' ) {
-				$items[] = '<span style="color:#15803d;font-weight:600;">' . esc_html__( 'WhatsApp', 'rawnaq' ) . ': ✓</span>';
+				$items[] = '<span style="color:#3f6b4f;font-weight:600;">' . esc_html__( 'WhatsApp', 'rawnaq' ) . ': ✓</span>';
 			}
 			if ( empty( $items ) ) {
 				echo '<span style="color:#646970;">' . esc_html__( 'Off', 'rawnaq' ) . '</span>';
@@ -128,7 +128,7 @@ class Rawnaq_Smart_Form_Admin {
 				echo implode( ' &bull; ', $items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				if ( ! empty( $delivery['errors'] ) && is_array( $delivery['errors'] ) ) {
 					$err_summary = implode( ' | ', array_map( 'sanitize_text_field', $delivery['errors'] ) );
-					echo '<div style="font-size:11px;color:#b91c1c;margin-top:3px;" title="' . esc_attr( $err_summary ) . '">' . esc_html( wp_html_excerpt( $err_summary, 60, '…' ) ) . '</div>';
+					echo '<div style="font-size:11px;color:#9a3b24;margin-top:3px;" title="' . esc_attr( $err_summary ) . '">' . esc_html( wp_html_excerpt( $err_summary, 60, '…' ) ) . '</div>';
 				}
 			}
 			return;
@@ -137,7 +137,7 @@ class Rawnaq_Smart_Form_Admin {
 		if ( 'sf_unread' === $col ) {
 			$unread = get_post_meta( $post_id, '_rawnaq_sf_unread', true );
 			if ( '1' === (string) $unread ) {
-				echo '<span style="background:#fbbf24;color:#92400e;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">' . esc_html__( 'Unread', 'rawnaq' ) . '</span>';
+				echo '<span style="background:#f4efea;color:#7b5f4c;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;">' . esc_html__( 'Unread', 'rawnaq' ) . '</span>';
 			} else {
 				echo '<span style="color:#646970;">' . esc_html__( 'Read', 'rawnaq' ) . '</span>';
 			}
@@ -373,18 +373,18 @@ class Rawnaq_Smart_Form_Admin {
 
 		// Top Header Toolbar: Read/Unread Status & Action + Form Meta
 		?>
-		<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:20px;">
+		<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 16px;background:#faf9f7;border:1px solid #e2e1dd;border-radius:8px;margin-bottom:20px;">
 			<div style="display:flex;align-items:center;gap:10px;">
-				<span style="font-weight:600;color:#334155;"><?php esc_html_e( 'Status:', 'rawnaq' ); ?></span>
+				<span style="font-weight:600;color:#4b4e50;"><?php esc_html_e( 'Status:', 'rawnaq' ); ?></span>
 				<?php if ( $unread ) : ?>
-					<span style="background:#fef3c7;color:#92400e;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;"><?php esc_html_e( 'Unread', 'rawnaq' ); ?></span>
+					<span style="background:#f4efea;color:#7b5f4c;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;"><?php esc_html_e( 'Unread', 'rawnaq' ); ?></span>
 					<a href="<?php echo esc_url( $toggle_url ); ?>" class="button button-small button-secondary"><?php esc_html_e( 'Mark as read', 'rawnaq' ); ?></a>
 				<?php else : ?>
-					<span style="background:#e2e8f0;color:#475569;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;"><?php esc_html_e( 'Read', 'rawnaq' ); ?></span>
+					<span style="background:#e2e1dd;color:#4b4e50;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;"><?php esc_html_e( 'Read', 'rawnaq' ); ?></span>
 					<a href="<?php echo esc_url( $toggle_url ); ?>" class="button button-small button-secondary"><?php esc_html_e( 'Mark as unread', 'rawnaq' ); ?></a>
 				<?php endif; ?>
 			</div>
-			<div style="font-size:12px;color:#64748b;">
+			<div style="font-size:12px;color:#6a6d6f;">
 				<strong><?php esc_html_e( 'Form:', 'rawnaq' ); ?></strong>
 				<span><?php echo esc_html( $form_label ?: ( $form_id ?: '—' ) ); ?></span>
 				<?php if ( $form_id && $form_label !== $form_id ) : ?>
@@ -398,16 +398,16 @@ class Rawnaq_Smart_Form_Admin {
 
 		<!-- SECTION 1: FIELDS -->
 		<div class="rawnaq-sf-section" style="margin-bottom:24px;">
-			<h3 style="margin:0 0 10px 0;font-size:15px;color:#1e293b;display:flex;align-items:center;gap:8px;">
-				<span class="dashicons dashicons-editor-ul" style="color:#0f766e;"></span>
+			<h3 style="margin:0 0 10px 0;font-size:15px;color:#17191b;display:flex;align-items:center;gap:8px;">
+				<span class="dashicons dashicons-editor-ul" style="color:#3f6b4f;"></span>
 				<?php esc_html_e( '1. Submitted Fields', 'rawnaq' ); ?>
 			</h3>
 			<?php if ( ! empty( $standard_fields ) ) : ?>
-				<table class="widefat striped" style="border:1px solid #e2e8f0;box-shadow:none;">
+				<table class="widefat striped" style="border:1px solid #e2e1dd;">
 					<thead>
 						<tr>
-							<th style="width:220px;background:#f8fafc;color:#475569;"><?php esc_html_e( 'Field', 'rawnaq' ); ?></th>
-							<th style="background:#f8fafc;color:#475569;"><?php esc_html_e( 'Value', 'rawnaq' ); ?></th>
+							<th style="width:220px;background:#faf9f7;color:#4b4e50;"><?php esc_html_e( 'Field', 'rawnaq' ); ?></th>
+							<th style="background:#faf9f7;color:#4b4e50;"><?php esc_html_e( 'Value', 'rawnaq' ); ?></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -416,7 +416,7 @@ class Rawnaq_Smart_Form_Admin {
 							$label = ucwords( str_replace( [ '_', '-' ], ' ', esc_html( $k ) ) );
 						?>
 							<tr>
-								<th style="color:#334155;font-weight:600;"><?php echo esc_html( $label ); ?></th>
+								<th style="color:#4b4e50;font-weight:600;"><?php echo esc_html( $label ); ?></th>
 								<td>
 									<?php if ( filter_var( $v_str, FILTER_VALIDATE_URL ) ) : ?>
 										<a href="<?php echo esc_url( $v_str ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $v_str ); ?></a>
@@ -429,14 +429,14 @@ class Rawnaq_Smart_Form_Admin {
 					</tbody>
 				</table>
 			<?php else : ?>
-				<p style="color:#64748b;"><?php esc_html_e( 'No standard text fields recorded.', 'rawnaq' ); ?></p>
+				<p style="color:#6a6d6f;"><?php esc_html_e( 'No standard text fields recorded.', 'rawnaq' ); ?></p>
 			<?php endif; ?>
 		</div>
 
 		<!-- SECTION 2: FILES & SIGNATURES -->
 		<div class="rawnaq-sf-section" style="margin-bottom:24px;">
-			<h3 style="margin:0 0 10px 0;font-size:15px;color:#1e293b;display:flex;align-items:center;gap:8px;">
-				<span class="dashicons dashicons-paperclip" style="color:#0f766e;"></span>
+			<h3 style="margin:0 0 10px 0;font-size:15px;color:#17191b;display:flex;align-items:center;gap:8px;">
+				<span class="dashicons dashicons-paperclip" style="color:#3f6b4f;"></span>
 				<?php esc_html_e( '2. Files & Signatures', 'rawnaq' ); ?>
 			</h3>
 			<?php
@@ -444,11 +444,11 @@ class Rawnaq_Smart_Form_Admin {
 			if ( ! empty( $files_meta ) ) :
 				$has_files = true;
 			?>
-				<table class="widefat striped" style="border:1px solid #e2e8f0;box-shadow:none;">
+				<table class="widefat striped" style="border:1px solid #e2e1dd;">
 					<thead>
 						<tr>
-							<th style="width:220px;background:#f8fafc;color:#475569;"><?php esc_html_e( 'Attachment', 'rawnaq' ); ?></th>
-							<th style="background:#f8fafc;color:#475569;"><?php esc_html_e( 'Details & Download', 'rawnaq' ); ?></th>
+							<th style="width:220px;background:#faf9f7;color:#4b4e50;"><?php esc_html_e( 'Attachment', 'rawnaq' ); ?></th>
+							<th style="background:#faf9f7;color:#4b4e50;"><?php esc_html_e( 'Details & Download', 'rawnaq' ); ?></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -461,11 +461,11 @@ class Rawnaq_Smart_Form_Admin {
 							$size_str    = ! empty( $file_info['size'] ) ? size_format( (int) $file_info['size'] ) : '';
 						?>
 							<tr>
-								<th style="color:#334155;font-weight:600;"><?php echo esc_html( ucwords( str_replace( [ '_', '-' ], ' ', $fk ) ) ); ?></th>
+								<th style="color:#4b4e50;font-weight:600;"><?php echo esc_html( ucwords( str_replace( [ '_', '-' ], ' ', $fk ) ) ); ?></th>
 								<td>
 									<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
 										<?php if ( $is_image ) : ?>
-											<img src="<?php echo esc_url( add_query_arg( 'inline', '1', $dl_url ) ); ?>" style="max-height:80px;max-width:240px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;background:#fff;" alt="<?php echo esc_attr( $orig_name ); ?>" />
+											<img src="<?php echo esc_url( add_query_arg( 'inline', '1', $dl_url ) ); ?>" style="max-height:80px;max-width:240px;border:1px solid #c9c8c3;border-radius:6px;padding:4px;background:#fff;" alt="<?php echo esc_attr( $orig_name ); ?>" />
 										<?php endif; ?>
 										<div>
 											<a class="button button-secondary button-small" href="<?php echo esc_url( $dl_url ); ?>">
@@ -473,7 +473,7 @@ class Rawnaq_Smart_Form_Admin {
 												<?php esc_html_e( 'Download', 'rawnaq' ); ?> (<?php echo esc_html( $orig_name ); ?>)
 											</a>
 											<?php if ( $size_str ) : ?>
-												<span style="font-size:12px;color:#64748b;margin-left:6px;"><?php echo esc_html( $size_str ); ?></span>
+												<span style="font-size:12px;color:#6a6d6f;margin-left:6px;"><?php echo esc_html( $size_str ); ?></span>
 											<?php endif; ?>
 										</div>
 									</div>
@@ -490,25 +490,25 @@ class Rawnaq_Smart_Form_Admin {
 				$vv_str = (string) $vv;
 				if ( ( 0 === strpos( $vv_str, 'data:image/' ) ) || ( 'signature' === $vk && 0 === strpos( $vv_str, 'data:image/' ) ) ) {
 					$has_files = true;
-					echo '<div style="margin-top:10px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:6px;">';
+					echo '<div style="margin-top:10px;padding:10px;background:#fff;border:1px solid #e2e1dd;border-radius:6px;">';
 					echo '<strong>' . esc_html( ucwords( str_replace( [ '_', '-' ], ' ', $vk ) ) ) . ':</strong><br />';
-					echo '<img src="' . esc_attr( $vv_str ) . '" style="max-height:90px;max-width:320px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;margin-top:6px;background:#fff;" alt="' . esc_attr__( 'Signature', 'rawnaq' ) . '" />';
+					echo '<img src="' . esc_attr( $vv_str ) . '" style="max-height:90px;max-width:320px;border:1px solid #c9c8c3;border-radius:6px;padding:4px;margin-top:6px;background:#fff;" alt="' . esc_attr__( 'Signature', 'rawnaq' ) . '" />';
 					echo '</div>';
 				}
 			}
 			if ( ! $has_files ) {
-				echo '<p style="color:#64748b;font-style:italic;">' . esc_html__( 'No files or signatures submitted.', 'rawnaq' ) . '</p>';
+				echo '<p style="color:#6a6d6f;font-style:italic;">' . esc_html__( 'No files or signatures submitted.', 'rawnaq' ) . '</p>';
 			}
 			?>
 		</div>
 
 		<!-- SECTION 3: DELIVERY LOG -->
 		<div class="rawnaq-sf-section" style="margin-bottom:24px;">
-			<h3 style="margin:0 0 10px 0;font-size:15px;color:#1e293b;display:flex;align-items:center;gap:8px;">
-				<span class="dashicons dashicons-share" style="color:#0f766e;"></span>
+			<h3 style="margin:0 0 10px 0;font-size:15px;color:#17191b;display:flex;align-items:center;gap:8px;">
+				<span class="dashicons dashicons-share" style="color:#3f6b4f;"></span>
 				<?php esc_html_e( '3. Delivery Log', 'rawnaq' ); ?>
 			</h3>
-			<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 18px;">
+			<div style="background:#faf9f7;border:1px solid #e2e1dd;border-radius:8px;padding:14px 18px;">
 				<div style="display:flex;flex-wrap:wrap;gap:18px;">
 					<?php
 					$channels = [
@@ -522,22 +522,22 @@ class Rawnaq_Smart_Form_Admin {
 						$st = $ch_data['val'];
 					?>
 						<div style="display:flex;align-items:center;gap:6px;">
-							<strong style="color:#334155;font-size:13px;"><?php echo esc_html( $ch_data['label'] ); ?>:</strong>
+							<strong style="color:#4b4e50;font-size:13px;"><?php echo esc_html( $ch_data['label'] ); ?>:</strong>
 							<?php if ( 'ok' === $st || 'link' === $st ) : ?>
-								<span style="background:#dcfce7;color:#15803d;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">✓ <?php esc_html_e( 'Sent', 'rawnaq' ); ?></span>
+								<span style="background:#eef3ee;color:#3f6b4f;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;">✓ <?php esc_html_e( 'Sent', 'rawnaq' ); ?></span>
 							<?php elseif ( 'fail' === $st ) : ?>
-								<span style="background:#fee2e2;color:#b91c1c;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">✗ <?php esc_html_e( 'Failed', 'rawnaq' ); ?></span>
+								<span style="background:#f8eeea;color:#9a3b24;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;">✗ <?php esc_html_e( 'Failed', 'rawnaq' ); ?></span>
 							<?php elseif ( 0 === strpos( (string) $st, 'skipped' ) ) : ?>
-								<span style="background:#e2e8f0;color:#64748b;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;" title="<?php echo esc_attr( $st ); ?>">⊘ <?php echo esc_html( $st ); ?></span>
+								<span style="background:#e2e1dd;color:#6a6d6f;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;" title="<?php echo esc_attr( $st ); ?>">⊘ <?php echo esc_html( $st ); ?></span>
 							<?php else : ?>
-								<span style="color:#94a3b8;font-size:12px;"><?php esc_html_e( 'Disabled', 'rawnaq' ); ?></span>
+								<span style="color:#6a6d6f;font-size:12px;"><?php esc_html_e( 'Disabled', 'rawnaq' ); ?></span>
 							<?php endif; ?>
 						</div>
 					<?php endforeach; ?>
 				</div>
 
 				<?php if ( ! empty( $delivery['errors'] ) && is_array( $delivery['errors'] ) ) : ?>
-					<div style="margin-top:12px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;color:#991b1b;font-size:12px;">
+					<div style="margin-top:12px;padding:10px 14px;background:#f8eeea;border:1px solid #e5c9c0;border-radius:6px;color:#9a3b24;font-size:12px;">
 						<strong><?php esc_html_e( 'Delivery Errors:', 'rawnaq' ); ?></strong>
 						<ul style="margin:4px 0 0 16px;padding:0;">
 							<?php foreach ( $delivery['errors'] as $err ) : ?>
@@ -551,22 +551,22 @@ class Rawnaq_Smart_Form_Admin {
 
 		<!-- SECTION 4: ATTRIBUTION / UTM -->
 		<div class="rawnaq-sf-section" style="margin-bottom:24px;">
-			<h3 style="margin:0 0 10px 0;font-size:15px;color:#1e293b;display:flex;align-items:center;gap:8px;">
-				<span class="dashicons dashicons-chart-line" style="color:#0f766e;"></span>
+			<h3 style="margin:0 0 10px 0;font-size:15px;color:#17191b;display:flex;align-items:center;gap:8px;">
+				<span class="dashicons dashicons-chart-line" style="color:#3f6b4f;"></span>
 				<?php esc_html_e( '4. Campaign & Lead Attribution (UTM)', 'rawnaq' ); ?>
 			</h3>
 			<?php if ( ! empty( $marketing_fields ) ) : ?>
-				<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px 16px;">
-					<table class="widefat" style="background:transparent;border:0;box-shadow:none;">
+				<div style="background:#eef3ee;border:1px solid #c5d3c8;border-radius:8px;padding:12px 16px;">
+					<table class="widefat" style="background:transparent;border:0;">
 						<tbody>
 							<?php foreach ( $marketing_fields as $mk => $mv ) :
 								$mv_str = (string) $mv;
 								$cell   = filter_var( $mv_str, FILTER_VALIDATE_URL )
-									? '<a href="' . esc_url( $mv_str ) . '" target="_blank" rel="noopener noreferrer" style="color:#15803d;">' . esc_html( $mv_str ) . '</a>'
-									: '<strong style="color:#15803d;">' . esc_html( $mv_str ) . '</strong>';
+									? '<a href="' . esc_url( $mv_str ) . '" target="_blank" rel="noopener noreferrer" style="color:#3f6b4f;">' . esc_html( $mv_str ) . '</a>'
+									: '<strong style="color:#3f6b4f;">' . esc_html( $mv_str ) . '</strong>';
 							?>
 								<tr>
-									<th style="width:200px;padding:4px 8px;border:0;color:#14532d;"><?php echo esc_html( $mk ); ?></th>
+									<th style="width:200px;padding:4px 8px;border:0;color:#3f6b4f;"><?php echo esc_html( $mk ); ?></th>
 									<td style="padding:4px 8px;border:0;"><?php echo $cell; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td>
 								</tr>
 							<?php endforeach; ?>
@@ -574,30 +574,30 @@ class Rawnaq_Smart_Form_Admin {
 					</table>
 				</div>
 			<?php else : ?>
-				<p style="color:#64748b;font-style:italic;"><?php esc_html_e( 'Direct submission (no campaign or UTM attribution parameters).', 'rawnaq' ); ?></p>
+				<p style="color:#6a6d6f;font-style:italic;"><?php esc_html_e( 'Direct submission (no campaign or UTM attribution parameters).', 'rawnaq' ); ?></p>
 			<?php endif; ?>
 		</div>
 
 		<!-- SECTION 5: CONSENT -->
 		<div class="rawnaq-sf-section" style="margin-bottom:12px;">
-			<h3 style="margin:0 0 10px 0;font-size:15px;color:#1e293b;display:flex;align-items:center;gap:8px;">
-				<span class="dashicons dashicons-yes-alt" style="color:#0f766e;"></span>
+			<h3 style="margin:0 0 10px 0;font-size:15px;color:#17191b;display:flex;align-items:center;gap:8px;">
+				<span class="dashicons dashicons-yes-alt" style="color:#3f6b4f;"></span>
 				<?php esc_html_e( '5. Consent & Privacy Record', 'rawnaq' ); ?>
 			</h3>
 			<?php if ( is_array( $consent ) && ! empty( $consent['text'] ) ) : ?>
-				<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 16px;">
-					<p style="margin:0 0 6px 0;color:#334155;font-weight:500;">
-						<span class="dashicons dashicons-yes" style="color:#16a34a;vertical-align:text-bottom;"></span>
+				<div style="background:#faf9f7;border:1px solid #e2e1dd;border-radius:8px;padding:12px 16px;">
+					<p style="margin:0 0 6px 0;color:#4b4e50;font-weight:500;">
+						<span class="dashicons dashicons-yes" style="color:#3f6b4f;vertical-align:text-bottom;"></span>
 						<?php echo esc_html( $consent['text'] ); ?>
 					</p>
 					<?php if ( ! empty( $consent['timestamp'] ) ) : ?>
-						<div style="font-size:11px;color:#94a3b8;">
+						<div style="font-size:11px;color:#6a6d6f;">
 							<?php echo esc_html( sprintf( /* translators: %s: formatted date */ __( 'Consent timestamp: %s UTC', 'rawnaq' ), wp_date( 'Y-m-d H:i:s', absint( $consent['timestamp'] ) ) ) ); ?>
 						</div>
 					<?php endif; ?>
 				</div>
 			<?php else : ?>
-				<p style="color:#64748b;font-style:italic;"><?php esc_html_e( 'Consent checkbox was not required for this form submission.', 'rawnaq' ); ?></p>
+				<p style="color:#6a6d6f;font-style:italic;"><?php esc_html_e( 'Consent checkbox was not required for this form submission.', 'rawnaq' ); ?></p>
 			<?php endif; ?>
 		</div>
 		<?php

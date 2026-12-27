@@ -126,10 +126,9 @@ class Rawnaq_Admin_Dashboard {
             <!-- Header Banner -->
             <header class="rawnaq-header">
                 <div class="rawnaq-logo">
-                    <span class="logo-mark" aria-hidden="true">R</span>
                     <div>
                         <h1><?php esc_html_e( 'Rawnaq', 'rawnaq' ); ?></h1>
-                        <p><?php esc_html_e( 'Performance addons for WordPress builders', 'rawnaq' ); ?></p>
+                        <p><?php esc_html_e( 'Blocks and widgets for people who build', 'rawnaq' ); ?></p>
                     </div>
                 </div>
                 <div class="plugin-badge">v<?php echo esc_html( RAWNAQ_VERSION ); ?></div>
@@ -140,19 +139,19 @@ class Rawnaq_Admin_Dashboard {
                 <aside class="rawnaq-sidebar">
                     <nav class="rawnaq-nav">
                         <a href="#welcome" class="nav-item active" data-tab="welcome">
-                            <span class="nav-icon" aria-hidden="true">&#x1F3E0;</span> <?php esc_html_e( 'Dashboard', 'rawnaq' ); ?>
+                            <span class="nav-icon" aria-hidden="true"></span> <?php esc_html_e( 'Dashboard', 'rawnaq' ); ?>
                         </a>
                         <a href="#modules" class="nav-item" data-tab="modules">
-                            <span class="nav-icon" aria-hidden="true">&#x9881;</span> <?php esc_html_e( 'Elements Manager', 'rawnaq' ); ?>
+                            <span class="nav-icon" aria-hidden="true"></span> <?php esc_html_e( 'Elements Manager', 'rawnaq' ); ?>
                         </a>
                         <a href="#docs" class="nav-item" data-tab="docs">
-                            <span class="nav-icon" aria-hidden="true">&#x1F4D6;</span> <?php esc_html_e( 'Documentation', 'rawnaq' ); ?>
+                            <span class="nav-icon" aria-hidden="true"></span> <?php esc_html_e( 'Documentation', 'rawnaq' ); ?>
                         </a>
                         <a href="#dock-stats" class="nav-item" data-tab="dock-stats">
-                            <span class="nav-icon" aria-hidden="true">&#x1F4CA;</span> <?php esc_html_e( 'Dock Stats', 'rawnaq' ); ?>
+                            <span class="nav-icon" aria-hidden="true"></span> <?php esc_html_e( 'Dock Stats', 'rawnaq' ); ?>
                         </a>
                         <a href="#system" class="nav-item" data-tab="system">
-                            <span class="nav-icon" aria-hidden="true">&#x1F4BB;</span> <?php esc_html_e( 'System Info', 'rawnaq' ); ?>
+                            <span class="nav-icon" aria-hidden="true"></span> <?php esc_html_e( 'System Info', 'rawnaq' ); ?>
                         </a>
                     </nav>
                     <div class="sidebar-footer">
@@ -166,8 +165,8 @@ class Rawnaq_Admin_Dashboard {
                     <!-- TAB 1: WELCOME -->
                     <div id="tab-welcome" class="tab-panel active">
                         <div class="welcome-banner">
-                            <h2><?php esc_html_e( 'Welcome to Rawnaq!', 'rawnaq' ); ?></h2>
-                            <p><?php esc_html_e( 'An elite, speed-first modular library. Enable only the elements you need and keep your site running at lightning speeds.', 'rawnaq' ); ?></p>
+                            <h2><?php esc_html_e( 'Everything in one place', 'rawnaq' ); ?></h2>
+                            <p><?php esc_html_e( 'Keep the elements you use and switch off the rest. What is off adds nothing to your pages.', 'rawnaq' ); ?></p>
                         </div>
 
                         <div class="grid-2">
@@ -177,8 +176,8 @@ class Rawnaq_Admin_Dashboard {
                                 <a href="#modules" class="btn btn-primary trigger-tab-change" data-target="modules"><?php esc_html_e( 'Manage Elements', 'rawnaq' ); ?></a>
                             </div>
                             <div class="rawnaq-card">
-                                <h3><?php esc_html_e( 'Speed First Principle', 'rawnaq' ); ?></h3>
-                                <p><?php esc_html_e( 'We do not load external libraries, frameworks, or jQuery on the frontend for our elements. Everything is written in clean vanilla code, loading dynamically only where used.', 'rawnaq' ); ?></p>
+                                <h3><?php esc_html_e( 'Built to stay light', 'rawnaq' ); ?></h3>
+                                <p><?php esc_html_e( 'Every element is plain code of our own, without outside libraries.', 'rawnaq' ); ?></p>
                             </div>
                         </div>
                     </div>
@@ -297,7 +296,7 @@ class Rawnaq_Admin_Dashboard {
                                 'badge'       => __( 'Conversion', 'rawnaq' ),
                                 'tone'        => 'tone-nav',
                                 'title'       => __( 'Smart Form', 'rawnaq' ),
-                                'desc'        => __( 'Lead form with email + WhatsApp redirect (Phase 1), honeypot spam guard, admin logs.', 'rawnaq' ),
+                                'desc'        => __( 'Contact form with steps, files and spam check. Answers go to email, WhatsApp and your dashboard.', 'rawnaq' ),
                                 'icon'        => 'form',
                             ],
                             [
@@ -319,7 +318,7 @@ class Rawnaq_Admin_Dashboard {
                             [
                                 'key'         => 'before-after',
                                 'badge'       => __( 'Renovation', 'rawnaq' ),
-                                'tone'        => 'tone-hero',
+                                'tone'        => 'tone-layouts',
                                 'title'       => __( 'Before/After Slider', 'rawnaq' ),
                                 'desc'        => __( 'Two pictures of the same place, compared with a handle. Side by side or top and bottom.', 'rawnaq' ),
                                 'icon'        => 'comparison',
@@ -377,7 +376,7 @@ class Rawnaq_Admin_Dashboard {
                                     </span>
                                 </div>
                                 <h2><?php esc_html_e( 'Elements Manager', 'rawnaq' ); ?></h2>
-                                <p class="section-desc"><?php esc_html_e( 'Toggle elements on or off. Disabled modules never enqueue frontend assets to guarantee ultimate site performance.', 'rawnaq' ); ?></p>
+                                <p class="section-desc"><?php esc_html_e( 'Switch elements on or off. An element that is off loads no files on your site.', 'rawnaq' ); ?></p>
                             </div>
 
                             <div class="rawnaq-modules-toolbar">
@@ -395,7 +394,7 @@ class Rawnaq_Admin_Dashboard {
                                     </button>
                                     <?php if ( $is_pro_active ) : ?>
                                         <button type="button" id="btn-enable-pro-modules" class="btn-bulk btn-bulk-pro" title="<?php esc_attr_e( 'Enable only Pro modules', 'rawnaq' ); ?>">
-                                            ⚡ <?php esc_html_e( 'Enable Pro', 'rawnaq' ); ?>
+                                            <?php esc_html_e( 'Enable Pro', 'rawnaq' ); ?>
                                         </button>
                                     <?php endif; ?>
                                 </div>
@@ -404,14 +403,14 @@ class Rawnaq_Admin_Dashboard {
 
                         <!-- Category Filter Pills -->
                         <div class="rawnaq-modules-filter-pills">
-                            <button type="button" class="module-filter-btn active" data-module-filter="all">🌟 <?php esc_html_e( 'All Elements', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) $total_modules_count ); ?></span></button>
-                            <button type="button" class="module-filter-btn" data-module-filter="pro">⚡ <?php esc_html_e( 'Pro Solutions', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) $count_pro ); ?></span></button>
-                            <button type="button" class="module-filter-btn" data-module-filter="free">🧩 <?php esc_html_e( 'Free Core', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) $count_free ); ?></span></button>
-                            <button type="button" class="module-filter-btn" data-module-filter="spatial">🏢 <?php esc_html_e( 'Spatial & 3D', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) ( $cat_counts['spatial'] ?? 0 ) ); ?></span></button>
-                            <button type="button" class="module-filter-btn" data-module-filter="estimation">💰 <?php esc_html_e( 'Estimation & ROI', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) ( $cat_counts['estimation'] ?? 0 ) ); ?></span></button>
-                            <button type="button" class="module-filter-btn" data-module-filter="showcase">🏆 <?php esc_html_e( 'Showcase & Authority', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) ( $cat_counts['showcase'] ?? 0 ) ); ?></span></button>
-                            <button type="button" class="module-filter-btn" data-module-filter="interactions">⚡ <?php esc_html_e( 'Interactions & Leads', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) ( $cat_counts['interactions'] ?? 0 ) ); ?></span></button>
-                            <button type="button" class="module-filter-btn" data-module-filter="layout">📐 <?php esc_html_e( 'Layout & Motion', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) ( $cat_counts['layout'] ?? 0 ) ); ?></span></button>
+                            <button type="button" class="module-filter-btn active" data-module-filter="all"><?php esc_html_e( 'All Elements', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) $total_modules_count ); ?></span></button>
+                            <button type="button" class="module-filter-btn" data-module-filter="pro"><?php esc_html_e( 'Pro Solutions', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) $count_pro ); ?></span></button>
+                            <button type="button" class="module-filter-btn" data-module-filter="free"><?php esc_html_e( 'Free Core', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) $count_free ); ?></span></button>
+                            <button type="button" class="module-filter-btn" data-module-filter="spatial"><?php esc_html_e( 'Spatial & 3D', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) ( $cat_counts['spatial'] ?? 0 ) ); ?></span></button>
+                            <button type="button" class="module-filter-btn" data-module-filter="estimation"><?php esc_html_e( 'Estimation & ROI', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) ( $cat_counts['estimation'] ?? 0 ) ); ?></span></button>
+                            <button type="button" class="module-filter-btn" data-module-filter="showcase"><?php esc_html_e( 'Showcase & Authority', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) ( $cat_counts['showcase'] ?? 0 ) ); ?></span></button>
+                            <button type="button" class="module-filter-btn" data-module-filter="interactions"><?php esc_html_e( 'Interactions & Leads', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) ( $cat_counts['interactions'] ?? 0 ) ); ?></span></button>
+                            <button type="button" class="module-filter-btn" data-module-filter="layout"><?php esc_html_e( 'Layout & Motion', 'rawnaq' ); ?> <span class="filter-count"><?php echo esc_html( (string) ( $cat_counts['layout'] ?? 0 ) ); ?></span></button>
                         </div>
 
                         <form id="rawnaq-modules-form">
@@ -494,21 +493,17 @@ class Rawnaq_Admin_Dashboard {
                                     <!-- PRO UPGRADE TEASER CARDS (When Pro Plugin is not active) -->
                                     <div class="module-card tone-pro is-pro-locked" data-category="interactions" data-pro="1" data-search-text="get quote lead engine cost estimator pro">
                                         <div class="module-card-top">
-                                            <div class="module-icon" aria-hidden="true" style="background:#e0e7ff;color:#4f46e5;">
+                                            <div class="module-icon" aria-hidden="true">
                                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                                             </div>
-                                            <span class="pro-locked-badge">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                                <?php esc_html_e( 'PRO LOCKED', 'rawnaq' ); ?>
-                                            </span>
+                                            <span class="module-badge"><?php esc_html_e( 'Pro', 'rawnaq' ); ?></span>
                                         </div>
                                         <div class="module-info">
-                                            <span class="module-badge" style="background:#4f46e5;color:#fff;"><?php esc_html_e( 'PRO EXTENSION', 'rawnaq' ); ?></span>
                                             <h4><?php esc_html_e( 'Get Quote Lead Engine', 'rawnaq' ); ?></h4>
                                             <p><?php esc_html_e( 'Multi-step interactive cost estimator, room breakdown, quality tiers, magic link portal, digital signatures, and PDF contracts.', 'rawnaq' ); ?></p>
                                             <div class="module-meta">
-                                                <a href="https://rawnaq.pro" target="_blank" rel="noopener noreferrer" style="color:#4f46e5;font-weight:700;text-decoration:none;font-size:12px;">
-                                                    <?php esc_html_e( 'Unlock with Rawnaq Pro →', 'rawnaq' ); ?>
+                                                <a href="https://rawnaq.pro" target="_blank" rel="noopener noreferrer">
+                                                    <?php esc_html_e( 'See Rawnaq Pro', 'rawnaq' ); ?>
                                                 </a>
                                             </div>
                                         </div>
@@ -516,21 +511,17 @@ class Rawnaq_Admin_Dashboard {
 
                                     <div class="module-card tone-pro is-pro-locked" data-category="estimation" data-pro="1" data-search-text="services pricing calculator area slider pro">
                                         <div class="module-card-top">
-                                            <div class="module-icon" aria-hidden="true" style="background:#fef3c7;color:#d97706;">
+                                            <div class="module-icon" aria-hidden="true">
                                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h12"/></svg>
                                             </div>
-                                            <span class="pro-locked-badge">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                                <?php esc_html_e( 'PRO LOCKED', 'rawnaq' ); ?>
-                                            </span>
+                                            <span class="module-badge"><?php esc_html_e( 'Pro', 'rawnaq' ); ?></span>
                                         </div>
                                         <div class="module-info">
-                                            <span class="module-badge" style="background:#d97706;color:#fff;"><?php esc_html_e( 'PRO EXTENSION', 'rawnaq' ); ?></span>
                                             <h4><?php esc_html_e( 'Services & Pricing Calculator', 'rawnaq' ); ?></h4>
                                             <p><?php esc_html_e( 'Live dynamic area slider, 3-tier comparative matrix, real-time scope allocation breakdown bars, and seamless Get Quote bridge.', 'rawnaq' ); ?></p>
                                             <div class="module-meta">
-                                                <a href="https://rawnaq.pro" target="_blank" rel="noopener noreferrer" style="color:#4f46e5;font-weight:700;text-decoration:none;font-size:12px;">
-                                                    <?php esc_html_e( 'Unlock with Rawnaq Pro →', 'rawnaq' ); ?>
+                                                <a href="https://rawnaq.pro" target="_blank" rel="noopener noreferrer">
+                                                    <?php esc_html_e( 'See Rawnaq Pro', 'rawnaq' ); ?>
                                                 </a>
                                             </div>
                                         </div>
@@ -778,17 +769,17 @@ class Rawnaq_Admin_Dashboard {
                         </div>
 
                         <div class="rawnaq-docs-filter-pills">
-                            <button type="button" class="docs-filter-btn active" data-filter="all">🌟 <?php esc_html_e( 'All Guides', 'rawnaq' ); ?> <span class="filter-count">29</span></button>
-                            <button type="button" class="docs-filter-btn" data-filter="pro">⚡ <?php esc_html_e( 'Pro Solutions', 'rawnaq' ); ?> <span class="filter-count">22</span></button>
-                            <button type="button" class="docs-filter-btn" data-filter="snippets">📋 <?php esc_html_e( 'Quick Cheat Sheet', 'rawnaq' ); ?> <span class="filter-count">1</span></button>
-                            <button type="button" class="docs-filter-btn" data-filter="free">🧩 <?php esc_html_e( 'Core Widgets', 'rawnaq' ); ?> <span class="filter-count">6</span></button>
+                            <button type="button" class="docs-filter-btn active" data-filter="all"><?php esc_html_e( 'All Guides', 'rawnaq' ); ?> <span class="filter-count">29</span></button>
+                            <button type="button" class="docs-filter-btn" data-filter="pro"><?php esc_html_e( 'Pro Solutions', 'rawnaq' ); ?> <span class="filter-count">22</span></button>
+                            <button type="button" class="docs-filter-btn" data-filter="snippets"><?php esc_html_e( 'Quick Cheat Sheet', 'rawnaq' ); ?> <span class="filter-count">1</span></button>
+                            <button type="button" class="docs-filter-btn" data-filter="free"><?php esc_html_e( 'Core Widgets', 'rawnaq' ); ?> <span class="filter-count">6</span></button>
                         </div>
 
                         <!-- CHEAT SHEET & DYNAMIC HOOKS -->
                         <div class="rawnaq-doc-card is-pro is-expanded" data-category="snippets">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #6366f1, #4338ca); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-editor-code"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1021,7 +1012,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro is-expanded" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #0f766e, #115e59); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-clipboard"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1054,7 +1045,7 @@ class Rawnaq_Admin_Dashboard {
                                 </ul>
 
                                 <div class="rawnaq-doc-tip">
-                                    <strong>💡 Pro Tip:</strong> To trigger the Get Quote modal from an Elementor Loop Grid or Portfolio card, simply set the button link to <span class="rawnaq-copy-badge" data-copy="#rawnaq-get-quote">#rawnaq-get-quote</span> and add custom attributes like <span class="rawnaq-copy-badge" data-copy='data-gq-project="Villa 101"'>data-gq-project="Villa 101"</span>.
+                                    <strong>Pro Tip:</strong> To trigger the Get Quote modal from an Elementor Loop Grid or Portfolio card, simply set the button link to <span class="rawnaq-copy-badge" data-copy="#rawnaq-get-quote">#rawnaq-get-quote</span> and add custom attributes like <span class="rawnaq-copy-badge" data-copy='data-gq-project="Villa 101"'>data-gq-project="Villa 101"</span>.
                                 </div>
                             </div>
                         </div>
@@ -1063,7 +1054,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #d97706, #b45309); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-calculator"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1104,7 +1095,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-images-alt2"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1139,7 +1130,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-art"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1174,7 +1165,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #10b981, #047857); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-location-alt"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1209,7 +1200,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-chart-area"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1244,7 +1235,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #ec4899, #be185d); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-visibility"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1279,7 +1270,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #06b6d4, #0891b2); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-calendar-alt"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1314,7 +1305,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #4f46e5, #3730a3); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-layout"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1350,7 +1341,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-location-alt"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1382,7 +1373,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #d97706, #92400e); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-calculator"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1414,7 +1405,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #6366f1, #4338ca); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-businessperson"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1446,7 +1437,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-grid-view"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1478,7 +1469,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #059669, #047857); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-heart"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1510,7 +1501,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #ec4899, #be185d); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-format-audio"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1542,7 +1533,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #d97706, #b45309); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-clock"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1575,7 +1566,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-lightbulb"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1606,7 +1597,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #4f46e5, #3730a3); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-building"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1637,7 +1628,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #ec4899, #be185d); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-art"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1668,7 +1659,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #06b6d4, #0891b2); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-video-alt3"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1699,7 +1690,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-chart-pie"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1730,7 +1721,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card is-pro" data-category="pro">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff;">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-controls-volumeon"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1761,7 +1752,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card" data-category="free">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: #e6f3ef; color: var(--rq-accent-deep);">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-feedback"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1786,7 +1777,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card" data-category="free">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: #e6f3ef; color: var(--rq-accent-deep);">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-format-chat"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1811,7 +1802,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card" data-category="free">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: #e6f3ef; color: var(--rq-accent-deep);">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-backup"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1834,7 +1825,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card" data-category="free">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: #e6f3ef; color: var(--rq-accent-deep);">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-networking"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1857,7 +1848,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card" data-category="free">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: #e6f3ef; color: var(--rq-accent-deep);">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-grid-view"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1881,7 +1872,7 @@ class Rawnaq_Admin_Dashboard {
                         <div class="rawnaq-doc-card" data-category="free">
                             <div class="rawnaq-doc-card-header">
                                 <div class="header-left">
-                                    <div class="doc-icon-box" style="background: #e6f3ef; color: var(--rq-accent-deep);">
+                                    <div class="doc-icon-box">
                                         <span class="dashicons dashicons-portfolio"></span>
                                     </div>
                                     <div class="header-titles">
@@ -1994,7 +1985,7 @@ class Rawnaq_Admin_Dashboard {
                     <!-- TAB 4: SYSTEM INFO -->
                     <div id="tab-system" class="tab-panel">
                         <h2><?php esc_html_e( 'System Information', 'rawnaq' ); ?></h2>
-                        <p class="section-desc"><?php esc_html_e( 'Review your site\'s parameters and configuration settings below.', 'rawnaq' ); ?></p>
+                        <p class="section-desc"><?php esc_html_e( 'The versions your site runs on. Copy the report when you ask for help.', 'rawnaq' ); ?></p>
 
                         <div class="rawnaq-card">
                             <table class="system-table">
