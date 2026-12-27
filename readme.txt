@@ -200,6 +200,8 @@ Rawnaq is developed and maintained by itsmanzur. Code and design are original wo
 
 The photos in the template library come from the [WordPress Photo Directory](https://wordpress.org/photos/) and are released under CC0. The full list is in assets/img/library/photos.txt. The other pictures are our own drawings.
 
+The headings of the dashboard use Space Grotesk by Florian Karsten, SIL Open Font License 1.1 (https://openfontlicense.org). The font file and its licence are in assets/fonts.
+
 Source code: https://github.com/itsmanzur/rawnaq
 
 == Screenshots ==
@@ -240,6 +242,7 @@ Source code: https://github.com/itsmanzur/rawnaq
 * Added: Cloudflare Turnstile as the spam check of Smart Form, next to Google reCAPTCHA.
 * Added: Elementor widgets take dynamic tags for texts, links and pictures, use the global colours of the site everywhere, and have no extra wrapper when "Optimized Markup" is on.
 * Added: A button that picks the gallery pictures of a project from the Media Library.
+* Improved: The dashboard has a new, calm look that matches the templates, in light and dark, with fewer filters and a clear list of what is on. It fits phones.
 * Fixed: Pages of projects were "not found" until the permalink settings were saved.
 * Fixed: A Smart Form with the spam check on but without keys refused every message.
 * Fixed: In Smart Form, a click on a choice card with a price showed the estimate only after the next change.

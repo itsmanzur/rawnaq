@@ -1,0 +1,16 @@
+# What `git archive` leaves out of a release zip (see RELEASE.md).
+# Keep this list the same as .distignore.
+/.claude export-ignore
+/.github export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+.distignore export-ignore
+*.md export-ignore
+*.map export-ignore
+/docs export-ignore
+/bin export-ignore
+/tests export-ignore
+/package.json export-ignore
+/playwright.config.cjs export-ignore
+/assets-wp-org export-ignore
+/assets/demo export-ignore

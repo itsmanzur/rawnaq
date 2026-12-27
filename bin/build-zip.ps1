@@ -1,8 +1,9 @@
-# Build production zip files for Rawnaq (Free) and Rawnaq Pro with normalized forward slashes & strict .distignore filtering
+# Build the production zip of Rawnaq (Free) with normalized forward slashes & strict .distignore filtering
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$pluginsDir = "c:\Users\Manzur\Local Sites\rawnaq\app\public\wp-content\plugins"
+$freeSource = Split-Path -Parent $PSScriptRoot
+$pluginsDir = Split-Path -Parent $freeSource
 $distDir    = Join-Path $pluginsDir "dist"
 $desktop    = [Environment]::GetFolderPath('Desktop')
 
@@ -84,8 +85,7 @@ function Create-NormalizedZipArchive {
     Write-Host "SUCCESS: Created $ZipDestination ($count files, ${size} KB)"
 }
 
-# 1. Build Rawnaq (Free) using .distignore
-$freeSource    = Join-Path $pluginsDir "rawnaq"
+# Build Rawnaq (Free) using .distignore. Rawnaq Pro has its own bin/build-zip.ps1.
 $version       = '1.3.0'
 $mainPhp       = Join-Path $freeSource "rawnaq.php"
 if (Test-Path $mainPhp) {
@@ -111,14 +111,3 @@ Copy-Item -Path $freeDistZip -Destination $freeRootZip -Force
 if (Test-Path $desktop) {
     Copy-Item -Path $freeDistZip -Destination $freeDeskZip -Force
 }
-
-# 2. Build Rawnaq Pro
-$proSource   = Join-Path $pluginsDir "rawnaq-pro"
-$proDistZip  = Join-Path $distDir "rawnaq-pro.zip"
-$proDeskZip  = Join-Path $desktop "rawnaq-pro.zip"
-$proPatterns = @('.git*', 'node_modules*', '.DS_Store', 'Thumbs.db', '*.log', '*.zip', 'dist*')
-
-Create-NormalizedZipArchive -SourceDir $proSource -ZipDestination $proDistZip -RootPrefix 'rawnaq-pro' -Patterns $proPatterns
-Copy-Item -Path $proDistZip -Destination $proDeskZip -Force
-Copy-Item -Path $proDistZip -Destination (Join-Path $distDir "rawnaq-pro-1.0.0.zip") -Force
-
