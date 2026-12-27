@@ -1,55 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Rawnaq - WordPress.org banner (1544x500)</title>
+<!DOCTYPE html><meta charset="utf-8">
 <style>
-@font-face { font-family: 'Outfit'; src: url('../../../../../../../video/fonts/outfit-latin.woff2') format('woff2'); font-weight: 100 900; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1544px; height: 500px; overflow: hidden; background: #06130f; }
-body { font-family: 'Outfit', 'Segoe UI', sans-serif; color: #fff; }
-.banner {
-	position: relative; width: 1544px; height: 500px; overflow: hidden;
-	background:
-		radial-gradient(ellipse at 100% 100%, rgba(180, 130, 20, .38) 0%, transparent 45%),
-		radial-gradient(ellipse at 0% 0%, rgba(20, 120, 90, .45) 0%, transparent 55%),
-		linear-gradient(120deg, #0b2a22 0%, #071a15 55%, #07120f 100%);
-	display: flex; align-items: center; justify-content: space-between; padding: 0 96px;
-}
-.left { width: 840px; display: flex; flex-direction: column; gap: 18px; }
-.brand { display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 700; }
-.logo { width: 48px; height: 48px; border-radius: 13px; background: #14b8a6; color: #06130f; display: grid; place-items: center; font-weight: 800; font-size: 28px; }
-h1 { font-size: 62px; line-height: 1.06; font-weight: 800; letter-spacing: -.02em; }
-h1 em { font-style: normal; color: #fbbf24; }
-.sub { font-size: 25px; color: #9fd8cc; line-height: 1.35; }
-.pills { display: flex; gap: 12px; margin-top: 4px; }
-.pill { padding: 8px 20px; border-radius: 999px; font-size: 18px; font-weight: 600; background: #050d0b; border: 1px solid rgba(255,255,255,.28); }
-.pill.free { border-color: #fbbf24; color: #fbbf24; }
-.card {
-	width: 520px; padding: 24px; border-radius: 30px;
-	background: rgba(20, 45, 38, .72); border: 2px solid rgba(20, 184, 166, .45);
-	box-shadow: 0 30px 70px rgba(0,0,0,.5); display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
-}
-.tile { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 22px 20px; min-height: 130px; }
-.dot { width: 28px; height: 28px; border-radius: 8px; margin-bottom: 22px; }
-.tile b { display: block; font-size: 21px; font-weight: 700; }
-.tile span { font-size: 15px; color: #8fb8ae; }
+@font-face{font-family:SG;src:url(sg-500.woff2)}@font-face{font-family:In;src:url(inter-400.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1544px;height:500px;overflow:hidden;background:#f6f4f0;color:#17181a;position:relative}
+body.built{background:linear-gradient(#141517,#25272a);color:#fbfaf8}
+svg.scene{position:absolute;inset:0}
+.built .drawing,.drawn .photo{display:none}
+.t{position:absolute;left:72px;top:66px}
+.b{display:flex;align-items:center;gap:14px;font:500 32px/1 SG;letter-spacing:-.02em}
+h1{font:500 72px/1.04 SG;letter-spacing:-.035em;margin-top:50px}
+p{font:400 25px/1.44 In;margin-top:28px;color:#55524d;letter-spacing:-.008em}
+.built p{color:#c9c5be}
 </style>
-</head>
-<body>
-<div class="banner">
-	<div class="left">
-		<div class="brand"><div class="logo">R</div>Rawnaq</div>
-		<h1>Interactive widgets for <em>Elementor</em>, Gutenberg &amp; Divi</h1>
-		<p class="sub">For architects, interior designers and builders. No jQuery. Free.</p>
-		<div class="pills"><span class="pill free">Free</span><span class="pill">Elementor</span><span class="pill">Gutenberg</span><span class="pill">Divi</span></div>
-	</div>
-	<div class="card">
-		<div class="tile"><div class="dot" style="background:#14b8a6"></div><b>Material Calc</b><span>Concrete, tiles, paint</span></div>
-		<div class="tile"><div class="dot" style="background:#fbbf24"></div><b>Smart Form</b><span>Multi-step quotes</span></div>
-		<div class="tile"><div class="dot" style="background:#a78bfa"></div><b>Hub Diagram</b><span>Radial workflows</span></div>
-		<div class="tile"><div class="dot" style="background:#22c55e"></div><b>3D Tilt Card</b><span>Depth and flip</span></div>
-	</div>
-</div>
-</body>
-</html>
+<body class="drawn">
+<svg class="scene" width="1544" height="500" viewBox="0 0 1544 500">
+<defs><clipPath id="house"><path d="M0 1250V1139L203 1069L244 729L240 725L284 700L302 529L302 525L331 505L330 469L355 453L410 468L405 513L426 523L420 531L411 623L1097 236L1181 279L1452 136L1874 523L1869 530L1988 1250Z"/></clipPath></defs>
+<g transform="translate(642.4 -27.6) scale(.46)">
+ <image class="photo" href="house.jpg" width="2000" height="1250" clip-path="url(#house)"/>
+ <g class="drawing" fill="none" stroke="#17181a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" id="d"></g>
+</g>
+</svg>
+<div class="t"><div class="b"><svg id="mark" width="44" height="44" viewBox="0 0 256 256"></svg>Rawnaq</div>
+<h1>Websites for<br>people who build</h1>
+<p>Portfolio, before after slider and timeline<br>for architecture, interiors and construction.</p></div>
+<script>
+const q=new URLSearchParams(location.search);document.body.className=q.get('s')||'drawn';
+const built=document.body.className=='built';
+mark.innerHTML=`<rect width="256" height="256" fill="${built?'#fbfaf8':'#17181a'}"/><path fill="${built?'#17181a':'#f6f4f0'}" d="M59 49h42v158h-42zM111 49h42.500a42.250 42.250 0 0 1 0 84.500h-42.500z"/><path d="M111 145v62h86z" fill="#a47d62"/>`;
+let h='';const L=(p,a='')=>h+=`<path d="M${p}" ${a}/>`;
+const thin='stroke="#b9b2a7" stroke-width="2.2"',mid='stroke="#6f6a62" stroke-width="2.4"',wal='stroke="#7b5f4c" stroke-width="2.6"';
+// construction lines run past the corners
+L('1097 237L-60 896',thin);L('1097 237L1720 583',thin);L('1452 136L2060 694',thin);L('1097 60V237',thin);L('1452 60V136',thin);L('1874 330V523',thin);
+// dimension line
+L('1097 92H1452',wal);L('1085 104L1109 80',wal);L('1440 104L1464 80',wal);
+// faces (paper fill hides what is behind)
+const F='fill="#f6f4f0"';
+L('330 502V469L355 453L410 468L404 512',F);for(const o of[11,22,33])L(`331 ${469+o}L356 ${453+o}L408 ${468+o}`,mid);
+L('301 527L282 704L411 640L421 530L342 499Z',F);L('342 499L322 684');L('301 527L342 499L426 524');
+L('1180 277L1452 136L1874 523L1995 1290H1118L1097 237Z',F);L('1192 283L1454 151L1870 531',mid);L('1454 151L1481 446');
+L('1333 362L1400 331L1407 404',mid);L('1360 376L1402 360',mid);
+L('240 725L1097 237L1500 461L1498 473L1097 250L244 737Z',F);L('244 737L202 1068L202 1290');L('1097 250L1118 1290');
+const W=(o,j)=>{const[a,b,c,d]=o,[t,u]=j;L([a,b,c,d].join('L')+'Z');L(t.join(' ')+'L'+u.join(' '),mid);};
+const win=(a,b,c,d,t,u,side)=>{h+=`<path d="M${a}L${b}L${c}L${d}Z"/>`;const s=side?[a,t,u,d]:[t,b,c,u];
+ h+=`<path d="M${s.join('L')}Z" fill="#e4dad0" ${wal}/>`;const n=side==2?16:7;for(let i=1;i<n;i++){const k=i/n,m=(p,q)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k];h+=`<path d="M${m(s[0],s[3])}L${m(s[1],s[2])}" stroke="#7b5f4c" stroke-width="1.6"/>`}};
+win([274,977],[342,948],[337,1021],[269,1043],[304,975],[301,1033]);
+win([505,887],[597,851],[593,935],[499,966],[536,893],[532,955]);
+win([788,775],[912,727],[912,853],[784,869],[821,782],[818,859]);
+win([1562,377],[1636,425],[1652,546],[1576,505],[1613,432],[1624,527],1);L('1575 505L1658 556');
+win([1749,585],[1800,612],[1818,712],[1766,686],[1781,622],[1788,697],1);L('1764 686L1823 719');
+win([1612,833],[1686,863],[1733,1237],[1655,1230],[1656,866],[1692,1233],2);
+win([1820,1071],[1873,1085],[1890,1200],[1836,1192],[1848,1080],[1860,1196],1);L('1834 1191L1897 1209');
+// balcony
+L('0 1139L862 845L1130 917L1141 1290H-40V1139Z',F+' stroke="none"');
+for(let x=10;x<862;x+=14){const y=1139-294*x/862;L(`${x} ${y+8}V1290`,'stroke="#8d877d" stroke-width="1.7"')}
+for(let x=874;x<1130;x+=15){const y=845+72*(x-862)/268;L(`${x} ${y+8}L${x+8} 1290`,'stroke="#5c5850" stroke-width="2"')}
+L('0 1139L862 845L1130 917L1141 1290');L('0 1149L862 856L1130 928',mid);L('862 845L866 1290');
+d.innerHTML=h;
+</script>

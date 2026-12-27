@@ -56,7 +56,7 @@ svn update --set-depth immediates tags        # tags/1.10.0 must not exist yet
 ```
 
 1. Make `trunk/` the exact contents of the `rawnaq` folder in the checked zip. Windows: `robocopy UNPACKED\rawnaq trunk /MIR /XD .svn`. Elsewhere: `rsync -rc --delete --exclude=.svn UNPACKED/rawnaq/ trunk/`.
-2. Make `assets/` the pictures of `assets-wp-org/banners`, `icons` and `screenshots`, all directly in `assets/`, without subfolders. Not `generator`. Delete live pictures that we no longer have: the new screenshots are JPG, and an old PNG with the same number must go.
+2. Make `assets/` the pictures of `assets-wp-org/banners`, `icons` and `screenshots`, all directly in `assets/`, without subfolders. Not `generator`. Delete live pictures that we no longer have: the new screenshots are JPG, and an old PNG with the same number must go. The banner and icon are GIFs: delete `icon.svg` and every `banner-*.png` and `icon-*.png` from `assets/`, or WordPress.org shows the old still ones.
 3. `svn status`: `svn add --force trunk assets` for new files, `svn rm` for the ones marked `!`.
 4. `svn cp trunk tags/1.10.0`
 5. Read `svn status` once more, then `svn commit -m "Release 1.10.0"`.
