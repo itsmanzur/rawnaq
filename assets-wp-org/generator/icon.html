@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><style>*{margin:0}body{background:#17181a}svg{display:block}</style>
+<svg id="s" width="512" height="512" viewBox="0 0 256 256">
+<defs><clipPath id="c1"><rect id="r1" x="0" width="256" height="256"/></clipPath><clipPath id="c2"><rect id="r2" x="0" width="256" height="256"/></clipPath><clipPath id="c3"><rect id="r3" x="0" width="256" height="256"/></clipPath></defs>
+<rect width="256" height="256" fill="#17181a"/>
+<g id="guides" stroke="#5a554e" stroke-width="1.5" fill="none"><path d="M0 49H256M0 207H256M59 0V256M198 0V256"/></g>
+<g fill="none" stroke="#a9a298" stroke-width="2.5" stroke-linejoin="round" id="lines">
+<path id="p1" d="M60.25 50.25h39.5v155.5h-39.5z"/><path id="p2" d="M112.25 50.25h41a41 41 0 0 1 0 82h-41z"/><path id="p3" stroke="#b08a6f" d="M112.25 148v57.75h81.5z"/></g>
+<g fill="#f6f4f0"><path clip-path="url(#c1)" d="M59 49h42v158h-42z"/><path clip-path="url(#c2)" d="M111 49h42.500a42.250 42.250 0 0 1 0 84.500h-42.500z"/></g>
+<path clip-path="url(#c3)" d="M111 145v62h86z" fill="#a47d62"/>
+</svg>
+<script>
+const E=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+// Loop of 6 s: solid mark, the fill drains to a drawing, then it is built again from the ground up.
+window.draw=t=>{const f=(a,b)=>1-E((t-a)/.7)+E((t-b)/.9);
+ const set=(r,k,top,bot)=>r.setAttribute('y',bot-(bot-top)*k);
+ set(r1,f(2.4,3.9),48,208);set(r2,f(2.55,4.25),48,134);set(r3,f(2.7,4.6),144,208);
+ const g=E((t-2.4)/.6)-E((t-4.7)/.8);guides.setAttribute('opacity',g);lines.setAttribute('opacity',Math.min(1,g*1.6));};
+draw(+(new URLSearchParams(location.search).get('t')||0));
+</script>

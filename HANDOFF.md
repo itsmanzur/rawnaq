@@ -10,14 +10,7 @@ It is released together with Rawnaq Pro and the demo site, free plugin first.
 
 ## Next steps, in order
 
-1. **New animated banner and icon: waiting for the maintainer's yes.** All new pictures are stored in the branch [`rawnaq-assets`](https://github.com/itsmanzur/rawnaq/tree/rawnaq-assets/rawnaq-assets), which is never merged into `main`. Get them without leaving `main`: `git fetch origin rawnaq-assets`, then `git restore --source=origin/rawnaq-assets --worktree rawnaq-assets`. After a yes, on a new branch from `main`:
-   - copy the two banner GIFs to `assets-wp-org/banners/` and the two icon GIFs to `assets-wp-org/icons/`, without the `-still.png` files,
-   - delete every PNG and SVG in those two folders. WordPress.org prefers svg, then png, then jpg, then gif, so an old still picture would hide the animation,
-   - copy `rawnaq-assets/source/` over `assets-wp-org/generator/`, then delete the `rawnaq-assets/` folder before you commit,
-   - the old icon is also in `rawnaq-site/assets/rawnaq-icon-256.png`.
-
-   After a no, leave the present ones; the release doesn't depend on them.
-2. **Release**, when the maintainer says so: RELEASE.md.
+1. **Release**, when the maintainer says so: RELEASE.md.
 
 ## What is new since the version people have (1.8.0)
 
@@ -31,6 +24,7 @@ The full list is in the changelog of `readme.txt`. In short:
 - The plugin's dashboard has the minimal look (ink, stone, paper, walnut) instead of green, also in dark mode and on phones.
 - New search-friendly title and rewritten readme.
 - 26 new WordPress.org screenshots with captions in place of the 10 old ones. After a design change, run the GitHub workflow "screenshots" on a branch: it takes them again and commits them there. Look at all 26 before you merge.
+- New animated banner and icon in `assets-wp-org/`, approved by the maintainer on 2026-12-27. They are GIFs only, on purpose: WordPress.org prefers svg, then png, then jpg, then gif, so a still picture next to them would hide the animation. That WordPress.org plays an animated banner is read from its import code; check it on the live page after the release. How to change them: `assets-wp-org/generator/render.cjs`.
 - Four small fixes: the Smart Form estimate after a click on a priced choice, the accent colour in the project window, wrapped numbers in the Material Calculator, the missing author name on project pages.
 
 ## Tested, and not tested
