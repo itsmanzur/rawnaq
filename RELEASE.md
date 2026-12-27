@@ -2,7 +2,7 @@
 
 Order for a joint release: **free plugin, then Rawnaq Pro, then the demo site.** Editing Pro 1.2.0 blocks needs the free 1.10.0, so the free one must be live first.
 
-A WordPress.org release can't be taken back and a version number can't be used twice. Start only after the maintainer's clear go-ahead, and stop if a check below fails.
+A WordPress.org release can't be taken back and a version number can't be used twice. How far the current release is, stands in HANDOFF.md under "Next steps". Start only after the maintainer's clear go-ahead, and stop if a check below fails.
 
 ## 1. Prepare
 

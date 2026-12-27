@@ -4,13 +4,20 @@ Last updated: 2026-12-27. If `git log` shows newer work than this, trust git and
 
 ## Right now
 
-**Version 1.10.0 is ready in `main` but not published.** WordPress.org had 1.8.0 on 2026-12-27, so sites get the changes of 1.9.0 and 1.10.0 together. There is no git tag for 1.8.0 or 1.9.0.
+**Version 1.10.0 is finished, tested and in `main`, but not published.** No code work is left for it. The release is halfway: see the next steps. WordPress.org had 1.8.0 on 2026-12-27, so sites get the changes of 1.9.0 and 1.10.0 together. There is no git tag for 1.8.0 or 1.9.0.
 
 It is released together with Rawnaq Pro and the demo site, free plugin first.
 
 ## Next steps, in order
 
-1. **Release** as in RELEASE.md. The maintainer gave the go-ahead on 2026-12-27. It waits for the two repository secrets `SVN_USERNAME` and `SVN_PASSWORD`, which only the maintainer can add. Then the dry run, then the tag.
+Steps 1 to 3 of RELEASE.md (prepare, build, check the zip) are done for the code that is in `main`. Do them again only if the code changes. What is left:
+
+1. **See how far it got**, because the release may have gone on from another computer: `git ls-remote --tags origin` (is there a `v1.10.0`?) and the version on https://wordpress.org/plugins/rawnaq/. If the tag exists, don't push it again; look at the run under Actions.
+2. **The maintainer adds two repository secrets** under Settings, Secrets and variables, Actions: `SVN_USERNAME` and `SVN_PASSWORD`. Not confirmed as of the date above. Ask whether it is done; nobody else can do it, and the values are never written in chat or in a file.
+3. **Dry run**, then **the tag `v1.10.0`**: RELEASE.md, step 4. The upload workflow has not run yet, so read the log of the dry run with care. The maintainer agreed to the release on 2026-12-27; ask for a short yes before you push the tag, because it publishes.
+4. **After the upload:** RELEASE.md, step 5. Then Rawnaq Pro, then the demo site.
+
+No computer needs an SVN program, and the maintainer doesn't want one installed.
 
 ## What is new since the version people have (1.8.0)
 
