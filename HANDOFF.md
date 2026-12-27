@@ -4,37 +4,22 @@ Last updated: 2026-12-27. If `git log` shows newer work than this, trust git and
 
 ## Right now
 
-**Version 1.10.0 is finished, tested and in `main`, but not published.** No code work is left for it. The release is halfway: see the next steps. WordPress.org had 1.8.0 on 2026-12-27, so sites get the changes of 1.9.0 and 1.10.0 together. There is no git tag for 1.8.0 or 1.9.0.
-
-It is released together with Rawnaq Pro and the demo site, free plugin first.
+**Version 1.10.0 is live on WordPress.org since 2026-12-27** (tag `v1.10.0`, commit ad2f8f9). The download was compared with our package: identical. The page shows the new title, the GIF banner and icon, and the 26 screenshots. Before it, sites had 1.8.0, so they get the changes of 1.9.0 and 1.10.0 together.
 
 ## Next steps, in order
 
-Steps 1 to 3 of RELEASE.md (prepare, build, check the zip) are done for the code that is in `main`. Do them again only if the code changes. What is left:
+1. **Rawnaq Pro, then the demo site.** Nothing is left to publish for the free plugin.
+2. **For the next release:** RELEASE.md. The two repository secrets are set and the upload by GitHub works: dry run first, then the tag. A cloud session may not be allowed to push the tag; push it from a computer then.
 
-1. **See how far it got**, because the release may have gone on from another computer: `git ls-remote --tags origin` (is there a `v1.10.0`?) and the version on https://wordpress.org/plugins/rawnaq/. If the tag exists, don't push it again; look at the run under Actions.
-2. **The maintainer adds two repository secrets** under Settings, Secrets and variables, Actions: `SVN_USERNAME` and `SVN_PASSWORD`. Not confirmed as of the date above. Ask whether it is done; nobody else can do it, and the values are never written in chat or in a file.
-3. **Dry run**, then **the tag `v1.10.0`**: RELEASE.md, step 4. The upload workflow has not run yet, so read the log of the dry run with care. The maintainer agreed to the release on 2026-12-27; ask for a short yes before you push the tag, because it publishes.
-4. **After the upload:** RELEASE.md, step 5. Then Rawnaq Pro, then the demo site.
+## What is new since the version people have (1.10.0)
 
-No computer needs an SVN program, and the maintainer doesn't want one installed.
+Nothing yet.
 
-## What is new since the version people have (1.8.0)
+Decisions that still count:
 
-The full list is in the changelog of `readme.txt`. In short:
-
-- Template library in the block editor: 16 sections, 7 pages and a full architecture website, added with one click.
-- All blocks are edited directly on the canvas.
-- Before/After Slider (the 12th free module) and a page for every project.
-- The "Quiet" look. New installs start with it; existing sites keep their look.
-- Cloudflare Turnstile for Smart Form; dynamic tags and global colours in Elementor.
-- The plugin's dashboard has the minimal look (ink, stone, paper, walnut) instead of green, also in dark mode and on phones.
-- New search-friendly title and rewritten readme.
-- 26 new WordPress.org screenshots with captions in place of the 10 old ones. After a design change, run the GitHub workflow "screenshots" on a branch: it takes them again and commits them there. Look at all 26 before you merge.
-- New animated banner and icon in `assets-wp-org/`, approved by the maintainer on 2026-12-27. They are GIFs only, on purpose: WordPress.org prefers svg, then png, then jpg, then gif, so a still picture next to them would hide the animation. That WordPress.org plays an animated banner is read from its import code; check it on the live page after the release. How to change them: `assets-wp-org/generator/render.cjs`.
-- GitHub uploads a release to WordPress.org when its tag is pushed. The maintainer wants no SVN program on the computers (2026-12-27).
-- Clean-up for Plugin Check: notes for translators, WordPress's own function for deleting files, and a safer text for the project question in Smart Form.
-- Four small fixes: the Smart Form estimate after a click on a priced choice, the accent colour in the project window, wrapped numbers in the Material Calculator, the missing author name on project pages.
+- The banner and icon in `assets-wp-org/` are GIFs only, on purpose: WordPress.org prefers svg, then png, then jpg, then gif, so a still picture next to them would hide the animation. How to change them: `assets-wp-org/generator/render.cjs`.
+- After a design change, run the GitHub workflow "screenshots" on a branch: it takes the 26 screenshots again and commits them there. Look at all 26 before you merge.
+- The maintainer wants no SVN program on the computers (2026-12-27). GitHub uploads a release when its tag is pushed.
 
 ## Tested, and not tested
 
