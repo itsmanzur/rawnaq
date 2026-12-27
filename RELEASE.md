@@ -36,32 +36,29 @@ It packs the committed files only. `.gitattributes` says what stays out (this fi
 
 If anything changes after this, commit it, build again and check again.
 
-## 4. Tag and GitHub release
+## 4. Publish: push the tag
+
+GitHub uploads to WordPress.org (`.github/workflows/wporg-deploy.yml`), so no computer needs an SVN program. It uses two repository secrets that only the maintainer can add, under Settings, Secrets and variables, Actions: `SVN_USERNAME` and `SVN_PASSWORD` (the SVN password from the WordPress.org profile, Account & Security). Never ask for them in chat, and never put them in a file or a command.
+
+**First a dry run.** It does everything except the upload:
+
+```bash
+git push --force origin main:wporg-dry-run
+```
+
+Open the run under Actions, "Deploy to WordPress.org", and read the file list at the end of the upload step. Added and deleted files must match the release. In `assets/` the folder `blueprints` (the live preview) must stay. Pictures that are not in `assets-wp-org/` are deleted there; that is intended.
+
+**Then publish.** Pushing the tag can't be taken back:
 
 ```bash
 git tag v1.10.0 && git push origin v1.10.0
 ```
 
-Create a GitHub release from the tag with the changelog entry as text and the zip attached (`gh release create v1.10.0 dist/rawnaq-1.10.0.zip`, or on the website).
+The run stops by itself if the tag and the version differ, if the commit is not in `main`, or if a check of the package fails. It puts the new version in `trunk` and `tags/`, replaces the pictures, and makes the GitHub release with the changelog and the zip. If it failed before the upload, fix the cause and use "Re-run jobs"; "already published" in its log means that nothing was uploaded.
 
-## 5. WordPress.org (SVN)
+The banner and icon are GIFs only, on purpose. A PNG, JPG or SVG next to them would hide the animation.
 
-This needs the maintainer's WordPress.org SVN sign-in. It stays on their computer: never ask for the password in chat, and never put it in a file or a command. Look for a saved sign-in or an existing SVN folder first. With TortoiseSVN only, prepare the folder and let the maintainer press Commit.
-
-```bash
-svn checkout --depth immediates https://plugins.svn.wordpress.org/rawnaq svn-rawnaq   # outside this repository
-cd svn-rawnaq
-svn update --set-depth infinity trunk assets
-svn update --set-depth immediates tags        # tags/1.10.0 must not exist yet
-```
-
-1. Make `trunk/` the exact contents of the `rawnaq` folder in the checked zip. Windows: `robocopy UNPACKED\rawnaq trunk /MIR /XD .svn`. Elsewhere: `rsync -rc --delete --exclude=.svn UNPACKED/rawnaq/ trunk/`.
-2. Make `assets/` the pictures of `assets-wp-org/banners`, `icons` and `screenshots`, all directly in `assets/`, without subfolders. Not `generator`. Delete live pictures that we no longer have: the new screenshots are JPG, and an old PNG with the same number must go. The banner and icon are GIFs: delete `icon.svg` and every `banner-*.png` and `icon-*.png` from `assets/`, or WordPress.org shows the old still ones.
-3. `svn status`: `svn add --force trunk assets` for new files, `svn rm` for the ones marked `!`.
-4. `svn cp trunk tags/1.10.0`
-5. Read `svn status` once more, then `svn commit -m "Release 1.10.0"`.
-
-## 6. After the upload
+## 5. After the upload
 
 - If WordPress.org sends a confirmation email for the release, the maintainer must click it.
 - WordPress.org holds a new version for some hours while it scans it. Until the plugin page shows the new version, say "uploaded, waiting", not "live".
