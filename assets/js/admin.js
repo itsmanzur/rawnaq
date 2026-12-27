@@ -1,6 +1,6 @@
 /**
- * Rawnaq Admin — v2 redesign
- * Drop-in replacement for assets/js/admin.js (works with the existing PHP markup).
+ * Rawnaq Admin
+ * Builds the dashboard on the PHP markup.
  * Keeps every original behaviour: tab routing, module toggles, AJAX save
  * (rawnaq_save_modules), dock counter reset (rawnaq_dock_reset_clicks),
  * dock status override, CRM / webhook tests, and documentation cheat sheets.
@@ -10,30 +10,24 @@
 
 	/* ------------------------------------------------------------------ icons */
 	var I = {
-		home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
-		grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
-		book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5v-2z"/><path d="M8 7h8M8 11h6"/></svg>',
-		chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>',
-		cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>',
-		search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-		sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-		moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+		home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+		grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+		book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5v-2z"/><path d="M8 7h8M8 11h6"/></svg>',
+		chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>',
+		cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>',
+		search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+		sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+		moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
 		check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
-		alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',
-		bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
-		click: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 9 5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2 8 5.1M5.1 8 2.2 7.2M14 4.1 12 6.2M6.2 12l-2.1 2"/></svg>',
-		layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>',
-		code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>',
-		wp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5 8.5 9 20l3-8 3 8 4-11.5M3.5 8.5h4M15 8.5h5"/></svg>',
-		eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-		eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.4 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.6 8 10 8a9.7 9.7 0 0 0 5.4-1.6M2 2l20 20M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
-		chevron: '<svg class="rq-doc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
-		arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-		copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
-		save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>',
-		toggle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg>',
-		plug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>',
-		help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>'
+		alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',
+		eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+		eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.4 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.6 8 10 8a9.7 9.7 0 0 0 5.4-1.6M2 2l20 20M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+		chevron: '<svg class="rq-doc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+		copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+		save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>',
+		toggle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg>',
+		plug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>',
+		help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>'
 	};
 
 	var TABS = [
@@ -137,13 +131,11 @@
 	function buildNav() {
 		var nav = wrap.querySelector('.rawnaq-nav');
 		if (!nav) { return; }
-		nav.insertBefore(el('div', 'rq-nav-label', 'Menu'), nav.firstChild);
 		indicator = el('span', 'rq-nav-indicator');
 		nav.appendChild(indicator);
 		nav.querySelectorAll('.nav-item').forEach(function (a) {
 			var tab = a.getAttribute('data-tab');
 			var def = TABS.filter(function (t) { return t.id === tab; })[0];
-			var idx = TABS.indexOf(def);
 			var ico = a.querySelector('.nav-icon');
 			if (def) {
 				if (ico) { ico.innerHTML = I[def.icon]; }
@@ -156,7 +148,6 @@
 				var c = el('span', 'rq-nav-count'); c.id = 'rq-nav-modules-count';
 				a.appendChild(c);
 			}
-			if (idx > -1) { a.appendChild(el('span', 'rq-nav-key', String(idx + 1))); }
 		});
 		var foot = wrap.querySelector('.sidebar-footer p');
 		if (foot) {
@@ -224,25 +215,19 @@
 		});
 	}
 	function refreshActiveCount() {
-		var total = cards.length;
+		var total = wrap.querySelectorAll('.module-toggle-input').length;
 		var on = wrap.querySelectorAll('.module-toggle-input:checked').length;
 		var num = document.getElementById('modules-active-count');
 		if (num) { num.textContent = String(on); }
 		var nc = document.getElementById('rq-nav-modules-count');
-		if (nc) { nc.textContent = on + '/' + total; }
-		var ring = wrap.querySelector('.rq-ring-fg');
-		if (ring) {
-			var C = 2 * Math.PI * 20;
-			ring.style.strokeDasharray = C;
-			ring.style.strokeDashoffset = total ? C - (C * on / total) : C;
-		}
+		if (nc) { nc.textContent = on + ' / ' + total; }
 		var dv = document.getElementById('rq-dash-active');
 		if (dv) { dv.innerHTML = on + '<small> / ' + total + '</small>'; }
-		var dm = document.getElementById('rq-dash-meter');
-		if (dm) { dm.style.width = (total ? (on / total) * 100 : 0) + '%'; }
 		wrap.querySelectorAll('.rq-el-chip').forEach(function (chip) {
 			var inp = document.querySelector('.module-toggle-input[name="' + chip.getAttribute('data-name') + '"]');
-			chip.classList.toggle('is-on', !!(inp && inp.checked));
+			var isOn = !!(inp && inp.checked);
+			chip.classList.toggle('is-on', isOn);
+			chip.querySelector('.rq-el-state').textContent = inp ? (isOn ? 'On' : 'Off') : 'Pro';
 		});
 	}
 	function updateCardState(input) {
@@ -277,11 +262,9 @@
 		var stat = document.getElementById('modules-active-stat');
 		var h2 = intro ? intro.querySelector('h2') : panel.querySelector('h2');
 		var desc = intro ? intro.querySelector('.section-desc') : panel.querySelector('.section-desc');
-		var kicker = intro ? intro.querySelector('.modules-kicker') : null;
 
 		var hero = el('div', 'modules-hero');
 		var heroLeft = el('div');
-		if (kicker) { heroLeft.appendChild(kicker); }
 		if (h2) { heroLeft.appendChild(h2); }
 		if (desc) { heroLeft.appendChild(desc); }
 		hero.appendChild(heroLeft);
@@ -290,16 +273,9 @@
 			stat.className = 'modules-stat';
 			var num = document.getElementById('modules-active-count');
 			if (num) { num.className = 'modules-stat-num'; }
-			var text = el('div', 'modules-stat-text');
-			var row = el('div');
-			if (num) { row.appendChild(num); }
-			var of = el('span', 'rq-of'); of.textContent = ' / ' + cards.length;
-			row.appendChild(of);
-			text.appendChild(row);
-			var label = el('span', 'modules-stat-label'); label.textContent = 'Elements active';
-			text.appendChild(label);
-			stat.innerHTML = '<svg class="rq-ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="rq-ring-bg" cx="23" cy="23" r="20"/><circle class="rq-ring-fg" cx="23" cy="23" r="20"/></svg>';
-			stat.appendChild(text);
+			stat.textContent = '';
+			if (num) { stat.appendChild(num); }
+			stat.appendChild(document.createTextNode(' of ' + wrap.querySelectorAll('.module-toggle-input').length + ' on'));
 			hero.appendChild(stat);
 		}
 
@@ -310,10 +286,8 @@
 		}
 
 		// toolbar: search + category chips + bulk actions
-		var cats = {};
-		moduleData().forEach(function (m) {
-			if (m.cat) { cats[m.cat] = (cats[m.cat] || 0) + 1; }
-		});
+		var GROUPS = { layout: 'Layout', showcase: 'Showcase', interactions: 'Forms and contact', estimation: 'Calculators', spatial: 'Space and 3D' };
+		function inGroup(card, group) { return group === '__pro' ? card.getAttribute('data-pro') === '1' : card.getAttribute('data-category') === group; }
 		var bar = el('div', 'rq-toolbar');
 		var s = el('label', 'rq-search', I.search);
 		var input = el('input'); input.type = 'search'; input.placeholder = 'Search elements…'; input.id = 'rq-mod-search';
@@ -331,8 +305,11 @@
 			chips.appendChild(b);
 		}
 		chip('All', '', cards.length);
-		chip('Active', '__on', 0);
-		Object.keys(cats).forEach(function (k) { chip(k, k, cats[k]); });
+		chip('On', '__on', 0);
+		Object.keys(GROUPS).concat('__pro').forEach(function (group) {
+			var count = cards.filter(function (card) { return inGroup(card, group); }).length;
+			if (count) { chip(GROUPS[group] || 'Pro', group, count); }
+		});
 		bar.appendChild(chips);
 		var end = el('div', 'rq-toolbar-end');
 		var seg = el('div', 'rq-seg');
@@ -355,7 +332,7 @@
 			var q = input.value.trim().toLowerCase();
 			var shown = 0;
 			moduleData().forEach(function (m) {
-				var okCat = !activeCat || (activeCat === '__on' ? (m.input && m.input.checked) : m.cat === activeCat);
+				var okCat = !activeCat || (activeCat === '__on' ? (m.input && m.input.checked) : inGroup(m.card, activeCat));
 				var okQ = !q || (m.name + ' ' + m.cat + ' ' + m.desc).toLowerCase().indexOf(q) > -1;
 				var vis = okCat && okQ;
 				m.card.classList.toggle('rq-hidden', !vis);
@@ -380,23 +357,18 @@
 		});
 		panel._rqFilter = applyFilter;
 
-		// per-card extras: docs link + cursor spotlight
+		// a link to the guide on each card
 		cards.forEach(function (card) {
 			var name = ((card.querySelector('h4') || {}).textContent || '').trim();
 			var info = card.querySelector('.module-info');
 			if (info && findDoc(name)) {
 				var act = el('div', 'rq-card-actions');
-				var d = el('button', 'rq-linkish', 'How to use ' + I.arrow);
+				var d = el('button', 'rq-linkish', 'How to use');
 				d.type = 'button';
 				d.addEventListener('click', function () { openDoc(findDoc(name)); });
 				act.appendChild(d);
 				card.appendChild(act);
 			}
-			card.addEventListener('pointermove', function (e) {
-				var r = card.getBoundingClientRect();
-				card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-				card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-			});
 		});
 
 		wrap.querySelectorAll('.module-toggle-input').forEach(function (inp) {
@@ -708,7 +680,7 @@
 		if (!docCards.length) { return; }
 
 		var head = el('div', 'rq-page-head');
-		var hc = el('div', '', '<p class="rq-eyebrow">Guides</p>');
+		var hc = el('div');
 		var h2 = el('h2'); h2.textContent = 'Documentation & Usage Guide';
 		var desc = el('p', 'section-desc'); desc.textContent = 'Interactive reference guides, ready-to-copy shortcodes, and dynamic triggers for all modules.';
 		hc.appendChild(h2);
@@ -861,7 +833,7 @@
 		var h2 = panel.querySelector(':scope > h2');
 		var desc = panel.querySelector(':scope > .section-desc');
 		var head = el('div', 'rq-page-head');
-		var hc = el('div', '', '<p class="rq-eyebrow">Analytics</p>');
+		var hc = el('div');
 		if (h2) { hc.appendChild(h2); }
 		if (desc) { hc.appendChild(desc); }
 		head.appendChild(hc);
@@ -973,7 +945,7 @@
 		var h2 = panel.querySelector(':scope > h2');
 		var desc = panel.querySelector(':scope > .section-desc');
 		var head = el('div', 'rq-page-head');
-		var hc = el('div', '', '<p class="rq-eyebrow">Environment</p>');
+		var hc = el('div');
 		if (h2) { hc.appendChild(h2); }
 		if (desc) { hc.appendChild(desc); }
 		head.appendChild(hc);
@@ -982,24 +954,6 @@
 		copy.addEventListener('click', copySystem);
 		head.appendChild(copy);
 		panel.insertBefore(head, panel.firstChild);
-
-		var icons = [['wp', ''], ['code', 'is-violet'], ['layers', 'is-gold'], ['grid', 'is-blue']];
-		var grid = el('div', 'rq-sys-grid');
-		sysRows().forEach(function (r, i) {
-			var ic = icons[i % icons.length];
-			var t = el('div', 'rq-sys-tile', '<span class="rq-stat-ico ' + ic[1] + '">' + I[ic[0]] + '</span>');
-			var k = el('div', 'rq-sys-k'); k.textContent = r.k;
-			var v = el('div', 'rq-sys-v'); v.innerHTML = r.html;
-			t.appendChild(k); t.appendChild(v);
-			grid.appendChild(t);
-		});
-		if (head && head.parentNode) {
-			head.parentNode.insertBefore(grid, head.nextSibling);
-		} else {
-			panel.appendChild(grid);
-		}
-		var card = panel.querySelector('.rawnaq-card');
-		if (card) { card.insertBefore(el('div', 'rq-card-head', '<h3>Full report</h3>'), card.firstChild); }
 	}
 	function copySystem() {
 		var lines = ['### Rawnaq System Report', 'Plugin: ' + ((wrap.querySelector('.plugin-badge') || {}).textContent || '').trim()];
@@ -1024,32 +978,31 @@
 		if (!panel) { return; }
 		var banner = panel.querySelector('.welcome-banner');
 		if (banner) {
-			var h = new Date().getHours();
-			var greet = el('span', 'rq-greet');
-			greet.textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + ' 👋';
-			banner.insertBefore(greet, banner.firstChild);
+			var intro = el('div');
+			var text = banner.querySelector('p');
+			if (text) { intro.appendChild(text); }
 			var actions = el('div', 'rq-hero-actions');
-			var go = el('button', 'btn btn-primary', I.grid + ' Manage elements'); go.type = 'button'; go.setAttribute('data-rq-go', 'modules');
-			var docs = el('button', 'rq-btn rq-btn-ghost', I.book + ' Read the docs'); docs.type = 'button'; docs.setAttribute('data-rq-go', 'docs');
+			var go = el('button', 'btn btn-primary', 'Choose elements'); go.type = 'button'; go.setAttribute('data-rq-go', 'modules');
+			var docs = el('button', 'rq-btn rq-btn-ghost', 'Read the guides'); docs.type = 'button'; docs.setAttribute('data-rq-go', 'docs');
 			actions.appendChild(go); actions.appendChild(docs);
-			banner.appendChild(actions);
-			banner.insertAdjacentHTML('beforeend',
-				'<svg class="rq-hero-art" viewBox="0 0 150 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">' +
-				'<g class="rq-spin" opacity=".55"><rect x="35" y="35" width="80" height="80" rx="6"/><rect x="35" y="35" width="80" height="80" rx="6" transform="rotate(45 75 75)"/></g>' +
-				'<circle cx="75" cy="75" r="58" stroke-dasharray="2 6" opacity=".5"/>' +
-				'<path d="M75 40l8 27 27 8-27 8-8 27-8-27-27-8 27-8z" fill="currentColor" fill-opacity=".12"/></svg>');
+			intro.appendChild(actions);
+			banner.appendChild(intro);
 		}
 
-		// stat tiles
+		// figures
 		var rows = sysRows();
 		var findRow = function (re) { return rows.filter(function (r) { return re.test(r.k); })[0] || { v: '—', html: '—' }; };
 		var totalClicks = (document.getElementById('dock-stat-total') || {}).textContent || '0';
 		var stats = el('div', 'rq-stats');
+		function safe(value) { return $('<div>').text(value).html(); }
+		function stat(tab, label, id, value, foot) {
+			return '<button type="button" class="rq-stat" data-rq-go="' + tab + '"><span class="rq-stat-label">' + label + '</span><span class="rq-stat-value"' + (id ? ' id="' + id + '"' : '') + '>' + value + '</span>' + (foot ? '<span class="rq-stat-foot">' + foot + '</span>' : '') + '</button>';
+		}
 		stats.innerHTML =
-			'<button type="button" class="rq-stat" data-rq-go="modules"><div class="rq-stat-top"><span class="rq-stat-label">Active elements</span><span class="rq-stat-ico">' + I.bolt + '</span></div><div class="rq-stat-value" id="rq-dash-active">0</div><div class="rq-meter"><i id="rq-dash-meter"></i></div></button>' +
-			'<button type="button" class="rq-stat" data-rq-go="dock-stats"><div class="rq-stat-top"><span class="rq-stat-label">Dock clicks</span><span class="rq-stat-ico is-gold">' + I.click + '</span></div><div class="rq-stat-value" id="rq-dash-clicks">0</div><div class="rq-stat-foot">All-time, site-wide</div></button>' +
-			'<button type="button" class="rq-stat" data-rq-go="system"><div class="rq-stat-top"><span class="rq-stat-label">Elementor</span><span class="rq-stat-ico is-violet">' + I.layers + '</span></div><div class="rq-stat-value" style="font-size:18px">' + findRow(/elementor/i).html + '</div><div class="rq-stat-foot">Gutenberg: ' + $('<div>').text(findRow(/gutenberg/i).v).html() + '</div></button>' +
-			'<button type="button" class="rq-stat" data-rq-go="system"><div class="rq-stat-top"><span class="rq-stat-label">PHP version</span><span class="rq-stat-ico is-blue">' + I.code + '</span></div><div class="rq-stat-value">' + $('<div>').text(findRow(/php/i).v).html() + '</div><div class="rq-stat-foot">WordPress ' + $('<div>').text(findRow(/wordpress/i).v).html() + '</div></button>';
+			stat('modules', 'Elements on', 'rq-dash-active', '0', 'The rest add nothing to your pages') +
+			stat('dock-stats', 'Dock clicks', 'rq-dash-clicks', '0', 'All time, whole site') +
+			stat('system', 'Elementor', '', findRow(/elementor/i).html, 'Block editor: ' + safe(findRow(/gutenberg/i).v)) +
+			stat('system', 'WordPress', '', safe(findRow(/wordpress/i).v), 'PHP ' + safe(findRow(/php/i).v));
 		if (banner) { banner.parentNode.insertBefore(stats, banner.nextSibling); }
 		countUp(document.getElementById('rq-dash-clicks'), totalClicks);
 
@@ -1065,19 +1018,18 @@
 				var qh = qs.querySelector('h3');
 				var head = el('div', 'rq-card-head');
 				var t = el('h3'); t.textContent = 'Your elements';
-				var m = el('button', 'rq-linkish', 'Manage →'); m.type = 'button'; m.setAttribute('data-rq-go', 'modules');
+				var m = el('button', 'rq-linkish', 'Manage'); m.type = 'button'; m.setAttribute('data-rq-go', 'modules');
 				head.appendChild(t); head.appendChild(m);
 				if (qh) { qh.replaceWith(head); } else { qs.insertBefore(head, qs.firstChild); }
 				var qp = qs.querySelector('p');
-				if (qp) { qp.className = 'section-desc'; qp.style.margin = '0 0 14px'; qp.textContent = 'Search any active element by name in Elementor or Gutenberg. Click one to jump to its settings.'; }
+				if (qp) { qp.className = 'section-desc'; qp.style.margin = '0 0 14px'; qp.textContent = 'Search for an element by its name in the block editor, Elementor or Divi.'; }
 				var list = el('div', 'rq-el-list');
 				moduleData().forEach(function (md) {
 					var c = el('button', 'rq-el-chip');
 					c.type = 'button';
 					c.setAttribute('data-name', md.input ? md.input.name : '');
-					c.appendChild(el('span', 'rq-dot'));
 					var n = el('span'); n.textContent = md.name.trim(); c.appendChild(n);
-					var k = el('span', 'rq-el-cat'); k.textContent = md.cat.trim(); c.appendChild(k);
+					c.appendChild(el('span', 'rq-el-state'));
 					c.addEventListener('click', function () { showTab('modules', true); setTimeout(function () { flashCard(md.card); }, 120); });
 					list.appendChild(c);
 				});
@@ -1085,10 +1037,9 @@
 			}
 			if (sp) {
 				sp.classList.add('rq-principle');
-				sp.insertAdjacentHTML('afterbegin', '<span class="rq-stat-ico" style="margin-bottom:14px">' + I.bolt + '</span>');
 				var ul = el('ul');
-				['Zero jQuery or frameworks on the frontend', 'Assets load only on pages that use an element', 'Disabled elements ship 0 bytes'].forEach(function (txt) {
-					var li = el('li', '', I.check); var s = el('span'); s.textContent = txt; li.appendChild(s); ul.appendChild(li);
+				['No jQuery and no framework on your site', 'Files load only on pages that use the element', 'An element that is off loads nothing'].forEach(function (txt) {
+					var li = el('li'); li.textContent = txt; ul.appendChild(li);
 				});
 				sp.appendChild(ul);
 			}
