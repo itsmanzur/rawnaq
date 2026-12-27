@@ -10,15 +10,14 @@ It is released together with Rawnaq Pro and the demo site, free plugin first.
 
 ## Next steps, in order
 
-1. **New screenshots: waiting for the maintainer's yes.** 26 pictures and four small bug fixes are in [pull request 9](https://github.com/itsmanzur/rawnaq/pull/9). Show them, and merge it after a yes. Its picture 25 still shows the old green dashboard: after both are in `main`, run the GitHub workflow "screenshots" again. Check whether it is already merged: `git branch -r --merged origin/main` lists `claude/project-thread-yynlw0`.
-2. **New animated banner and icon: waiting for the maintainer's yes.** All new pictures are stored in the branch [`rawnaq-assets`](https://github.com/itsmanzur/rawnaq/tree/rawnaq-assets/rawnaq-assets), which is never merged into `main`. Get them without leaving `main`: `git fetch origin rawnaq-assets`, then `git restore --source=origin/rawnaq-assets --worktree rawnaq-assets`. After a yes, on a new branch from `main`:
+1. **New animated banner and icon: waiting for the maintainer's yes.** All new pictures are stored in the branch [`rawnaq-assets`](https://github.com/itsmanzur/rawnaq/tree/rawnaq-assets/rawnaq-assets), which is never merged into `main`. Get them without leaving `main`: `git fetch origin rawnaq-assets`, then `git restore --source=origin/rawnaq-assets --worktree rawnaq-assets`. After a yes, on a new branch from `main`:
    - copy the two banner GIFs to `assets-wp-org/banners/` and the two icon GIFs to `assets-wp-org/icons/`, without the `-still.png` files,
    - delete every PNG and SVG in those two folders. WordPress.org prefers svg, then png, then jpg, then gif, so an old still picture would hide the animation,
    - copy `rawnaq-assets/source/` over `assets-wp-org/generator/`, then delete the `rawnaq-assets/` folder before you commit,
    - the old icon is also in `rawnaq-site/assets/rawnaq-icon-256.png`.
 
    After a no, leave the present ones; the release doesn't depend on them.
-3. **Release**, when the maintainer says so: RELEASE.md.
+2. **Release**, when the maintainer says so: RELEASE.md.
 
 ## What is new since the version people have (1.8.0)
 
@@ -31,6 +30,8 @@ The full list is in the changelog of `readme.txt`. In short:
 - Cloudflare Turnstile for Smart Form; dynamic tags and global colours in Elementor.
 - The plugin's dashboard has the minimal look (ink, stone, paper, walnut) instead of green, also in dark mode and on phones.
 - New search-friendly title and rewritten readme.
+- 26 new WordPress.org screenshots with captions in place of the 10 old ones. After a design change, run the GitHub workflow "screenshots" on a branch: it takes them again and commits them there. Look at all 26 before you merge.
+- Four small fixes: the Smart Form estimate after a click on a priced choice, the accent colour in the project window, wrapped numbers in the Material Calculator, the missing author name on project pages.
 
 ## Tested, and not tested
 

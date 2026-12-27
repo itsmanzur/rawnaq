@@ -35,7 +35,7 @@ async function to( page, selector, offset = 0 ) {
 /** Wait until the fonts and the pictures in view are there, in the page and in the frames in it. */
 async function settle( page ) {
 	const missing = () => Promise.all( page.frames().map( ( frame ) => frame.evaluate( async () => {
-		const fonts = [ ...document.fonts ].filter( ( font ) => /Cardo|Inter/.test( font.family ) );
+		const fonts = [ ...document.fonts ].filter( ( font ) => /Cardo|Inter|Space Grotesk/.test( font.family ) );
 		await Promise.race( [ Promise.allSettled( fonts.map( ( font ) => font.load() ) ), new Promise( ( done ) => setTimeout( done, 5000 ) ) ] );
 		const pictures = [ ...document.images ].filter( ( image ) => {
 			const box = image.getBoundingClientRect();
