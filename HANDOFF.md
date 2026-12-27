@@ -11,10 +11,10 @@ It is released together with Rawnaq Pro and the demo site, free plugin first.
 ## Next steps, in order
 
 1. **New screenshots: waiting for the maintainer's yes.** 26 pictures and four small bug fixes are in [pull request 9](https://github.com/itsmanzur/rawnaq/pull/9). Show them, and merge it after a yes. Check whether it is already merged: `git branch -r --merged origin/main` lists `claude/project-thread-yynlw0`.
-2. **New animated banner and icon: waiting for the maintainer's yes.** They are in `assets-wp-org/proposed/`; open the GIFs to show them. After a yes:
-   - move the two banners to `assets-wp-org/banners/` and the two icons to `assets-wp-org/icons/`,
+2. **New animated banner and icon: waiting for the maintainer's yes.** All new pictures are stored in the branch [`rawnaq-assets`](https://github.com/itsmanzur/rawnaq/tree/rawnaq-assets/rawnaq-assets), which is never merged into `main`. Get them without leaving `main`: `git fetch origin rawnaq-assets`, then `git restore --source=origin/rawnaq-assets --worktree rawnaq-assets`. After a yes, on a new branch from `main`:
+   - copy the two banner GIFs to `assets-wp-org/banners/` and the two icon GIFs to `assets-wp-org/icons/`, without the `-still.png` files,
    - delete every PNG and SVG in those two folders. WordPress.org prefers svg, then png, then jpg, then gif, so an old still picture would hide the animation,
-   - move `proposed/src/` to `assets-wp-org/generator/`, where it replaces the old `banner.html` and `icon.html`, and delete `proposed/`,
+   - copy `rawnaq-assets/source/` over `assets-wp-org/generator/`, then delete the `rawnaq-assets/` folder before you commit,
    - the old icon is also in `rawnaq-site/assets/rawnaq-icon-256.png`.
 
    After a no, leave the present ones; the release doesn't depend on them.
