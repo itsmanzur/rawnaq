@@ -1621,7 +1621,7 @@
 
 			var title = project.title || t('caseStudy', 'Case Study');
 			var inquiryTpl = t('inquiryRegarding', 'Inquiry regarding %s');
-			var projectDiscussTpl = t('projectDiscuss', 'I am interested in discussing a project similar to "%s"%s.');
+			var projectDiscussTpl = t('projectDiscuss', 'I am interested in discussing a project similar to "%1$s"%2$s.');
 			var clientLabelTpl = t('clientLabel', ' (Client: %s)');
 			var forClientTpl = t('forClient', ' for %s');
 
@@ -1630,7 +1630,7 @@
 
 			var prefillData = {
 				subject: inquiryTpl.replace('%s', title),
-				project_details: projectDiscussTpl.replace('%s', project.title || '').replace('%s', clientSuffix),
+				project_details: projectDiscussTpl.replace(/%1\$s|%s/, function () { return project.title || ''; }).replace(/%2\$s|%s/, function () { return clientSuffix; }),
 				message: inquiryTpl.replace('%s', title) + forClientSuffix + '.',
 				service: Array.isArray(project.services) ? project.services[0] : (project.services || ''),
 				budget: project.budget || ''

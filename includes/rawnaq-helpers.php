@@ -118,7 +118,7 @@ function rawnaq_scroll_story_markup( $chapters, $side = 'left', $options = [] ) 
 					<?php foreach ( $chapters as $i => $ch ) : ?>
 						<?php
 						$chapter_num = str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT );
-						$fallback_kicker = ! empty( $ch['kicker'] ) ? $ch['kicker'] : sprintf( __( 'Chapter %s', 'rawnaq' ), $chapter_num );
+						$fallback_kicker = ! empty( $ch['kicker'] ) ? $ch['kicker'] : sprintf( /* translators: %s: chapter number */ __( 'Chapter %s', 'rawnaq' ), $chapter_num );
 						?>
 						<div class="rawnaq-story-media<?php echo 0 === $i ? ' is-active' : ''; ?>" data-index="<?php echo esc_attr( (string) $i ); ?>">
 							<?php if ( ! empty( $ch['video'] ) ) : ?>
@@ -135,7 +135,7 @@ function rawnaq_scroll_story_markup( $chapters, $side = 'left', $options = [] ) 
 											<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
 											<span><?php echo esc_html( $fallback_kicker ); ?></span>
 										</div>
-										<h4 class="rawnaq-story-fallback-title"><?php echo esc_html( ! empty( $ch['title'] ) ? $ch['title'] : sprintf( __( 'Chapter %s', 'rawnaq' ), $chapter_num ) ); ?></h4>
+										<h4 class="rawnaq-story-fallback-title"><?php echo esc_html( ! empty( $ch['title'] ) ? $ch['title'] : sprintf( /* translators: %s: chapter number */ __( 'Chapter %s', 'rawnaq' ), $chapter_num ) ); ?></h4>
 										<div class="rawnaq-story-fallback-wireframe">
 											<div class="rawnaq-story-wire-chip"></div>
 											<div class="rawnaq-story-wire-lines">
@@ -172,7 +172,7 @@ function rawnaq_scroll_story_markup( $chapters, $side = 'left', $options = [] ) 
 					<?php
 					$chapter_num = str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT );
 					$anchor = ! empty( $ch['anchor'] ) ? sanitize_title( $ch['anchor'] ) : ( ! empty( $ch['title'] ) ? sanitize_title( $ch['title'] ) : 'chapter-' . ( $i + 1 ) );
-					$kicker = ! empty( $ch['kicker'] ) ? $ch['kicker'] : sprintf( __( 'Chapter %s', 'rawnaq' ), $chapter_num );
+					$kicker = ! empty( $ch['kicker'] ) ? $ch['kicker'] : sprintf( /* translators: %s: chapter number */ __( 'Chapter %s', 'rawnaq' ), $chapter_num );
 					?>
 					<section class="rawnaq-story-chapter<?php echo 0 === $i ? ' is-active' : ''; ?>"
 						id="<?php echo esc_attr( $anchor ); ?>"

@@ -1444,6 +1444,7 @@ function rawnaq_smart_form_verify_spam_check( $token ) {
 		return false;
 	}
 	$response = wp_remote_post(
+		// phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- The address that checks a Turnstile answer, not a file for the page.
 		'https://challenges.cloudflare.com/turnstile/v0/siteverify',
 		[
 			'timeout' => 8,
@@ -1738,7 +1739,7 @@ function rawnaq_smart_form_delete_entry_files( $post_id ) {
 		$abs_path  = $upload_dir . '/' . $rel_path;
 		$real_file = realpath( $abs_path );
 		if ( $real_file && 0 === strpos( $real_file, $real_dir ) && is_file( $real_file ) ) {
-			@unlink( $real_file );
+			wp_delete_file( $real_file );
 		}
 	}
 }
@@ -2413,7 +2414,8 @@ function rawnaq_smart_form_discard_files( array $paths ) {
 		}
 		$norm_file = wp_normalize_path( $real_file );
 		if ( 0 === strpos( $norm_file, $norm_dir ) ) {
-			if ( @unlink( $real_file ) ) {
+			wp_delete_file( $real_file );
+			if ( ! file_exists( $real_file ) ) {
 				$unlinked++;
 			}
 		}
@@ -2942,7 +2944,7 @@ function rawnaq_smart_form_daily_cleanup() {
 					}
 					$file_path = $upload_dir . '/' . $item;
 					if ( is_file( $file_path ) && filemtime( $file_path ) < $cutoff ) {
-						@unlink( $file_path );
+						wp_delete_file( $file_path );
 					}
 				}
 			}

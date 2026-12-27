@@ -376,7 +376,7 @@ class Rawnaq_Library {
 				'images'     => $images,
 				'canUpload'  => current_user_can( 'upload_files' ),
 				'canAddSite' => current_user_can( 'manage_options' ),
-				'blockTheme' => wp_is_block_theme(),
+				'blockTheme' => function_exists( 'wp_is_block_theme' ) && wp_is_block_theme(),
 				'frontPage'  => 'page' === get_option( 'show_on_front' ) ? get_the_title( (int) get_option( 'page_on_front' ) ) : '',
 				'modulesUrl' => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=rawnaq' ) : '',
 			]
@@ -415,7 +415,7 @@ class Rawnaq_Library {
 				$urls[ $key ] = self::get_preview_url( $id, $key );
 			}
 			$content = Rawnaq_Library_Site::link_pages( self::get_content( $items[ $item['pages'][ $page ]['template'] ] ), $urls );
-			if ( wp_is_block_theme() ) {
+			if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
 				$header = Rawnaq_Library_Site::get_part_preview( $item, 'header', $urls );
 				$footer = Rawnaq_Library_Site::get_part_preview( $item, 'footer', $urls );
 			}

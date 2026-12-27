@@ -1,0 +1,72 @@
+name: Deploy to WordPress.org
+
+# Pushing a tag like v1.10.0 PUBLISHES that version. It can't be taken back.
+# Pushing the branch "wporg-dry-run" does everything except the upload.
+# Needs the repository secrets SVN_USERNAME and SVN_PASSWORD. See RELEASE.md.
+on:
+  push:
+    tags: [ 'v[0-9]+.[0-9]+.[0-9]+' ]
+    branches: [ wporg-dry-run ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wporg-deploy
+
+env:
+  SLUG: rawnaq
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the package
+        run: |
+          mkdir -p build wporg-assets
+          git archive --format=tar --prefix="$SLUG/" HEAD | tar x -C build
+          cp assets-wp-org/banners/*.gif assets-wp-org/icons/*.gif assets-wp-org/screenshots/*.jpg wporg-assets/
+          # The live preview on WordPress.org. Without it the upload would delete it.
+          cp -r assets-wp-org/blueprints wporg-assets/
+          node bin/release-check.mjs "build/$SLUG" --built
+
+      - name: The tag must match the version and be in main
+        run: |
+          VERSION="$(sed -nE 's/^[ */#]*Version:[[:space:]]*([0-9.]+).*/\1/p' "build/$SLUG/$SLUG.php" | head -1)"
+          test -n "$VERSION"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            [ "$GITHUB_REF_NAME" = "v$VERSION" ] || { echo "Tag $GITHUB_REF_NAME, plugin $VERSION"; exit 1; }
+            git merge-base --is-ancestor HEAD origin/main || { echo "This commit is not in main"; exit 1; }
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      # 10up/action-wordpress-plugin-deploy 2.3.0, pinned because it receives the SVN password.
+      - name: Upload to WordPress.org
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2
+        with:
+          dry-run: ${{ github.ref_type != 'tag' }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          BUILD_DIR: build/rawnaq
+          ASSETS_DIR: wporg-assets
+
+      - name: GitHub release with the zip
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd build && zip -qr "../$SLUG-$VERSION.zip" "$SLUG")
+          awk -v v="= $VERSION =" '$0 == v { on = 1; next } /^= [0-9]/ { on = 0 } on' "build/$SLUG/readme.txt" > notes.md
+          gh release create "$GITHUB_REF_NAME" "$SLUG-$VERSION.zip" --verify-tag --title "Rawnaq $VERSION" --notes-file notes.md

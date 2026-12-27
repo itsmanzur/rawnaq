@@ -254,7 +254,7 @@ class Rawnaq_Library_Site {
 		}
 
 		$template = '';
-		if ( wp_is_block_theme() ) {
+		if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
 			$template = $this->add_template( $item, 'rawnaq-' . $id, self::get_menu( $item, $urls, $ids ), $insert );
 			if ( is_wp_error( $template ) ) {
 				return $template;

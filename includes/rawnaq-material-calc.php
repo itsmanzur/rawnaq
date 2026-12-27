@@ -228,7 +228,7 @@ function rawnaq_mc_markup( array $cfg, array $style_vars = [], array $wrapper_at
 	$style = '';
 	foreach ( $style_vars as $prop => $val ) {
 		if ( '' !== (string) $val && preg_match( '/^--[a-z0-9-]+$/', $prop ) ) {
-			$style .= $prop . ':' . esc_attr( $val ) . ';';
+			$style .= $prop . ':' . $val . ';';
 		}
 	}
 
@@ -237,7 +237,7 @@ function rawnaq_mc_markup( array $cfg, array $style_vars = [], array $wrapper_at
 
 	ob_start();
 	?>
-	<div class="<?php echo esc_attr( $class ); ?>" data-rawnaq-mc data-unit="<?php echo esc_attr( $cfg['unit'] ); ?>"<?php echo $style ? ' style="' . $style . '"' : ''; ?>>
+	<div class="<?php echo esc_attr( $class ); ?>" data-rawnaq-mc data-unit="<?php echo esc_attr( $cfg['unit'] ); ?>"<?php echo $style ? ' style="' . esc_attr( $style ) . '"' : ''; ?>>
 		<?php if ( $cfg['title'] || $cfg['intro'] ) : ?>
 			<div class="rawnaq-mc-head">
 				<?php if ( $cfg['title'] ) : ?>

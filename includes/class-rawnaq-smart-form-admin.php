@@ -848,6 +848,7 @@ class Rawnaq_Smart_Form_Admin {
 			ob_end_clean();
 		}
 
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- Sends a private upload to the browser in pieces; WP_Filesystem would load it into memory.
 		readfile( $abs_path );
 		exit;
 	}
@@ -1159,11 +1160,12 @@ class Rawnaq_Smart_Form_Admin {
 					$new_name   = $prefix . $clean_name;
 					$dest       = rtrim( $protected_dir, '/\\' ) . DIRECTORY_SEPARATOR . $new_name;
 
+					// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Runs without the credentials WP_Filesystem may ask for; copy is the fallback.
 					$moved = @rename( $src, $dest );
 					if ( ! $moved ) {
 						$moved = @copy( $src, $dest );
 						if ( $moved ) {
-							@unlink( $src );
+							wp_delete_file( $src );
 						}
 					}
 

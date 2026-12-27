@@ -48,9 +48,10 @@ function rawnaq_uninstall_delete_directory( $dir ) {
 		if ( is_dir( $path ) ) {
 			rawnaq_uninstall_delete_directory( $path );
 		} else {
-			@unlink( $path );
+			wp_delete_file( $path );
 		}
 	}
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- WP_Filesystem may ask for credentials, which nobody can give during uninstall.
 	@rmdir( $dir );
 }
 
