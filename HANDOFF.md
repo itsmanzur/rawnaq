@@ -25,12 +25,14 @@ The full list is in the changelog of `readme.txt`. In short:
 - New search-friendly title and rewritten readme.
 - 26 new WordPress.org screenshots with captions in place of the 10 old ones. After a design change, run the GitHub workflow "screenshots" on a branch: it takes them again and commits them there. Look at all 26 before you merge.
 - New animated banner and icon in `assets-wp-org/`, approved by the maintainer on 2026-12-27. They are GIFs only, on purpose: WordPress.org prefers svg, then png, then jpg, then gif, so a still picture next to them would hide the animation. That WordPress.org plays an animated banner is read from its import code; check it on the live page after the release. How to change them: `assets-wp-org/generator/render.cjs`.
+- Clean-up for Plugin Check: notes for translators, WordPress's own function for deleting files, and a safer text for the project question in Smart Form.
 - Four small fixes: the Smart Form estimate after a click on a priced choice, the accent colour in the project window, wrapped numbers in the Material Calculator, the missing author name on project pages.
 
 ## Tested, and not tested
 
+- Tested on 2026-12-27 with the release zip on WordPress 7.2: the update from 1.8.0 to 1.10.0 (settings and a page with all old blocks survive), all tests, PHP 7.4 syntax, and WordPress.org's Plugin Check. Its error about the support link to GitHub in the dashboard is a false alarm; 1.8.0 has the same one.
 - Tested: all blocks on WordPress 6.5 and 7.2; every widget on a real Elementor page; the library home pages in Astra, GeneratePress, Kadence and Twenty Twenty-One.
-- **Not tested:** real Divi (paid), real Turnstile keys, changing settings by hand in Elementor, updating a site from 1.8.0 to 1.10.0 with saved settings, WordPress.org's Plugin Check on the final zip. Do the last two before the release.
+- **Not tested:** real Divi (paid), real Turnstile keys, changing settings by hand in Elementor.
 
 ## Known, left as it is
 

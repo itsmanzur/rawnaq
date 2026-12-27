@@ -812,10 +812,14 @@ class Rawnaq_Elements {
         );
         wp_localize_script( 'rawnaq-scroll-progress-toc', 'rawnaqSPT', [
             'i18n' => [
+                /* translators: %s: number of minutes */
                 'minRead'           => __( '%s min read', 'rawnaq' ),
+                /* translators: %s: number of minutes */
                 'minLeft'           => __( '%s min left', 'rawnaq' ),
                 'finishedReading'   => __( 'Finished reading', 'rawnaq' ),
+                /* translators: %s: number of minutes */
                 'secBadge'          => __( '~%sm', 'rawnaq' ),
+                /* translators: %s: number of minutes */
                 'secTitle'          => __( 'Estimated %s min section', 'rawnaq' ),
                 'searchPlaceholder' => __( 'Search headings...', 'rawnaq' ),
                 'searchAriaLabel'   => __( 'Search headings', 'rawnaq' ),
@@ -824,7 +828,9 @@ class Rawnaq_Elements {
                 'backToTop'         => __( 'Back to top', 'rawnaq' ),
                 'copyLink'          => __( 'Copy page link', 'rawnaq' ),
                 'linkCopied'        => __( 'Link Copied!', 'rawnaq' ),
+                /* translators: %s: chapter number */
                 'chapterN'          => __( 'Chapter %s', 'rawnaq' ),
+                /* translators: 1: chapter number, 2: chapter title */
                 'chapterNTitle'     => __( 'Chapter %1$s: %2$s', 'rawnaq' ),
                 'contents'          => __( 'Contents', 'rawnaq' ),
                 'toggleNavActions'  => __( 'Toggle Navigation Actions', 'rawnaq' ),
@@ -893,20 +899,30 @@ class Rawnaq_Elements {
                 'errorInvalidEmail'       => __( 'Please enter a valid email address.', 'rawnaq' ),
                 'errorInvalidPhone'       => __( 'Please enter a valid phone number.', 'rawnaq' ),
                 'errorInvalidUrl'         => __( 'Please enter a valid website URL.', 'rawnaq' ),
+                /* translators: %s: largest file size in MB */
                 'errorFileTooLarge'       => __( 'File exceeds maximum size of %s MB.', 'rawnaq' ),
+                /* translators: %s: list of allowed file types */
                 'errorFileType'           => __( 'File type not allowed. Accepted: %s', 'rawnaq' ),
                 'errorRatingRequired'     => __( 'Please select a rating.', 'rawnaq' ),
+                /* translators: %s: smallest allowed number */
                 'errorNumberMin'          => __( 'Value must be at least %s.', 'rawnaq' ),
+                /* translators: %s: largest allowed number */
                 'errorNumberMax'          => __( 'Value must not exceed %s.', 'rawnaq' ),
+                /* translators: 1: smallest allowed number, 2: largest allowed number */
                 'errorNumberRange'        => __( 'Value must be between %1$s and %2$s.', 'rawnaq' ),
                 'errorGeneric'            => __( 'Something went wrong. Please try again.', 'rawnaq' ),
                 'successDefault'          => __( 'Message sent successfully.', 'rawnaq' ),
                 'removeFile'              => __( 'Remove file', 'rawnaq' ),
+                /* translators: %s: file name */
                 'removeFileWithName'      => __( 'Remove file: %s', 'rawnaq' ),
+                /* translators: 1: file name, 2: file size */
                 'fileAttached'            => __( 'File selected: %1$s (%2$s)', 'rawnaq' ),
                 'reviewSubmission'        => __( 'Review Your Submission', 'rawnaq' ),
+                /* translators: 1: current step, 2: number of steps */
                 'stepOf'                  => __( 'Step %1$d of %2$d', 'rawnaq' ),
+                /* translators: 1: current step, 2: number of steps */
                 'stepAnnounce'            => __( 'Step %1$d of %2$d', 'rawnaq' ),
+                /* translators: 1: chosen stars, 2: number of stars */
                 'ratingStar'              => __( '%1$d out of %2$d stars', 'rawnaq' ),
                 'typeSignature'           => __( 'Type your name instead', 'rawnaq' ),
                 'drawSignature'           => __( 'Draw signature instead', 'rawnaq' ),
@@ -915,10 +931,14 @@ class Rawnaq_Elements {
                 'signaturePad'            => __( 'Signature pad', 'rawnaq' ),
                 'fileMb'                  => __( 'MB', 'rawnaq' ),
                 'fileKb'                  => __( 'KB', 'rawnaq' ),
+                /* translators: %s: project title */
                 'inquiryRegarding'        => __( 'Inquiry regarding %s', 'rawnaq' ),
                 'caseStudy'               => __( 'Case Study', 'rawnaq' ),
-                'projectDiscuss'          => __( 'I am interested in discussing a project similar to "%s"%s.', 'rawnaq' ),
+                /* translators: 1: project title, 2: client in brackets, or empty */
+                'projectDiscuss'          => __( 'I am interested in discussing a project similar to "%1$s"%2$s.', 'rawnaq' ),
+                /* translators: %s: client name */
                 'clientLabel'             => __( ' (Client: %s)', 'rawnaq' ),
+                /* translators: %s: client name */
                 'forClient'               => __( ' for %s', 'rawnaq' ),
                 'sessionExpired'          => __( 'Your session expired. Please reload the page and try again.', 'rawnaq' ),
                 'estimatedTotal'          => __( 'Estimated total', 'rawnaq' ),
@@ -989,7 +1009,9 @@ class Rawnaq_Elements {
                     'scope'     => __( 'Scope', 'rawnaq' ),
                     'budget'    => __( 'Budget', 'rawnaq' ),
                     'client'    => __( 'Client', 'rawnaq' ),
+                    /* translators: 1: number of the picture, 2: number of pictures */
                     'imageOf'   => __( 'Image %1$d of %2$d', 'rawnaq' ),
+                    /* translators: %d: number of projects */
                     'showing'   => __( 'Showing %d projects', 'rawnaq' ),
                     'noResults' => __( 'No matching projects.', 'rawnaq' ),
                     'loadError' => __( 'Could not load projects. Please try again.', 'rawnaq' ),

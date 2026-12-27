@@ -1657,7 +1657,7 @@ msgstr ""
 
 #: includes/class-rawnaq-elements.php:918
 #, php-format
-msgid "I am interested in discussing a project similar to \"%s\"%s."
+msgid "I am interested in discussing a project similar to \"%1$s\"%2$s."
 msgstr ""
 
 #: includes/class-rawnaq-elements.php:919

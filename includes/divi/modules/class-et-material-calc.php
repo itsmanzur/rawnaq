@@ -28,8 +28,8 @@ class Rawnaq_ET_Material_Calc extends ET_Builder_Module {
 
 		$fields = [];
 		foreach ( $options as $key => $label ) {
-			/* translators: %s: calculator name */
 			$fields[ 'show_' . $key ] = [
+				/* translators: %s: calculator name */
 				'label'           => sprintf( esc_html__( 'Show %s', 'rawnaq' ), $label ),
 				'type'            => 'yes_no_button',
 				'option_category' => 'basic_option',
